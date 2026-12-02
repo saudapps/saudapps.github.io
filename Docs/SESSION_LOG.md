@@ -80,6 +80,9 @@ Public repo: keep entries free of secrets and private local machine paths.
 - Deploy state: Published to `main` as `a822566`.
 - Live-check: https://saud.im/latansa/privacy/ returned HTTP 200 about a minute
   after the push and showed the new item in both languages.
+- Also: the lock line now names Touch ID beside Face ID and the passcode, in
+  both languages, since the app's lock works with Touch ID too; approved by Saud
+  the same day. Published as `6a2d286`; the live page showed it a minute later.
 - ChatGPT review: None.
 
 ## 2026-11-06 — Dabta website launch candidate
