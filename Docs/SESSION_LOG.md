@@ -67,6 +67,21 @@ Public repo: keep entries free of secrets and private local machine paths.
   synchronization. Live site publication and the first generated Dabta entry
   are pending.
 
+## 2026-12-02 — La Tansa privacy policy: the app's backup file
+- Done: Added one item about the app's own backup file to the La Tansa privacy
+  policy, in English and Arabic, under "The PDF record, and your device
+  backups": the file is made on the phone only when asked, handed to the person
+  to keep where they choose, uploaded nowhere, and has no password. Under the
+  reader's choices, saved backup files are named beside device backups and
+  PDFs. Nothing else on the page changed; the effective date stays 2 December
+  2026, the day of the change. Approved by Saud on 2026-12-02.
+- Decisions: None beyond the owner's approval of the wording.
+- Open / next: None for this slice.
+- Deploy state: Published to `main` as `a822566`.
+- Live-check: https://saud.im/latansa/privacy/ returned HTTP 200 about a minute
+  after the push and showed the new item in both languages.
+- ChatGPT review: None.
+
 ## 2026-11-06 — Dabta website launch candidate
 - Updated the homepage studio heading and rail to count five products.
 - Keep `codex/dabta-home-card` unmerged until Dabta launches. The candidate
