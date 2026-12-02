@@ -1,12 +1,15 @@
 # saud.im — Current State
 
-## 2026-12-02 La Tansa coming-soon candidate
+## 2026-12-02 La Tansa coming-soon pages published
 
-- `VERIFIED`: Branch `claude/latansa-coming-soon` adds the La Tansa product
-  page, privacy policy and terms as a Phase 1 coming-soon product and lists
-  them in `sitemap.xml` and `APPS.md`. Homepage, shared navigation, release
-  data and other routes are unchanged.
-- `PENDING`: Saud's approval of the pages and of publication to `main`.
+- `VERIFIED`: `/latansa/`, `/latansa/privacy/` and `/latansa/terms/` are live
+  as a Phase 1 coming-soon product, listed in `sitemap.xml` and `APPS.md`.
+  Homepage, shared navigation, release data and other routes are unchanged.
+- `VERIFIED`: Saud approved publication. Commit `9d0ceb9` was fast-forwarded
+  to `main`; the Pages deployment and release sync succeeded. The three pages,
+  route stylesheet and script, screenshots, fonts and sitemap returned HTTP
+  200 and matched the committed bytes; the Arabic page showed RTL, no
+  horizontal overflow and no console errors.
 
 ## 2026-11-22 Dabta website published
 

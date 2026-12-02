@@ -39,8 +39,11 @@ Public repo: keep entries free of secrets and private local machine paths.
 - Open / next: Saud's review of the pages and his explicit approval before
   merging to `main`. At launch: real icon and OG card, App Store link,
   Phase 2 wiring, homepage card and counts.
-- Deploy state: Not published. Local branch `claude/latansa-coming-soon` only.
-- Live-check: None yet.
+- Deploy state: Published on Saud's approval. Commit `9d0ceb9` fast-forwarded
+  to `main`; Pages and release sync succeeded.
+- Live-check: The three La Tansa routes, their CSS, JS, screenshots, fonts and
+  `sitemap.xml` returned 200 and matched the commit. Arabic RTL, no overflow,
+  no console errors.
 - ChatGPT review: None.
 
 ## 2026-11-22 — Dabta website publication verified
