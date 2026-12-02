@@ -23,6 +23,26 @@ Public repo: keep entries free of secrets and private local machine paths.
 - ChatGPT review:  <what was sent out, if anything>
 -->
 
+## 2026-12-02 — La Tansa coming-soon candidate
+
+- Done: Added `/latansa/`, `/latansa/privacy/` and `/latansa/terms/` for the
+  upcoming La Tansa (لا تنسى) app as a Phase 1 coming-soon product, bilingual
+  English/Arabic with RTL, day and night, in its own coffee-and-saffron
+  Product Cinema chapter. Real app screens over a made-up family, seven per
+  language; each language loads only its own set. Registered in `APPS.md`
+  under "Coming soon" and added the three URLs to `sitemap.xml`.
+- Decisions: No homepage card, no stats change and no shared-navigation entry
+  until launch, as with Dabta; the pages link each other and name La Tansa in
+  their own navigation. No `data-app`, `data-releases`, `app-data.js` or
+  `releases-loader.js`. The icon is a neutral placeholder tile until the app
+  icon is chosen; no Open Graph image yet. Prices are not printed.
+- Open / next: Saud's review of the pages and his explicit approval before
+  merging to `main`. At launch: real icon and OG card, App Store link,
+  Phase 2 wiring, homepage card and counts.
+- Deploy state: Not published. Local branch `claude/latansa-coming-soon` only.
+- Live-check: None yet.
+- ChatGPT review: None.
+
 ## 2026-11-22 — Dabta website publication verified
 
 - Published the homepage update in [PR #4](https://github.com/saudapps/saudapps.github.io/pull/4).

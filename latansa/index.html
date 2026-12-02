@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Reminders for medication times and doctor’s appointments, for you and for those you care for. Enter them once; the phone reminds you at the right time, with a photo of the medicine itself. Everything stays on your phone.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F3E3C8">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="apple-touch-icon" href="/assets/saudapps-favicon.png">
+<title>La Tansa — Medication and appointment reminders</title>
+
+<link rel="canonical" href="https://saud.im/latansa/">
+<meta property="og:site_name" content="Saud Apps">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ar_AR">
+<meta property="og:url" content="https://saud.im/latansa/">
+<meta property="og:title" content="La Tansa — Medication and appointment reminders">
+<meta property="og:description" content="Reminders for medication times and doctor’s appointments, for you and for those you care for. Everything stays on your phone.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="La Tansa — Medication and appointment reminders">
+<meta name="twitter:description" content="Reminders for medication times and doctor’s appointments, for you and for those you care for. Everything stays on your phone.">
+
+<script>
+  (function () {
+    var root = document.documentElement;
+    root.classList.add('pc-site-js');
+    function stored(key) { try { return localStorage.getItem(key); } catch (error) { return null; } }
+    try {
+      var theme = stored('saudapps-theme');
+      if (theme !== 'light' && theme !== 'dark') theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      root.setAttribute('data-theme', theme);
+      var lang = stored('saudapps-lang');
+      if (lang !== 'en' && lang !== 'ar') lang = (navigator.language || '').toLowerCase().indexOf('ar') === 0 ? 'ar' : 'en';
+      root.setAttribute('lang', lang);
+      root.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+    } catch (error) {}
+  })();
+</script>
+<link rel="preload" href="/latansa/assets/fonts/NotoKufiArabic-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/product-cinema-site.css?v=20261106-dabta2">
+<link rel="stylesheet" href="/latansa/product-cinema.css?v=latansa-1">
+</head>
+<body class="product-cinema-rollout pc-latansa" data-title-en="La Tansa — Medication and appointment reminders" data-title-ar="لا تنسى — تذكير الأدوية ومواعيد الطبيب">
+<a class="pc-site-skip" href="#main"><span data-en>Skip to content</span><span data-ar>تخطَّ إلى المحتوى</span></a>
+
+<header class="pc-site-header">
+  <a class="pc-site-brand" href="/" aria-label="Saud Apps home" data-aria-en="Saud Apps home" data-aria-ar="الصفحة الرئيسية لتطبيقات سعود">
+    <span class="pc-site-brand__mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    <span><strong>Saud Apps</strong><small><span data-en>Independent · iOS</span><span data-ar>مستقل · iOS</span></small></span>
+  </a>
+
+  <nav class="pc-site-nav" aria-label="Primary navigation" data-aria-en="Primary navigation" data-aria-ar="التنقّل الأساسي">
+    <a href="/"><span data-en>Home</span><span data-ar>الرئيسية</span></a>
+    <a href="/sshift/">SShift</a>
+    <a href="/phonespace/">PhoneSpace</a>
+    <a href="/filed/">Filed</a>
+    <a href="/dufaat/">Dufaat</a>
+    <a href="/dabta/"><span data-en>Dabta</span><span data-ar>ضبطة</span></a>
+    <a href="/latansa/" aria-current="page"><span data-en>La Tansa</span><span data-ar>لا تنسى</span></a>
+    <a href="/about/"><span data-en>About</span><span data-ar>عن المطوّر</span></a>
+    <a href="/support/"><span data-en>Support</span><span data-ar>الدعم</span></a>
+    <a href="/legal/"><span data-en>Legal</span><span data-ar>الشؤون القانونية</span></a>
+  </nav>
+
+  <div class="pc-site-tools">
+    <div class="pc-site-theme" role="group" aria-label="Color theme" data-aria-en="Color theme" data-aria-ar="المظهر">
+      <button type="button" data-pc-site-theme="light" aria-pressed="false"><span data-en>Day</span><span data-ar>نهار</span></button>
+      <button type="button" data-pc-site-theme="dark" aria-pressed="false"><span data-en>Night</span><span data-ar>ليل</span></button>
+    </div>
+    <div class="pc-site-lang" role="group" aria-label="Language" data-aria-en="Language" data-aria-ar="اللغة">
+      <button type="button" data-lang-btn="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang-btn="ar" aria-pressed="false">ع</button>
+    </div>
+    <details class="pc-site-menu">
+      <summary><span data-en>Menu</span><span data-ar>القائمة</span></summary>
+      <nav aria-label="Mobile navigation" data-aria-en="Mobile navigation" data-aria-ar="تنقّل الجوال">
+        <a href="/"><span data-en>Home</span><span data-ar>الرئيسية</span></a>
+        <a href="/sshift/">SShift</a>
+        <a href="/phonespace/">PhoneSpace</a>
+        <a href="/filed/">Filed</a>
+        <a href="/dufaat/">Dufaat</a>
+        <a href="/dabta/"><span data-en>Dabta</span><span data-ar>ضبطة</span></a>
+        <a href="/latansa/" aria-current="page"><span data-en>La Tansa</span><span data-ar>لا تنسى</span></a>
+        <a href="/about/"><span data-en>About</span><span data-ar>عن المطوّر</span></a>
+        <a href="/support/"><span data-en>Support</span><span data-ar>الدعم</span></a>
+        <a href="/legal/"><span data-en>Legal</span><span data-ar>الشؤون القانونية</span></a>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <section class="lt-opening" aria-labelledby="latansa-title">
+    <p class="lt-edition" aria-hidden="true"><span><span data-en>Coming soon · iPhone</span><span data-ar>قريباً · iPhone</span></span><span>La Tansa · لا تنسى</span></p>
+
+    <div class="lt-opening__layout">
+      <div class="lt-opening__copy">
+        <div class="lt-lockup">
+          <!-- Placeholder tile: the app's icon is not chosen yet. Replace with the real icon when it is. -->
+          <span class="lt-icon" aria-hidden="true"></span>
+          <span><strong><span data-en>La Tansa</span><span data-ar>لا تنسى</span></strong><small><span data-en>Medication and appointment reminders</span><span data-ar>تذكير الأدوية ومواعيد الطبيب</span></small></span>
+        </div>
+
+        <h1 id="latansa-title"><span data-en>Your medication on time, your appointment on its day.</span><span data-ar>دواؤك في وقته، وموعدك في يومه.</span></h1>
+        <p class="lt-lede"><span data-en>Reminders for medication times and doctor’s appointments, for you and for those you care for. Enter them once, and the phone reminds you at the right time, with a photo of the medicine itself. Everything stays on your phone.</span><span data-ar>تذكير بمواعيد الأدوية ومواعيد الطبيب، لك ولمن تهتم بهم. تُدخلها مرة واحدة، والهاتف يذكّرك في وقتها، ومعه صورة الدواء نفسه. وكل شيء يبقى على هاتفك.</span></p>
+
+        <p class="lt-meta"><span><span data-en>iPhone · iOS 16 or later</span><span data-ar><bdi>iPhone</bdi> · <bdi>iOS 16</bdi> أو أحدث</span></span><span><span data-en>Arabic and English</span><span data-ar>بالعربية والإنجليزية</span></span><span><span data-en>Day and night</span><span data-ar>نهاري وليلي</span></span><span><span data-en>On your phone only</span><span data-ar>على هاتفك فقط</span></span></p>
+
+        <div class="lt-actions">
+          <span class="lt-soon"><span data-en>Coming soon to the App Store</span><span data-ar>قريباً على App Store</span></span>
+          <a class="pc-site-action" href="#latansa-chapters"><span data-en>See how it works</span><span data-ar>شوف كيف يعمل</span><span aria-hidden="true">↓</span></a>
+          <a class="pc-site-action" href="#support"><span data-en>Support</span><span data-ar>الدعم</span></a>
+        </div>
+      </div>
+
+      <figure class="lt-figure">
+        <div class="lt-device lt-device--hero" data-pc-site-reveal>
+          <img data-en class="blk" src="/latansa/assets/screenshots/en/today.jpg" alt="La Tansa’s Today screen with sample medications: the antibiotic due now at 2:00 PM with its photo and a Taken button, the evening doses next, and a hospital appointment in two days" width="820" height="1781" loading="lazy" decoding="async">
+          <img data-ar class="blk" src="/latansa/assets/screenshots/ar/today.jpg" alt="شاشة «اليوم» في لا تنسى بأدوية مثال: المضاد الحيوي حان وقته الساعة 2:00 م بصورته وزر «تم أخذ الدواء»، ثم أدوية المساء، وموعد مستشفى بعد غد" lang="ar" width="820" height="1781" loading="lazy" decoding="async">
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <div class="lt-chapters" id="latansa-chapters">
+    <section class="lt-chapter" aria-labelledby="ch-today">
+      <div class="lt-chapter__copy">
+        <p class="lt-kicker"><span data-en>01 · Today</span><span data-ar>٠١ · اليوم</span></p>
+        <h2 id="ch-today"><span data-en>One look at your day</span><span data-ar>نظرة واحدة على يومك</span></h2>
+        <p><span data-en>Today shows what is due now on one card, then what comes next. The rest of the day folds away, so even a long list of medications stays a short screen.</span><span data-ar>شاشة «اليوم» تعرض ما حان وقته في بطاقة واحدة، ثم ما يأتي بعده. وباقي اليوم مطويّ، فحتى مع أدوية كثيرة تبقى الشاشة قصيرة.</span></p>
+        <ul class="lt-points">
+          <li><span data-en>The medication due now, with its photo and the amount you entered.</span><span data-ar>الدواء الذي حان وقته، بصورته والكمية التي كتبتها.</span></li>
+          <li><span data-en>Later today and earlier today, one line each, opened with a tap.</span><span data-ar>«لاحقاً اليوم» و«سابقاً اليوم»، كل منهما سطر واحد يُفتح بلمسة.</span></li>
+          <li><span data-en>Tomorrow’s first doses and the next appointment, apart below.</span><span data-ar>أول أدوية الغد وأقرب موعد، في مكانهما تحت.</span></li>
+        </ul>
+      </div>
+      <figure class="lt-figure">
+        <div class="lt-device" data-pc-site-reveal>
+          <img data-en class="blk" src="/latansa/assets/screenshots/en/night.jpg" alt="The same Today screen at night, in dark coffee tones with the saffron Taken button" width="820" height="1781" loading="lazy" decoding="async">
+          <img data-ar class="blk" src="/latansa/assets/screenshots/ar/night.jpg" alt="شاشة «اليوم» نفسها في المظهر الليلي، بلون القهوة الداكن وزر «تم أخذ الدواء» الزعفراني" lang="ar" width="820" height="1781" loading="lazy" decoding="async">
+        </div>
+        <figcaption><span data-en>Day and night, designed as a pair.</span><span data-ar>النهاري والليلي، صُمّما معاً.</span></figcaption>
+      </figure>
+    </section>
+
+    <section class="lt-chapter lt-chapter--flip" aria-labelledby="ch-reminder">
+      <div class="lt-chapter__copy">
+        <p class="lt-kicker"><span data-en>02 · The reminder</span><span data-ar>٠٢ · التذكير</span></p>
+        <h2 id="ch-reminder"><span data-en>A tap, then one button</span><span data-ar>لمسة، ثم زر واحد</span></h2>
+        <p><span data-en>Tap the reminder and the medication opens: a large photo of the package, the name you know it by, the amount, and one button. Medications due at the same time arrive as one reminder.</span><span data-ar>اضغط على التذكير فيفتح الدواء: صورة كبيرة للعلبة، والاسم الذي تعرفه به، والكمية، وزر واحد. والأدوية التي يحين وقتها معاً تصلك في تذكير واحد.</span></p>
+        <ul class="lt-points">
+          <li><span data-en>Add a medication once: a photo of the package or its name, then its times.</span><span data-ar>تضيف الدواء مرة واحدة: صورة العلبة أو اسمه، ثم أوقاته.</span></li>
+          <li><span data-en>Before saving, a plain summary: when it starts, its times and, for a course, its last dose.</span><span data-ar>قبل الحفظ، ملخّص واضح: متى يبدأ، وأوقاته، وآخر جرعة إن كان دورة علاج.</span></li>
+          <li><span data-en>The name and strength printed on the package can be read from its photo, on the phone, for you to check.</span><span data-ar>يقرأ الاسم والتركيز المكتوبين على العلبة من صورتها، على الهاتف نفسه، لتراجعهما أنت.</span></li>
+        </ul>
+      </div>
+      <figure class="lt-figure">
+        <div class="lt-device" data-pc-site-reveal>
+          <img data-en class="blk" src="/latansa/assets/screenshots/en/dose.jpg" alt="The dose screen: a large photo of the package, the name Antibiotic, Amoxicillin 500 mg, one capsule after food, and one Taken button" width="820" height="1781" loading="lazy" decoding="async">
+          <img data-ar class="blk" src="/latansa/assets/screenshots/ar/dose.jpg" alt="شاشة الجرعة: صورة كبيرة للعلبة، واسم «مضاد حيوي»، وكبسولة واحدة بعد الأكل، وزر واحد «تم أخذ الدواء»" lang="ar" width="820" height="1781" loading="lazy" decoding="async">
+        </div>
+      </figure>
+    </section>
+
+    <section class="lt-chapter" aria-labelledby="ch-family">
+      <div class="lt-chapter__copy">
+        <p class="lt-kicker"><span data-en>03 · The family</span><span data-ar>٠٣ · العائلة</span></p>
+        <h2 id="ch-family"><span data-en>Parents and children on one phone</span><span data-ar>الوالدان والأطفال على هاتف واحد</span></h2>
+        <p><span data-en>Each person has a name and a colour, and their own medications, appointments and reminders. Their name is on every reminder, so no one’s medication is mistaken for another’s. With one person on the phone, none of this shows.</span><span data-ar>لكل شخص اسم ولون، وأدويته ومواعيده وتذكيراته. واسمه على كل تذكير، فلا يختلط دواء أحد بدواء غيره. ومع شخص واحد على الهاتف لا يظهر شيء من هذا.</span></p>
+        <ul class="lt-points">
+          <li><span data-en>A son or daughter can set everything up on a parent’s own phone; the reminders then arrive there.</span><span data-ar>يستطيع الابن أو البنت تجهيز كل شيء على هاتف الوالد نفسه، فتصله التذكيرات عليه.</span></li>
+          <li><span data-en>No accounts, and no link between phones.</span><span data-ar>لا حسابات، ولا ربط بين الهواتف.</span></li>
+        </ul>
+      </div>
+      <figure class="lt-figure">
+        <div class="lt-device" data-pc-site-reveal>
+          <img data-en class="blk" src="/latansa/assets/screenshots/en/family.jpg" alt="Today for a sample family: boxes for All, Father, Mariam and Hamad, and two medications due at 2:00 PM, each card with the person’s name" width="820" height="1781" loading="lazy" decoding="async">
+          <img data-ar class="blk" src="/latansa/assets/screenshots/ar/family.jpg" alt="شاشة «اليوم» لعائلة مثال: مربعات «الكل» والأشخاص، ودواءان حان وقتهما الساعة 2:00 م، على كل بطاقة اسم صاحبها" lang="ar" width="820" height="1781" loading="lazy" decoding="async">
+        </div>
+      </figure>
+    </section>
+
+    <section class="lt-chapter lt-chapter--flip" aria-labelledby="ch-appointments">
+      <div class="lt-chapter__copy">
+        <p class="lt-kicker"><span data-en>04 · Appointments</span><span data-ar>٠٤ · المواعيد</span></p>
+        <h2 id="ch-appointments"><span data-en>The doctor’s appointment, not forgotten</span><span data-ar>موعد الطبيب، لا يُنسى</span></h2>
+        <p><span data-en>Type the date and time, or copy the hospital’s message and paste it: the date and time are read from it for you to check. The reminder comes two or three days before, on the day, or both.</span><span data-ar>اكتب التاريخ والوقت، أو انسخ رسالة المستشفى والصقها: يُقرأ منها التاريخ والوقت لتراجعهما. ويصلك التذكير قبل الموعد بيومين أو ثلاثة، أو في يومه، أو الاثنين.</span></p>
+        <ul class="lt-points">
+          <li><span data-en>A picture of the message works too.</span><span data-ar>وصورة الرسالة تنفع كذلك.</span></li>
+          <li><span data-en>On the day, one button records your attendance.</span><span data-ar>وفي يوم الموعد، زر واحد يسجّل الحضور.</span></li>
+        </ul>
+      </div>
+      <figure class="lt-figure">
+        <div class="lt-device" data-pc-site-reveal>
+          <img data-en class="blk" src="/latansa/assets/screenshots/en/appointment.jpg" alt="A saved hospital appointment on Thursday, 3 December 2026 at 4:30 PM, with a Record attendance button, the place, the doctor and its reminders" width="820" height="1781" loading="lazy" decoding="async">
+          <img data-ar class="blk" src="/latansa/assets/screenshots/ar/appointment.jpg" alt="موعد مستشفى محفوظ يوم الخميس 3 ديسمبر 2026 الساعة 4:30 م، مع زر «تسجيل الحضور»، والمكان والطبيب والتذكيرات" lang="ar" width="820" height="1781" loading="lazy" decoding="async">
+        </div>
+      </figure>
+    </section>
+
+    <section class="lt-chapter lt-chapter--wide" aria-labelledby="ch-record">
+      <div class="lt-chapter__copy">
+        <p class="lt-kicker"><span data-en>05 · The record</span><span data-ar>٠٥ · السجل</span></p>
+        <h2 id="ch-record"><span data-en>A record for every month, and a PDF for the doctor</span><span data-ar>سجل لكل شهر، وملف PDF للطبيب</span></h2>
+        <p><span data-en>Choose a person and a month: the medications that were scheduled, the doses you confirmed, and the appointments you attended. Export it as a PDF in Arabic or English, made on your phone, and share it with whoever you choose.</span><span data-ar>اختر الشخص والشهر: الأدوية التي كانت مجدولة، والجرعات التي أكّدتها، والمواعيد التي حضرتها. وصدّره ملف <bdi>PDF</bdi> بالعربية أو الإنجليزية، يُصنع على هاتفك، وتشاركه أنت مع من تختار.</span></p>
+        <ul class="lt-points">
+          <li><span data-en>It shows what you recorded, nothing more.</span><span data-ar>يعرض ما سجّلته أنت، لا أكثر.</span></li>
+          <li><span data-en>The headings follow the language you choose; what you typed stays as you typed it.</span><span data-ar>العناوين بلغة التقرير، وما كتبته أنت يبقى كما كتبته.</span></li>
+        </ul>
+      </div>
+      <figure class="lt-figure">
+        <div class="lt-pair">
+          <div class="lt-device" data-pc-site-reveal>
+            <img data-en class="blk" src="/latansa/assets/screenshots/en/record.jpg" alt="History for November 2026: a course of eye drops with one dot per scheduled dose, 9 of 14 confirmed, then ongoing medications with their counts and two appointments" width="820" height="1781" loading="lazy" decoding="async">
+            <img data-ar class="blk" src="/latansa/assets/screenshots/ar/record.jpg" alt="«السجل» لشهر نوفمبر 2026: دورة قطرة عين بنقطة لكل جرعة مجدولة، تم تأكيد 9 من 14، ثم الأدوية المستمرة بأعدادها وموعدان" lang="ar" width="820" height="1781" loading="lazy" decoding="async">
+          </div>
+          <div class="lt-device" data-pc-site-reveal>
+            <img data-en class="blk" src="/latansa/assets/screenshots/en/pdf.jpg" alt="The month’s record as a PDF page: a medications table with confirmed doses, the course detail and the appointments with attendance" width="820" height="1781" loading="lazy" decoding="async">
+            <img data-ar class="blk" src="/latansa/assets/screenshots/ar/pdf.jpg" alt="سجل الشهر صفحة PDF: جدول الأدوية بالجرعات المؤكدة، وتفاصيل الدورة، والمواعيد مع الحضور" lang="ar" width="820" height="1781" loading="lazy" decoding="async">
+          </div>
+        </div>
+      </figure>
+    </section>
+
+    <section class="lt-chapter lt-chapter--flip" aria-labelledby="ch-private">
+      <div class="lt-chapter__copy">
+        <p class="lt-kicker"><span data-en>06 · Private</span><span data-ar>٠٦ · الخصوصية</span></p>
+        <h2 id="ch-private"><span data-en>Yours, on your phone</span><span data-ar>لك، وعلى هاتفك</span></h2>
+        <p><span data-en>No account and no server. What you enter stays on the phone, and text is read from photos on the phone itself.</span><span data-ar>لا حساب ولا خادم. ما تُدخله يبقى على الهاتف، وقراءة النص من الصور تتم على الهاتف نفسه.</span></p>
+        <ul class="lt-points">
+          <li><span data-en>Lock the app with Face ID, or the phone’s own passcode.</span><span data-ar>اقفل التطبيق بالوجه، أو برمز الهاتف نفسه.</span></li>
+          <li><span data-en>Hide names and details in notifications.</span><span data-ar>أخفِ الأسماء والتفاصيل في الإشعارات.</span></li>
+          <li><span data-en>Photos stay inside the app, not in your photo library.</span><span data-ar>الصور تبقى داخل التطبيق، لا في ألبوم صورك.</span></li>
+          <li><span data-en>No ads, no analytics, no tracking.</span><span data-ar>لا إعلانات، ولا أدوات تحليل، ولا تتبّع.</span></li>
+        </ul>
+      </div>
+      <div class="lt-ticket lt-ticket--now" data-pc-site-reveal>
+        <div class="lt-ticket__body">
+          <div class="lt-plan__label"><strong><span data-en>On this phone</span><span data-ar>على هذا الهاتف</span></strong><small><span data-en>Only</span><span data-ar>فقط</span></small></div>
+          <ul class="lt-plan__list">
+            <li><span data-en>Medications and their photos</span><span data-ar>الأدوية وصورها</span></li>
+            <li><span data-en>Appointments</span><span data-ar>المواعيد</span></li>
+            <li><span data-en>The people and their names</span><span data-ar>الأشخاص وأسماؤهم</span></li>
+            <li><span data-en>The record and the PDF</span><span data-ar>السجل وملف <bdi>PDF</bdi></span></li>
+          </ul>
+        </div>
+        <div class="lt-ticket__stub lt-plan__stub"><span data-en>Nothing is sent to us. Erase it all from Settings, any time.</span><span data-ar>لا يصلنا منه شيء. وتمسحه كله من «الإعدادات» متى شئت.</span></div>
+      </div>
+    </section>
+  </div>
+
+  <section class="lt-plans" aria-labelledby="latansa-plans-title">
+    <div class="lt-plans__head">
+      <p class="lt-kicker"><span data-en>Free and full</span><span data-ar>مجاني وكامل</span></p>
+      <h2 id="latansa-plans-title"><span data-en>Free for good, or in full</span><span data-ar>مجاني دائماً، أو كاملاً</span></h2>
+      <p><span data-en>The free version keeps reminding you for as long as you use it. A plan opens everything.</span><span data-ar>النسخة المجانية تبقى تذكّرك ما دمت تستخدمها. والخطة تفتح كل شيء.</span></p>
+    </div>
+
+    <div class="lt-plans__grid">
+      <div class="lt-ticket" data-pc-site-reveal>
+        <div class="lt-ticket__body">
+          <div class="lt-plan__label"><strong><span data-en>Free</span><span data-ar>مجاني</span></strong><small><span data-en>For good</span><span data-ar>دائماً</span></small></div>
+          <ul class="lt-plan__list">
+            <li><span data-en>3 medications, with their photos and reminders</span><span data-ar>3 أدوية، بصورها وتذكيراتها</span></li>
+            <li><span data-en>One appointment to come</span><span data-ar>موعد قادم واحد</span></li>
+            <li><span data-en>One person</span><span data-ar>شخص واحد</span></li>
+          </ul>
+        </div>
+        <div class="lt-ticket__stub lt-plan__stub"><strong><span data-en>No payment</span><span data-ar>بلا دفع</span></strong><span data-en>Nothing to set up and no card.</span><span data-ar>لا شيء تجهّزه، ولا بطاقة.</span></div>
+      </div>
+
+      <div class="lt-ticket lt-ticket--now" data-pc-site-reveal>
+        <div class="lt-ticket__body">
+          <div class="lt-plan__label"><strong><span data-en>La Tansa in full</span><span data-ar>لا تنسى كاملاً</span></strong><small><span data-en>With a plan</span><span data-ar>مع الخطة</span></small></div>
+          <ul class="lt-plan__list">
+            <li><span data-en>Medications and appointments without limit</span><span data-ar>أدوية ومواعيد بلا حدود</span></li>
+            <li><span data-en>More than one person: you and your family</span><span data-ar>أكثر من شخص: لك ولأهلك</span></li>
+            <li><span data-en>The monthly record and a PDF for the doctor</span><span data-ar>السجل الشهري وملف <bdi>PDF</bdi> للطبيب</span></li>
+            <li><span data-en>The name read from the package’s photo</span><span data-ar>قراءة الاسم من صورة العلبة</span></li>
+          </ul>
+        </div>
+        <div class="lt-ticket__stub lt-plan__stub"><strong><span data-en>Monthly, or once for life</span><span data-ar>شهرياً، أو مرة واحدة مدى الحياة</span></strong><span data-en>The monthly subscription starts with a free week for new subscribers. Prices are shown in the App Store.</span><span data-ar>الاشتراك الشهري يبدأ بأسبوع مجاني للمشتركين الجدد. والأسعار تظهر في <bdi>App Store</bdi>.</span></div>
+      </div>
+    </div>
+
+    <p class="lt-plans__note"><span data-en>If a plan ends, nothing is deleted: the first three medications keep reminding you, saved appointments keep their reminders, and the rest come back with a plan. Full terms: <a href="/latansa/terms/">terms of use</a>.</span><span data-ar>وإذا انتهت الخطة لا يُحذف شيء: أول ثلاثة أدوية تبقى تذكّرك، والمواعيد المحفوظة تبقى بتذكيراتها، والباقي يعود مع الخطة. التفاصيل كاملة في <a href="/latansa/terms/">شروط الاستخدام</a>.</span></p>
+  </section>
+
+  <section class="lt-disclaimer" aria-label="A reminder only" data-aria-en="A reminder only" data-aria-ar="للتذكير فقط">
+    <div class="lt-ticket">
+      <div class="lt-ticket__body"><strong><span data-en>A reminder only, not a replacement for your doctor’s instructions.</span><span data-ar>للتذكير فقط، وليس بديلاً عن تعليمات الطبيب.</span></strong></div>
+      <div class="lt-ticket__stub"><p><span data-en>La Tansa shows what you entered. It doesn’t work out doses, has no information about medicines, and gives no medical advice.</span><span data-ar>لا تنسى يعرض ما أدخلته أنت. لا يحسب الجرعات، وليس فيه معلومات عن الأدوية، ولا يقدّم نصيحة طبية.</span></p></div>
+    </div>
+  </section>
+
+  <section class="lt-support" id="support" aria-label="La Tansa support" data-aria-en="La Tansa support" data-aria-ar="دعم لا تنسى">
+    <div class="lt-support__intro blk" data-en>
+      <h2 id="support-title-en">La Tansa support</h2>
+      <p>Answers to common questions. Settings is in the corner of Medications &amp; appointments. For anything else, write to us.</p>
+    </div>
+    <div class="lt-support__list blk" data-en>
+      <div class="lt-qa">
+        <h3>A reminder didn’t arrive. What should I check?</h3>
+        <p>Make sure notifications are on for La Tansa in the iPhone’s Settings; if they are off, the Today screen says so. Reminders make no sound while the phone is on silent, and a Focus can hold them back. Don’t hide the app with the iPhone’s option to hide apps: a hidden app’s notifications don’t show.</p>
+      </div>
+      <div class="lt-qa">
+        <h3>How do I add a medication?</h3>
+        <p>Open Medications &amp; appointments and tap New medication. Take a photo of the package or type its name, choose its times, check the summary and save.</p>
+      </div>
+      <div class="lt-qa">
+        <h3>Can I set it up for my mother or father?</h3>
+        <p>Yes. Install it on their own iPhone and enter their medications and appointments there; the reminders then arrive on their phone. There is no account and no link to your phone.</p>
+      </div>
+      <div class="lt-qa">
+        <h3>How do I add another person?</h3>
+        <p>In Settings, tap New person (this needs a plan). The first time, the app asks whose the medications already entered are, so nothing gets mixed up.</p>
+      </div>
+      <div class="lt-qa">
+        <h3>How do I add an appointment from a message?</h3>
+        <p>Copy the hospital’s message, open New appointment and tap Paste a message, or choose a picture of it. Check the date and time it read before you save.</p>
+      </div>
+      <div class="lt-qa">
+        <h3>Does the app tell me what to take?</h3>
+        <p>No. It reminds you of what you entered. It doesn’t work out doses, has no information about medicines and gives no advice. Follow your doctor’s or pharmacist’s instructions.</p>
+      </div>
+      <div class="lt-qa">
+        <h3>How do I lock the app or hide details in notifications?</h3>
+        <p>In Settings, under Privacy, turn on Lock the app with Face ID; if Face ID isn’t available, the phone’s own passcode is used. Hide names and details in notifications is with the reminder settings.</p>
+      </div>
+      <div class="lt-qa">
+        <h3>How do I restore or cancel a plan?</h3>
+        <p>On a new phone, open Settings › Subscription and tap Restore purchases. The monthly subscription is managed and cancelled in your App Store account settings. If you buy the lifetime plan while subscribed monthly, cancel the subscription yourself: Apple doesn’t cancel it for you.</p>
+      </div>
+      <div class="lt-qa">
+        <h3>How do I delete everything?</h3>
+        <p>Erase all data, at the end of Settings, removes everything the app keeps on the phone. If you want a copy of the record, save it as a PDF first. Deleting the app removes it all as well.</p>
+      </div>
+      <div class="lt-qa lt-qa--contact">
+        <h3>Contact us</h3>
+        <p><a href="mailto:support@saud.im">support@saud.im</a>. Please don’t send screenshots that show real names or medications unless you’re happy to share them.</p>
+      </div>
+      <div class="lt-qa lt-doc-links">
+        <a href="/latansa/privacy/">Privacy policy</a>
+        <a href="/latansa/terms/">Terms of use</a>
+      </div>
+    </div>
+
+    <div class="lt-support__intro blk" data-ar>
+      <h2 id="support-title-ar">دعم لا تنسى</h2>
+      <p>إجابات عن الأسئلة الشائعة. «الإعدادات» في زاوية «الأدوية والمواعيد». ولأي شيء آخر، راسلنا.</p>
+    </div>
+    <div class="lt-support__list blk" data-ar>
+      <div class="lt-qa">
+        <h3>لم يصلني تذكير. ماذا أتأكد منه؟</h3>
+        <p>تأكد أن الإشعارات مفعّلة لتطبيق لا تنسى في إعدادات <bdi>iPhone</bdi>، وإن كانت مغلقة فشاشة «اليوم» تقول لك ذلك. والتذكير لا يصدر صوتاً والهاتف على الصامت، ووضع التركيز قد يؤخّره. ولا تُخفِ التطبيق بخيار إخفاء التطبيقات في <bdi>iPhone</bdi>، فإشعارات التطبيق المخفي لا تظهر.</p>
+      </div>
+      <div class="lt-qa">
+        <h3>كيف أضيف دواء؟</h3>
+        <p>افتح «الأدوية والمواعيد» واضغط «دواء جديد». صوّر العلبة أو اكتب اسمه، واختر أوقاته، وراجع الملخّص، ثم احفظ.</p>
+      </div>
+      <div class="lt-qa">
+        <h3>أقدر أجهّزه لأمي أو أبي؟</h3>
+        <p>نعم. ثبّته على هاتفهما نفسه وأدخل أدويتهما ومواعيدهما فيه، فتصلهما التذكيرات على هاتفهما. لا يوجد حساب، ولا ربط بهاتفك.</p>
+      </div>
+      <div class="lt-qa">
+        <h3>كيف أضيف شخصاً آخر؟</h3>
+        <p>من «الإعدادات» اضغط «شخص جديد» (يحتاج خطة). وفي أول مرة يسألك التطبيق لمن الأدوية الموجودة، حتى لا يختلط شيء.</p>
+      </div>
+      <div class="lt-qa">
+        <h3>كيف أضيف موعداً من رسالة؟</h3>
+        <p>انسخ رسالة المستشفى، وافتح «موعد جديد» واضغط «لصق من رسالة»، أو اختر صورة لها. وراجع التاريخ والوقت المقروءين قبل الحفظ.</p>
+      </div>
+      <div class="lt-qa">
+        <h3>هل يخبرني التطبيق بما آخذه؟</h3>
+        <p>لا. يذكّرك بما أدخلته أنت. لا يحسب الجرعات، وليس فيه معلومات عن الأدوية، ولا يقدّم نصيحة. اتبع تعليمات طبيبك أو الصيدلي.</p>
+      </div>
+      <div class="lt-qa">
+        <h3>كيف أقفل التطبيق أو أخفي التفاصيل في الإشعارات؟</h3>
+        <p>في «الإعدادات» تحت «الخصوصية» فعّل «قفل التطبيق بالوجه»، وإذا تعذّر التعرف على الوجه يُستخدم رمز الهاتف نفسه. و«إخفاء الأسماء والتفاصيل في الإشعارات» مع إعدادات التذكير.</p>
+      </div>
+      <div class="lt-qa">
+        <h3>كيف أستعيد الخطة أو ألغيها؟</h3>
+        <p>على هاتف جديد، افتح «الإعدادات» › «الاشتراك» واضغط «استعادة المشتريات». والاشتراك الشهري يُدار ويُلغى من إعدادات حسابك في <bdi>App Store</bdi>. وإذا اشتريت خطة مدى الحياة وعندك اشتراك شهري، فألغِ الاشتراك بنفسك، لأن <bdi>Apple</bdi> لا تلغيه تلقائياً.</p>
+      </div>
+      <div class="lt-qa">
+        <h3>كيف أمسح كل شيء؟</h3>
+        <p>«مسح كل البيانات» في آخر «الإعدادات» يمسح كل ما يحفظه التطبيق على الهاتف. وإن أردت نسخة من السجل فاحفظه ملف <bdi>PDF</bdi> أولاً. وحذف التطبيق يمسح كل شيء كذلك.</p>
+      </div>
+      <div class="lt-qa lt-qa--contact">
+        <h3>تواصل معنا</h3>
+        <p><bdi><a href="mailto:support@saud.im">support@saud.im</a></bdi>. ونرجو ألا ترسل صوراً للشاشة تُظهر أسماء أو أدوية حقيقية، إلا إذا كنت لا تمانع مشاركتها.</p>
+      </div>
+      <div class="lt-qa lt-doc-links">
+        <a href="/latansa/privacy/">سياسة الخصوصية</a>
+        <a href="/latansa/terms/">شروط الاستخدام</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="pc-site-footer">
+  <div class="pc-site-footer__identity"><strong>LA TANSA · SAUD APPS</strong><span><span data-en>Your medication on time, your appointment on its day</span><span data-ar>دواؤك في وقته، وموعدك في يومه</span></span></div>
+  <nav aria-label="Footer navigation" data-aria-en="Footer navigation" data-aria-ar="تنقّل التذييل">
+    <a href="/"><span data-en>Home</span><span data-ar>الرئيسية</span></a>
+    <a href="/sshift/">SShift</a>
+    <a href="/phonespace/">PhoneSpace</a>
+    <a href="/filed/">Filed</a>
+    <a href="/dufaat/">Dufaat</a>
+    <a href="/dabta/"><span data-en>Dabta</span><span data-ar>ضبطة</span></a>
+    <a href="/latansa/" aria-current="page"><span data-en>La Tansa</span><span data-ar>لا تنسى</span></a>
+    <a href="/about/"><span data-en>About</span><span data-ar>عن المطوّر</span></a>
+    <a href="/support/"><span data-en>Support</span><span data-ar>الدعم</span></a>
+    <a href="/legal/"><span data-en>Legal</span><span data-ar>الشؤون القانونية</span></a>
+    <a href="/latansa/privacy/"><span data-en>Privacy policy</span><span data-ar>سياسة الخصوصية</span></a>
+    <a href="/latansa/terms/"><span data-en>Terms of use</span><span data-ar>شروط الاستخدام</span></a>
+    <a href="/latansa/#support"><span data-en>La Tansa support</span><span data-ar>دعم لا تنسى</span></a>
+  </nav>
+  <div class="pc-site-footer__base"><span><span data-en>© 2026 Saud Apps</span><span data-ar>© 2026 تطبيقات سعود</span></span><a href="mailto:support@saud.im">support@saud.im</a></div>
+</footer>
+
+<script src="/assets/product-cinema-core.js?v=20260825-bilingual1" defer></script>
+<script src="/latansa/product-cinema.js?v=latansa-1" defer></script>
+</body>
+</html>

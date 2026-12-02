@@ -1,0 +1,653 @@
+/* La Tansa — route-local Product Cinema chapter and reading pages.
+   Coffee and saffron on cream: the app's own colour tokens, its single
+   coffee «now» ticket with a dashed tear line and round notches, frosted
+   rows, and real screens from the app over a made-up family.
+   Loaded only by /latansa/ routes, so :root overrides stay inside this route. */
+
+@font-face {
+  font-family: "Noto Kufi Arabic";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/latansa/assets/fonts/NotoKufiArabic-Regular.woff2") format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+}
+
+@font-face {
+  font-family: "Noto Kufi Arabic";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/latansa/assets/fonts/NotoKufiArabic-Medium.woff2") format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+}
+
+@font-face {
+  font-family: "Noto Kufi Arabic";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/latansa/assets/fonts/NotoKufiArabic-SemiBold.woff2") format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+}
+
+/* ── Tokens. Light first; dark follows the stored choice, or the system
+   preference when JavaScript is unavailable. */
+:root {
+  color-scheme: light;
+
+  --lt-bg-1: #f3e3c8;
+  --lt-bg-2: #f8eedd;
+  --lt-bg-3: #fcf7ee;
+  --lt-glow-a: rgba(232, 169, 58, .26);
+  --lt-glow-b: rgba(255, 255, 255, .85);
+  --lt-glass: rgba(255, 252, 246, .70);
+  --lt-solid: #fffcf6;
+  --lt-hairline: rgba(74, 43, 27, .13);
+  --lt-hairline-strong: rgba(74, 43, 27, .24);
+  --lt-tear: rgba(74, 43, 27, .30);
+  --lt-ink: #2c1a10;
+  --lt-ink-2: #6b5343;
+  --lt-accent: #4a2b1b;
+  --lt-on-accent: #f6e7cf;
+  --lt-tile: rgba(74, 43, 27, .08);
+  --lt-device-shadow: 0 46px 90px -46px rgba(74, 43, 27, .55), 0 12px 30px -18px rgba(74, 43, 27, .3);
+  --lt-ticket-shadow: 0 18px 40px -22px rgba(74, 43, 27, .5);
+  --lt-bezel: #24140c;
+
+  /* The coffee «now» ticket is the same in both themes. */
+  --lt-now-1: #6f432b;
+  --lt-now-2: #4a2b1b;
+  --lt-now-3: #2e190f;
+  --lt-now-line: rgba(246, 231, 207, .22);
+  --lt-now-ink: #fbf1e2;
+  --lt-now-ink-2: #e6cdb0;
+  --lt-now-tear: rgba(246, 231, 207, .38);
+  --lt-saffron: #e8a93a;
+  --lt-saffron-light: #f2c56b;
+  --lt-on-saffron: #2c1a10;
+
+  --lt-num: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --lt-font: "Noto Kufi Arabic", var(--lt-num);
+  --lt-display: "Noto Kufi Arabic", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  /* Shared shell tokens, re-pointed at the La Tansa palette for this route. */
+  --pc-paper: #fcf7ee;
+  --pc-paper-soft: #f3e3c8;
+  --pc-ink: #2c1a10;
+  --pc-muted: #6b5343;
+  --pc-line: rgba(74, 43, 27, .13);
+  --pc-line-strong: rgba(74, 43, 27, .34);
+  --pc-panel: rgba(255, 252, 246, .82);
+  --pc-signal: #4a2b1b;
+  --pc-signal-soft: #6f432b;
+  --pc-sans: var(--lt-font);
+  --pc-shadow: 0 32px 90px rgba(74, 43, 27, .16), 0 6px 22px rgba(74, 43, 27, .1);
+  --brand-mark-accent: var(--lt-accent);
+
+  --lt-paint:
+    radial-gradient(75% 45% at 100% 0%, var(--lt-glow-a), transparent 70%),
+    radial-gradient(80% 40% at 0% 100%, var(--lt-glow-b), transparent 70%),
+    linear-gradient(180deg, var(--lt-bg-1), var(--lt-bg-2) 50%, var(--lt-bg-3));
+  --lt-paint-rtl:
+    radial-gradient(75% 45% at 0% 0%, var(--lt-glow-a), transparent 70%),
+    radial-gradient(80% 40% at 100% 100%, var(--lt-glow-b), transparent 70%),
+    linear-gradient(180deg, var(--lt-bg-1), var(--lt-bg-2) 50%, var(--lt-bg-3));
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --lt-bg-1: #24140c;
+    --lt-bg-2: #170d08;
+    --lt-bg-3: #0d0705;
+    --lt-glow-a: rgba(122, 74, 46, .70);
+    --lt-glow-b: rgba(232, 169, 58, .14);
+    --lt-glass: rgba(255, 236, 214, .07);
+    --lt-solid: #2b1a11;
+    --lt-hairline: rgba(246, 231, 207, .15);
+    --lt-hairline-strong: rgba(246, 231, 207, .24);
+    --lt-tear: rgba(246, 231, 207, .32);
+    --lt-ink: #f8ecdb;
+    --lt-ink-2: #d6c0a6;
+    --lt-accent: #e8a93a;
+    --lt-on-accent: #2c1a10;
+    --lt-tile: rgba(255, 236, 214, .09);
+    --lt-device-shadow: 0 46px 90px -40px rgba(0, 0, 0, .8), 0 12px 30px -18px rgba(0, 0, 0, .6);
+    --lt-ticket-shadow: 0 18px 40px -20px rgba(0, 0, 0, .7);
+    --lt-bezel: #050302;
+    --pc-paper: #0d0705;
+    --pc-paper-soft: #24140c;
+    --pc-ink: #f8ecdb;
+    --pc-muted: #d6c0a6;
+    --pc-line: rgba(246, 231, 207, .15);
+    --pc-line-strong: rgba(246, 231, 207, .34);
+    --pc-panel: rgba(36, 20, 12, .84);
+    --pc-signal: #e8a93a;
+    --pc-signal-soft: #f2c56b;
+    --pc-shadow: 0 36px 100px rgba(0, 0, 0, .55), 0 7px 24px rgba(0, 0, 0, .35);
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --lt-bg-1: #24140c;
+  --lt-bg-2: #170d08;
+  --lt-bg-3: #0d0705;
+  --lt-glow-a: rgba(122, 74, 46, .70);
+  --lt-glow-b: rgba(232, 169, 58, .14);
+  --lt-glass: rgba(255, 236, 214, .07);
+  --lt-solid: #2b1a11;
+  --lt-hairline: rgba(246, 231, 207, .15);
+  --lt-hairline-strong: rgba(246, 231, 207, .24);
+  --lt-tear: rgba(246, 231, 207, .32);
+  --lt-ink: #f8ecdb;
+  --lt-ink-2: #d6c0a6;
+  --lt-accent: #e8a93a;
+  --lt-on-accent: #2c1a10;
+  --lt-tile: rgba(255, 236, 214, .09);
+  --lt-device-shadow: 0 46px 90px -40px rgba(0, 0, 0, .8), 0 12px 30px -18px rgba(0, 0, 0, .6);
+  --lt-ticket-shadow: 0 18px 40px -20px rgba(0, 0, 0, .7);
+  --lt-bezel: #050302;
+  --pc-paper: #0d0705;
+  --pc-paper-soft: #24140c;
+  --pc-ink: #f8ecdb;
+  --pc-muted: #d6c0a6;
+  --pc-line: rgba(246, 231, 207, .15);
+  --pc-line-strong: rgba(246, 231, 207, .34);
+  --pc-panel: rgba(36, 20, 12, .84);
+  --pc-signal: #e8a93a;
+  --pc-signal-soft: #f2c56b;
+  --pc-shadow: 0 36px 100px rgba(0, 0, 0, .55), 0 7px 24px rgba(0, 0, 0, .35);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  :root[data-theme],
+  :root:not([data-theme]) { --lt-glass: var(--lt-solid); }
+}
+
+/* ── Page canvas: the app's vertical gradient and two corner glows. */
+body.pc-latansa {
+  position: relative;
+  isolation: isolate;
+  background: var(--lt-bg-3);
+  color: var(--lt-ink);
+  font-family: var(--lt-font);
+}
+
+body.pc-latansa::before {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  background: var(--lt-paint);
+}
+
+html[dir="rtl"] body.pc-latansa::before { background: var(--lt-paint-rtl); }
+
+body.pc-latansa > main,
+body.pc-latansa > footer { position: relative; z-index: 1; }
+
+body.pc-latansa ::selection { background: var(--lt-accent); color: var(--lt-on-accent); }
+body.pc-latansa .pc-site-skip { background: var(--lt-solid); }
+html[lang="ar"] body.pc-latansa { line-height: 1.7; }
+
+.lt-num { font-family: var(--lt-num); font-variant-numeric: tabular-nums; }
+
+/* ── Shell additions (header and footer use the shared pc-site classes).
+   The readable shell sizes match the other product chapters. */
+.pc-latansa .pc-site-brand small { font-size: 10px; }
+.pc-latansa .pc-site-nav a { font-size: 11px; }
+.pc-latansa .pc-site-footer__identity > span { font-size: 13px; line-height: 1.5; }
+.pc-latansa .pc-site-footer nav a { font-size: 11px; }
+.pc-latansa .pc-site-footer__base { font-size: 11px; line-height: 1.5; }
+html[lang="ar"] .pc-latansa :is(.pc-site-nav a, .pc-site-footer nav a, .pc-site-menu nav a) { font-size: 13px; }
+.pc-latansa :is(.pc-site-theme button, .pc-site-lang button, .pc-site-menu summary) { font-size: 10px; }
+@media (max-width: 720px) {
+  .pc-latansa :is(.pc-site-theme button, .pc-site-lang button, .pc-site-menu summary) { font-size: 9px; }
+}
+html[lang="ar"] .pc-latansa :is(.pc-site-theme button, .pc-site-lang button, .pc-site-menu summary) { font-size: 12px; }
+.pc-latansa .pc-site-lang [data-lang-btn="ar"] { font-size: 13px; }
+html[lang="ar"] .pc-latansa .lt-actions :is(.pc-site-action, .lt-soon) { font-size: 13px; }
+
+.pc-latansa .pc-site-footer__identity strong { letter-spacing: .01em; }
+.pc-latansa .pc-site-footer { background: color-mix(in srgb, var(--lt-bg-1) 55%, transparent); }
+.pc-latansa .pc-site-header { border-bottom-color: var(--lt-hairline-strong); }
+
+/* ── The icon tile. A neutral placeholder until the app's icon is chosen:
+   the coffee ticket with its saffron dot and tear line. */
+.lt-icon {
+  position: relative;
+  width: 76px;
+  height: 76px;
+  flex: none;
+  border-radius: 22.5%;
+  background: linear-gradient(160deg, var(--lt-now-1), var(--lt-now-2) 55%, var(--lt-now-3));
+  box-shadow: 0 14px 28px -16px rgba(46, 25, 15, .7), 0 0 0 1px var(--lt-hairline);
+  overflow: hidden;
+}
+.lt-icon::before {
+  content: "";
+  position: absolute;
+  inset-inline: 14%;
+  top: 58%;
+  border-top: 2px dashed var(--lt-now-tear);
+}
+.lt-icon::after {
+  content: "";
+  position: absolute;
+  width: 18%;
+  height: 18%;
+  top: 26%;
+  inset-inline-start: 22%;
+  border-radius: 50%;
+  background: var(--lt-saffron);
+}
+
+/* ── Opening. */
+.lt-opening {
+  width: min(100% - (var(--pc-pad) * 2), 1320px);
+  margin: 0 auto;
+  padding: calc(92px + clamp(36px, 6vw, 84px)) 0 clamp(56px, 8vw, 112px);
+}
+
+.pc-latansa .lt-edition {
+  margin-bottom: clamp(28px, 4.5vw, 56px);
+  padding-bottom: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
+  border-bottom: 1px solid var(--lt-hairline-strong);
+  color: var(--lt-ink-2);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+.lt-opening__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(300px, .92fr);
+  align-items: center;
+  gap: clamp(36px, 6vw, 104px);
+}
+
+.pc-latansa .lt-lockup { display: inline-flex; align-items: center; gap: 16px; margin-bottom: clamp(26px, 4vw, 42px); }
+.lt-lockup > span { display: grid; gap: 2px; }
+.lt-lockup strong { font-family: var(--lt-display); font-size: 30px; font-weight: 600; letter-spacing: -.02em; line-height: 1.1; }
+.lt-lockup small { color: var(--lt-ink-2); font-size: 13px; font-weight: 500; }
+
+.lt-opening h1 {
+  max-width: 12ch;
+  font-family: var(--lt-display);
+  font-size: clamp(46px, 6.4vw, 94px);
+  font-weight: 600;
+  letter-spacing: -.045em;
+  line-height: .98;
+}
+
+.pc-latansa .lt-lede {
+  max-width: 34em;
+  margin-top: clamp(22px, 3vw, 32px);
+  color: var(--lt-ink-2);
+  font-size: clamp(17px, 1.6vw, 20px);
+  line-height: 1.6;
+}
+
+.pc-latansa .lt-meta {
+  margin-top: 28px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 0;
+  color: var(--lt-ink-2);
+  font-size: 13px;
+  font-weight: 500;
+}
+.lt-meta > span { padding-inline: 12px; border-inline-start: 1px solid var(--lt-hairline-strong); }
+.lt-meta > span:first-child { padding-inline-start: 0; border-inline-start: 0; }
+
+.lt-actions { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 10px; }
+
+/* «Coming soon»: a status, not a link. Drawn as the app's saffron button. */
+.lt-soon {
+  min-height: 44px;
+  padding: 10px 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border-radius: 999px;
+  background: var(--lt-saffron);
+  color: var(--lt-on-saffron);
+  font-size: 13px;
+  font-weight: 600;
+}
+.lt-soon::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--lt-now-2); }
+
+/* ── Screens: a real capture in a phone frame. Each language shows its own
+   capture; the hidden one is never fetched (lazy and not rendered). */
+.lt-device {
+  width: min(100%, 360px);
+  margin-inline: auto;
+  padding: 10px;
+  border-radius: 54px;
+  background: var(--lt-bezel);
+  box-shadow: var(--lt-device-shadow), inset 0 0 0 1px rgba(255, 255, 255, .06);
+}
+.lt-device img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 820 / 1781;
+  border-radius: 44px;
+  background: var(--lt-bg-1);
+}
+.lt-device--hero { width: min(100%, 390px); }
+
+.lt-figure { margin: 0; display: grid; justify-items: center; gap: 16px; }
+.lt-figure figcaption {
+  max-width: 30em;
+  color: var(--lt-ink-2);
+  font-size: 13px;
+  line-height: 1.55;
+  text-align: center;
+}
+
+.lt-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; width: min(100%, 560px); }
+.lt-pair .lt-device { padding: 7px; border-radius: 38px; }
+.lt-pair .lt-device img { border-radius: 31px; }
+
+/* ── Chapters. */
+.lt-chapters { position: relative; }
+.lt-chapter {
+  width: min(100% - (var(--pc-pad) * 2), 1240px);
+  margin: 0 auto;
+  padding: clamp(56px, 7.5vw, 108px) 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 420px);
+  align-items: center;
+  gap: clamp(36px, 7vw, 120px);
+  border-top: 1px solid var(--lt-hairline-strong);
+}
+.lt-chapter--flip { grid-template-columns: minmax(300px, 420px) minmax(0, 1fr); }
+.lt-chapter--flip .lt-chapter__copy { order: 2; }
+.lt-chapter--wide { grid-template-columns: minmax(0, 1fr) minmax(320px, 560px); }
+.lt-chapter__copy { max-width: 600px; }
+
+.pc-latansa .lt-kicker {
+  margin-bottom: 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--lt-accent);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+.lt-kicker::after { content: ""; width: 44px; height: 1px; background: currentColor; opacity: .5; }
+
+.lt-chapter h2,
+.lt-plans h2,
+.lt-support h2 {
+  font-family: var(--lt-display);
+  font-size: clamp(32px, 4.2vw, 58px);
+  font-weight: 600;
+  letter-spacing: -.035em;
+  line-height: 1.04;
+}
+
+.pc-latansa .lt-chapter__copy > p {
+  margin-top: 20px;
+  color: var(--lt-ink-2);
+  font-size: clamp(16px, 1.45vw, 18px);
+  line-height: 1.6;
+}
+
+.lt-points {
+  margin: 26px 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--lt-ink);
+  font-size: 16px;
+  line-height: 1.55;
+}
+.lt-points li { position: relative; padding-inline-start: 26px; }
+.lt-points li + li { margin-top: 14px; }
+.lt-points li::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 2px;
+  top: .55em;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--lt-saffron);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--lt-saffron) 22%, transparent);
+}
+
+/* ── Tickets: the app's own form. A body, a dashed tear line with two
+   round notches, and a stub. */
+.lt-ticket {
+  --notch-bg: var(--lt-bg-2);
+  position: relative;
+  border-radius: 24px;
+  border: 1px solid var(--lt-hairline);
+  background: var(--lt-glass);
+  color: var(--lt-ink);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+}
+.lt-ticket__body { padding: 26px 26px 22px; }
+.lt-ticket__stub {
+  position: relative;
+  padding: 20px 26px 24px;
+  border-top: 2px dashed var(--lt-tear);
+}
+.lt-ticket__stub::before,
+.lt-ticket__stub::after {
+  content: "";
+  position: absolute;
+  top: -12px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--notch-bg);
+  box-shadow: inset 0 0 0 1px var(--lt-hairline);
+}
+.lt-ticket__stub::before { left: -12px; }
+.lt-ticket__stub::after { right: -12px; }
+
+.lt-ticket--now {
+  border-color: var(--lt-now-line);
+  background: linear-gradient(160deg, var(--lt-now-1), var(--lt-now-2) 55%, var(--lt-now-3));
+  color: var(--lt-now-ink);
+  box-shadow: var(--lt-ticket-shadow);
+}
+.lt-ticket--now .lt-ticket__stub { border-top-color: var(--lt-now-tear); }
+.lt-ticket--now .lt-ticket__stub::before,
+.lt-ticket--now .lt-ticket__stub::after { box-shadow: none; }
+
+/* ── Plans. */
+.lt-plans {
+  width: min(100% - (var(--pc-pad) * 2), 1240px);
+  margin: 0 auto;
+  padding: clamp(64px, 8vw, 120px) 0;
+  border-top: 1px solid var(--lt-hairline-strong);
+}
+.lt-plans__head { max-width: 680px; }
+.pc-latansa .lt-plans__head p { margin-top: 18px; color: var(--lt-ink-2); font-size: clamp(16px, 1.45vw, 18px); line-height: 1.6; }
+
+.lt-plans__grid {
+  margin-top: clamp(32px, 4vw, 48px);
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+  align-items: stretch;
+  gap: 24px;
+}
+.lt-plans__grid .lt-ticket { display: flex; flex-direction: column; }
+.lt-plans__grid .lt-ticket__body { flex: 1 1 auto; }
+
+.lt-plan__label { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.lt-plan__label strong { font-family: var(--lt-display); font-size: 26px; font-weight: 600; letter-spacing: -.02em; line-height: 1.2; }
+.lt-plan__label small { font-size: 13px; font-weight: 600; color: var(--lt-ink-2); }
+.lt-ticket--now .lt-plan__label small { color: var(--lt-saffron-light); }
+
+.lt-plan__list { margin: 20px 0 0; padding: 0; list-style: none; font-size: 16px; line-height: 1.5; }
+.lt-plan__list li { position: relative; padding-inline-start: 28px; }
+.lt-plan__list li + li { margin-top: 12px; }
+.lt-plan__list li::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 2px;
+  top: .3em;
+  width: 7px;
+  height: 12px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+  opacity: .7;
+}
+
+.lt-plan__stub { color: var(--lt-ink-2); font-size: 14px; line-height: 1.55; }
+.lt-ticket--now .lt-plan__stub { color: var(--lt-now-ink-2); }
+.lt-plan__stub strong { display: block; margin-bottom: 4px; color: var(--lt-ink); font-size: 15px; font-weight: 600; }
+.lt-ticket--now .lt-plan__stub strong { color: var(--lt-now-ink); }
+
+.pc-latansa .lt-plans__note {
+  max-width: 760px;
+  margin-top: 26px;
+  color: var(--lt-ink-2);
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+/* ── «A reminder only» line. */
+.lt-disclaimer {
+  width: min(100% - (var(--pc-pad) * 2), 1240px);
+  margin: 0 auto;
+  padding: 0 0 clamp(64px, 8vw, 110px);
+}
+.lt-disclaimer .lt-ticket { max-width: 760px; margin-inline: auto; text-align: center; }
+.lt-disclaimer .lt-ticket__body { padding: 28px 28px 22px; }
+.lt-disclaimer strong { display: block; font-family: var(--lt-display); font-size: clamp(20px, 2.2vw, 26px); font-weight: 600; line-height: 1.35; }
+.lt-disclaimer p { color: var(--lt-ink-2); font-size: 15px; line-height: 1.6; }
+
+/* ── Support: the last section of the page. */
+.lt-support {
+  width: min(100% - (var(--pc-pad) * 2), 1240px);
+  margin: 0 auto;
+  padding: clamp(64px, 8vw, 120px) 0;
+  display: grid;
+  grid-template-columns: minmax(260px, 380px) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(36px, 6vw, 96px);
+  border-top: 1px solid var(--lt-hairline-strong);
+}
+.lt-support__intro { position: sticky; top: 32px; }
+.pc-latansa .lt-support__intro p { margin-top: 18px; color: var(--lt-ink-2); font-size: clamp(16px, 1.45vw, 18px); line-height: 1.6; }
+.lt-qa { padding: 26px 0; border-top: 1px solid var(--lt-hairline-strong); color: var(--lt-ink-2); font-size: 16px; line-height: 1.65; }
+.lt-qa:first-child { border-top: 0; padding-top: 0; }
+.pc-latansa .lt-qa h3 { margin: 0 0 12px; color: var(--lt-ink); font-size: clamp(18px, 1.6vw, 21px); font-weight: 600; letter-spacing: -.01em; line-height: 1.35; }
+.pc-latansa .lt-qa p { margin: 0 0 12px; }
+.pc-latansa .lt-qa > :last-child { margin-bottom: 0; }
+.pc-latansa .lt-qa a,
+.pc-latansa .lt-doc-links a,
+.pc-latansa .lt-doc .prose a { color: var(--lt-ink); text-decoration-color: var(--lt-accent); text-underline-offset: 4px; overflow-wrap: anywhere; }
+.lt-qa--contact { margin-top: 8px; padding: 24px; border: 1px solid var(--lt-hairline); border-radius: 18px; background: var(--lt-glass); }
+.lt-qa--contact + .lt-qa { border-top: 0; }
+
+/* ── Legal reading pages (shared information layout, La Tansa palette). */
+body.pc-info.pc-latansa > main::before { display: none; }
+.lt-doc .prose { margin-top: clamp(36px, 5vw, 56px); color: var(--lt-ink-2); }
+.lt-doc .prose h2 { color: var(--lt-ink); }
+.lt-doc .prose blockquote {
+  margin: 18px 0;
+  padding: 16px 20px;
+  border-inline-start: 3px solid var(--lt-saffron);
+  border-radius: 12px;
+  background: var(--lt-glass);
+  color: var(--lt-ink);
+}
+.lt-doc .prose blockquote p { margin: 0; }
+.lt-doc .prose ul { padding-inline-start: 22px; }
+.lt-doc .prose li + li { margin-top: 8px; }
+.lt-doc .doc-meta { font-family: var(--lt-num); }
+.lt-doc [data-ar] .doc-meta { font-family: var(--lt-font); }
+.lt-doc .crumb a { color: inherit; }
+.lt-doc .eyebrow { color: var(--lt-accent); }
+.lt-doc-links {
+  margin-top: clamp(40px, 6vw, 64px);
+  padding-top: 22px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+  border-top: 1px solid var(--lt-hairline-strong);
+  font-size: 15px;
+  font-weight: 500;
+}
+.lt-doc-links a { min-height: 44px; display: inline-flex; align-items: center; }
+
+/* ── Arabic typography: Noto Kufi Arabic, natural spacing, roomier lines. */
+html[lang="ar"] .pc-latansa :is(.lt-edition, .lt-kicker) { letter-spacing: 0; text-transform: none; }
+html[lang="ar"] .pc-latansa .lt-opening h1 { max-width: 17ch; font-size: clamp(40px, 5.4vw, 80px); letter-spacing: 0; line-height: 1.3; }
+html[lang="ar"] .pc-latansa :is(.lt-chapter h2, .lt-plans h2, .lt-support h2) { font-size: clamp(28px, 3.6vw, 50px); letter-spacing: 0; line-height: 1.38; }
+html[lang="ar"] .pc-latansa :is(.lt-lockup strong, .lt-plan__label strong) { letter-spacing: 0; line-height: 1.4; }
+html[lang="ar"] .pc-latansa :is(.lt-lede, .lt-points, .lt-chapter__copy > p, .lt-plans__head p, .lt-plans__note, .lt-plan__list, .lt-support__intro p, .lt-qa) { line-height: 1.85; }
+html[lang="ar"] .pc-latansa .lt-qa h3 { letter-spacing: 0; line-height: 1.6; }
+html[lang="ar"] .pc-latansa .lt-disclaimer strong { line-height: 1.6; }
+html[lang="ar"] body.pc-info.pc-latansa :is(h1, .section-title, .prose h2) { font-family: var(--lt-font); font-weight: 600; letter-spacing: 0; line-height: 1.35; }
+html[lang="ar"] body.pc-info.pc-latansa h1 { font-size: clamp(34px, 5.4vw, 64px); }
+html[lang="ar"] body.pc-info.pc-latansa .prose h2 { font-size: clamp(23px, 3vw, 32px); }
+html[lang="ar"] body.pc-info.pc-latansa .prose { line-height: 1.9; }
+html[lang="ar"] .pc-latansa :is(.crumb, .eyebrow, .doc-meta) { letter-spacing: 0; text-transform: none; }
+
+/* ── Responsive. */
+@media (max-width: 1000px) {
+  .lt-opening__layout { grid-template-columns: minmax(0, 1fr); }
+  .lt-opening h1 { max-width: 14ch; }
+  .lt-chapter,
+  .lt-chapter--flip,
+  .lt-chapter--wide { grid-template-columns: 1fr; }
+  .lt-chapter--flip .lt-chapter__copy { order: 0; }
+  .lt-chapter__copy { max-width: 640px; }
+  .lt-plans__grid { grid-template-columns: 1fr; }
+  .lt-support { grid-template-columns: 1fr; }
+  .lt-support__intro { position: static; }
+}
+
+@media (max-width: 620px) {
+  .lt-opening { width: min(100% - 32px, 1320px); padding-top: calc(68px + 32px); }
+  .pc-latansa .lt-edition { font-size: 10px; letter-spacing: .1em; }
+  .lt-icon { width: 64px; height: 64px; }
+  .lt-lockup strong { font-size: 26px; }
+  .lt-opening h1 { font-size: clamp(40px, 12vw, 56px); }
+  html[lang="ar"] .pc-latansa .lt-opening h1 { font-size: clamp(34px, 10vw, 48px); }
+  .lt-actions :is(.pc-site-action, .lt-soon) { flex: 1 1 auto; justify-content: center; }
+  .lt-chapter,
+  .lt-plans,
+  .lt-support,
+  .lt-disclaimer { width: min(100% - 32px, 1240px); }
+  .lt-device { width: min(100%, 320px); padding: 8px; border-radius: 46px; }
+  .lt-device img { border-radius: 38px; }
+  .lt-pair { gap: 10px; }
+  .lt-pair .lt-device { padding: 5px; border-radius: 26px; }
+  .lt-pair .lt-device img { border-radius: 21px; }
+  .lt-ticket__body { padding: 22px 20px 18px; }
+  .lt-ticket__stub { padding: 18px 20px 20px; }
+  .lt-qa--contact { padding: 18px; }
+}
+
+@media (max-width: 500px) {
+  .lt-meta > span { border: 0; margin-inline-end: 12px; padding: 0; }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .lt-qa a:hover,
+  .lt-doc-links a:hover,
+  .lt-doc .prose a:hover { text-decoration-thickness: 2px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pc-latansa * { scroll-behavior: auto !important; }
+}

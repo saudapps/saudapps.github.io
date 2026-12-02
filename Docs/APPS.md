@@ -25,6 +25,19 @@ Their primary routes contain the required `data-app`, `data-field`, and
 The Dabta landing and shared navigation changes become public after the website
 publication. Its pages retain the existing search-index settings.
 
+## Coming soon
+
+| App | Website | Privacy | Terms | Public App Store state |
+|---|---|---|---|---|
+| La Tansa (لا تنسى) | [saud.im/latansa](https://saud.im/latansa/) | [Privacy](https://saud.im/latansa/privacy/) | [Terms](https://saud.im/latansa/terms/) | Coming soon / in development · no App Store ID yet |
+
+La Tansa is a Phase 1 coming-soon product (see
+[`ADD_NEW_APP.md`](ADD_NEW_APP.md)): its three pages are public and listed in
+`sitemap.xml`, but it is wired into neither release-data system, carries no
+`data-app` or `data-releases` hooks, and has no homepage card or shared
+navigation entry. Its pages carry a neutral placeholder tile until the app icon
+is chosen. When it is approved on the App Store, follow Phase 2.
+
 ## Promptbook
 
 | Field | Current state |

@@ -1,5 +1,13 @@
 # saud.im — Current State
 
+## 2026-12-02 La Tansa coming-soon candidate
+
+- `VERIFIED`: Branch `claude/latansa-coming-soon` adds the La Tansa product
+  page, privacy policy and terms as a Phase 1 coming-soon product and lists
+  them in `sitemap.xml` and `APPS.md`. Homepage, shared navigation, release
+  data and other routes are unchanged.
+- `PENDING`: Saud's approval of the pages and of publication to `main`.
+
 ## 2026-11-22 Dabta website published
 
 - Dabta 1.0 is available on the App Store. The website candidate adds its
