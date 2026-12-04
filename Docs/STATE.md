@@ -4,8 +4,11 @@
 
 - La Tansa joins the homepage (card 06, the sequence, the mobile list; every
   count reads six), the shared navigation of every page, and the Legal and
-  Support pages; the header menu folds at 1380 px. On branch
-  `claude/latansa-live`; publication pending.
+  Support pages; the header menu folds at 1380 px.
+- `VERIFIED`: published on Saud's approval as `1c9a5f6` after an independent
+  review whose findings were fixed; Pages deployed it and the live homepage,
+  shared styles and scripts, icon, Legal, Support, About and SShift pages
+  matched the commit.
 
 ## 2026-12-05 La Tansa Live
 

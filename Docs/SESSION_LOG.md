@@ -43,7 +43,12 @@ Public repo: keep entries free of secrets and private local machine paths.
 - Open / next: none for La Tansa.
 - Deploy state: on branch `claude/latansa-live`; published to `main` on Saud's
   approval («نعم، أضفه») after an independent review.
-- Live-check: once GitHub Pages has published.
+- Live-check: published as `1c9a5f6`; the live homepage, `product-cinema.css`,
+  `product-cinema.js`, `product-cinema-site.css`, `product-cinema-info.js`, the
+  icon and the Legal, Support, About and SShift pages returned 200 and matched
+  the commit; the homepage shows six cards (La Tansa 06, iOS · v1.0) with no
+  horizontal overflow, and the sequence card clears the chapter label at
+  1440 x 760.
 - ChatGPT review: none.
 
 ## 2026-12-05 — La Tansa goes Live (Phase 2)
