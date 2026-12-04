@@ -39,7 +39,11 @@ Public repo: keep entries free of secrets and private local machine paths.
 - Deploy state: on branch `claude/latansa-live`; published to `main` on Saud's
   approval («نعم، حدّثها») after an independent review (wiring, public safety,
   rendering and accessibility) whose findings were fixed.
-- Live-check: `/latansa/` once GitHub Pages has published.
+- Live-check: published as `89a9b2f`; the release sync added La Tansa 1.0 to
+  `releases.json` (`1d925df`) and Pages deployed it. On https://saud.im/latansa/
+  the page, stylesheet, icon, `app-data.js` and `releases.json` returned 200 and
+  matched the commit; the button opens the App Store page, the version badge
+  reads iOS · v1.0, «What's new» shows 1.0, no horizontal overflow at 390 px.
 - ChatGPT review: none.
 
 ## 2026-12-04 — La Tansa page: the new sample's pictures

@@ -6,6 +6,8 @@
   carries the App Store button, the live badges, the «What's new» section and
   the app's icon; La Tansa is in `app-data.js` and `scripts/fetch-releases.mjs`.
   The homepage and shared navigation are unchanged.
+- `VERIFIED`: published on Saud's approval as `89a9b2f`; the release sync added
+  La Tansa to `releases.json`; the live page matched the commit.
 
 ## 2026-12-02 La Tansa coming-soon pages published
 
