@@ -36,8 +36,10 @@ Public repo: keep entries free of secrets and private local machine paths.
   a La Tansa card there is a separate, approved homepage change.
 - Open / next: confirm `releases.json` picks up La Tansa after the push; then,
   on Saud's word, the homepage card.
-- Deploy state: see the entry's commit; published to `main` on Saud's approval.
-- Live-check: `/latansa/` after publication.
+- Deploy state: on branch `claude/latansa-live`; published to `main` on Saud's
+  approval («نعم، حدّثها») after an independent review (wiring, public safety,
+  rendering and accessibility) whose findings were fixed.
+- Live-check: `/latansa/` once GitHub Pages has published.
 - ChatGPT review: none.
 
 ## 2026-12-04 — La Tansa page: the new sample's pictures

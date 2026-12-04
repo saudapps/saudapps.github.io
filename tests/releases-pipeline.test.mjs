@@ -43,6 +43,7 @@ test('APPS keys stay aligned with the public release hooks', () => {
     'dufaat',
     'filed',
     'dabta',
+    'latansa',
   ]);
 });
 
@@ -281,7 +282,7 @@ test('failure with no existing releases.json at all is unsafe', async () => {
   assert.equal(result.ok, false);
   assert.deepEqual(
     result.failures.map(f => f.app),
-    ['sshift', 'phonespace', 'dufaat', 'filed', 'dabta']
+    ['sshift', 'phonespace', 'dufaat', 'filed', 'dabta', 'latansa']
   );
   assert.equal(result.json, undefined);
 });

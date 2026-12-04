@@ -26,8 +26,8 @@ Their primary routes contain the required `data-app`, `data-field`, and
 The Dabta landing and shared navigation changes become public after the website
 publication. Its pages retain the existing search-index settings.
 
-La Tansa went Live on 2026-12-05 (Phase 2 of [`ADD_NEW_APP.md`](ADD_NEW_APP.md)):
-its page carries the live hooks, the App Store button and the app's icon. It still has no homepage card or shared navigation entry; adding one
+La Tansa 1.0 went Live on the App Store on 2026-12-04; its page moved to Phase 2
+(of [`ADD_NEW_APP.md`](ADD_NEW_APP.md)) on 2026-12-05 and carries the live hooks, the App Store button and the app's icon. It still has no homepage card or shared navigation entry; adding one
 is a separate, approved homepage change.
 
 ## Promptbook
