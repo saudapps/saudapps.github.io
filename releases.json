@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-28T11:19:26.949Z",
+  "updatedAt": "2026-12-04T22:51:05.930Z",
   "apps": {
     "sshift": {
       "appStoreId": "6751362215",
@@ -298,6 +298,20 @@
           "version": "1.0",
           "state": "READY_FOR_SALE",
           "releasedAt": "2026-11-21T17:44:00Z",
+          "whatsNew": {
+            "en": "",
+            "ar": ""
+          }
+        }
+      ]
+    },
+    "latansa": {
+      "appStoreId": "6842928574",
+      "versions": [
+        {
+          "version": "1.0",
+          "state": "READY_FOR_SALE",
+          "releasedAt": "2026-12-04T19:59:09Z",
           "whatsNew": {
             "en": "",
             "ar": ""
