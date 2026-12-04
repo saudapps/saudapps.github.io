@@ -26,14 +26,15 @@ Public repo: keep entries free of secrets and private local machine paths.
 ## 2026-12-05 — La Tansa on the homepage and in the shared navigation
 - Done: Homepage: La Tansa is card 06 (icon, «Medication reminders», a
   three-capsule mark, live badges and App Store link), force card 06 in the
-  sequence (top centre) and item 06 of the mobile list; every count reads six
+  sequence (top centre, a little higher than the corner cards so it clears the
+  chapter label on short windows) and item 06 of the mobile list; every count reads six
   (title, description, edition line, thesis, cue, sequence, chapters, studio
-  rail 01—06, footer). Six cards sit in one row only from 1760 px (narrower, a
-  name such as PhoneSpace breaks mid-word), in two rows of three down to 821 px
+  rail 01—06, footer). Six cards sit in one row only from 1800 px (narrower, a
+  name such as PhoneSpace or the subtitle MEDICATION REMINDERS breaks), in two rows of three down to 821 px
   and in three rows of two below. La Tansa follows Dabta in the header, mobile
   and footer menus of every page and in `product-cinema-info.js`; Legal lists
   its privacy and terms, Support its FAQ. The wide header menu now folds into
-  «Menu» at 1380 px instead of 1280 px: with eleven links it ran into the
+  «Menu» at 1380 px instead of 1280 px: with ten links it ran into the
   theme and language buttons at 1290 px in English. Cache keys of the shared
   stylesheet, the homepage stylesheet and script, and the info script are
   bumped on every page that loads them.

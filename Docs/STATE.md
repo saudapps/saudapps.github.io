@@ -1,14 +1,18 @@
 # saud.im — Current State
 
+## 2026-12-05 La Tansa on the homepage
+
+- La Tansa joins the homepage (card 06, the sequence, the mobile list; every
+  count reads six), the shared navigation of every page, and the Legal and
+  Support pages; the header menu folds at 1380 px. On branch
+  `claude/latansa-live`; publication pending.
+
 ## 2026-12-05 La Tansa Live
 
 - La Tansa 1.0 is available on the App Store (ID 6842928574). `/latansa/`
   carries the App Store button, the live badges, the «What's new» section and
   the app's icon; La Tansa is in `app-data.js` and `scripts/fetch-releases.mjs`.
   The homepage and shared navigation are unchanged.
-- Later the same day La Tansa joined the homepage (card 06), the shared
-  navigation of every page, and the Legal and Support pages; the header menu
-  folds at 1380 px.
 - `VERIFIED`: published on Saud's approval as `89a9b2f`; the release sync added
   La Tansa to `releases.json`; the live page matched the commit.
 

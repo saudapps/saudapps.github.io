@@ -124,7 +124,8 @@
         filed: [-.29 * width, .21 * height],
         dufaat: [.29 * width, .21 * height],
         dabta: [0, .21 * height],
-        latansa: [0, -.2 * height]
+        // Higher than the corner cards, so it clears the chapter label on short windows.
+        latansa: [0, -.26 * height]
       };
 
       Object.keys(cards).forEach(function (key) {

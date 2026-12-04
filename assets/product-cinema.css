@@ -889,8 +889,9 @@ html.pc-observe [data-pc-reveal].is-visible { opacity: 1; transform: none; }
 }
 
 /* Six products: one row only on very wide screens (narrower, a name such as
-   PhoneSpace breaks), else two rows of three, then three rows of two. */
-@media (max-width: 1759px) {
+   PhoneSpace or a subtitle such as MEDICATION REMINDERS breaks), else two rows
+   of three, then three rows of two. */
+@media (max-width: 1799px) {
   .pc-cast { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .pc-cast__item { border-block-end: 1px solid transparent; }
   .pc-cast__item:nth-child(-n+3) { border-block-end-color: var(--line); }
