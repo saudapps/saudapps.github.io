@@ -23,6 +23,23 @@ Public repo: keep entries free of secrets and private local machine paths.
 - ChatGPT review:  <what was sent out, if anything>
 -->
 
+## 2026-12-05 — La Tansa goes Live (Phase 2)
+- Done: La Tansa 1.0 is on the App Store (ID 6842928574). Following Phase 2 of
+  ADD_NEW_APP.md on `/latansa/`: «Coming soon» became «Available on the App
+  Store» and a saffron «Download on the App Store» button to
+  https://apps.apple.com/app/id6842928574; the live badges (status, version,
+  rating, updated) and a «What's new» section fed by `releases.json`; the app's
+  own icon in place of the placeholder tile, also as the page's og/twitter
+  image. Added `latansa` to `app-data.js` and to `scripts/fetch-releases.mjs`
+  (with its verified 1.0 release date, as for Dabta). APPS.md: Live.
+- Decisions: the homepage and shared navigation are left as they are: adding
+  a La Tansa card there is a separate, approved homepage change.
+- Open / next: confirm `releases.json` picks up La Tansa after the push; then,
+  on Saud's word, the homepage card.
+- Deploy state: see the entry's commit; published to `main` on Saud's approval.
+- Live-check: `/latansa/` after publication.
+- ChatGPT review: none.
+
 ## 2026-12-04 — La Tansa page: the new sample's pictures
 - Done: Replaced the 14 app pictures on https://saud.im/latansa/ (ar and en:
   appointment, dose, family, night, pdf, record, today) with the app's new

@@ -12,8 +12,9 @@ no private repository details, private identifiers, or internal product names.
 | Filed | [saud.im/filed](https://saud.im/filed/) | [Privacy](https://saud.im/filed/privacy/) | [Terms](https://saud.im/filed/terms/) | Live · App Store ID `6781196551` |
 | Dufaat | [saud.im/dufaat](https://saud.im/dufaat/) | [Privacy](https://saud.im/dufaat/privacy/) | [Terms](https://saud.im/dufaat/terms/) | Live · App Store ID `6780440703` |
 | Dabta | [saud.im/dabta](https://saud.im/dabta/) | [Privacy](https://saud.im/dabta/privacy/) | [Terms](https://saud.im/dabta/terms/) | Live · App Store ID `6824462416` |
+| La Tansa (لا تنسى) | [saud.im/latansa](https://saud.im/latansa/) | [Privacy](https://saud.im/latansa/privacy/) | [Terms](https://saud.im/latansa/terms/) | Live · App Store ID `6842928574` |
 
-The five active products are wired into both public data systems:
+The six active products are wired into both public data systems:
 
 - the public iTunes badge map in `app-data.js`;
 - the App Store Connect release map in
@@ -25,18 +26,9 @@ Their primary routes contain the required `data-app`, `data-field`, and
 The Dabta landing and shared navigation changes become public after the website
 publication. Its pages retain the existing search-index settings.
 
-## Coming soon
-
-| App | Website | Privacy | Terms | Public App Store state |
-|---|---|---|---|---|
-| La Tansa (لا تنسى) | [saud.im/latansa](https://saud.im/latansa/) | [Privacy](https://saud.im/latansa/privacy/) | [Terms](https://saud.im/latansa/terms/) | Coming soon / in development · no App Store ID yet |
-
-La Tansa is a Phase 1 coming-soon product (see
-[`ADD_NEW_APP.md`](ADD_NEW_APP.md)): its three pages are public and listed in
-`sitemap.xml`, but it is wired into neither release-data system, carries no
-`data-app` or `data-releases` hooks, and has no homepage card or shared
-navigation entry. Its pages carry a neutral placeholder tile until the app icon
-is chosen. When it is approved on the App Store, follow Phase 2.
+La Tansa went Live on 2026-12-05 (Phase 2 of [`ADD_NEW_APP.md`](ADD_NEW_APP.md)):
+its page carries the live hooks, the App Store button and the app's icon. It still has no homepage card or shared navigation entry; adding one
+is a separate, approved homepage change.
 
 ## Promptbook
 

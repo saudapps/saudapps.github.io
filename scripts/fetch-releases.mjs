@@ -36,6 +36,12 @@ export const APPS = [
     // Apple's public lookup reported this currentVersionReleaseDate for 1.0.
     verifiedReleaseDates: { '1.0': '2026-11-21T17:44:00Z' },
   },
+  {
+    key: 'latansa', appStoreId: '6842928574',
+    // A manual release, like Dabta; Apple's public lookup reported this
+    // currentVersionReleaseDate for 1.0.
+    verifiedReleaseDates: { '1.0': '2026-12-04T19:59:09Z' },
+  },
 ];
 
 export const LIVE_STATE = 'READY_FOR_SALE';

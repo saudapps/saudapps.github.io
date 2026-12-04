@@ -1,5 +1,12 @@
 # saud.im — Current State
 
+## 2026-12-05 La Tansa Live
+
+- La Tansa 1.0 is available on the App Store (ID 6842928574). `/latansa/`
+  carries the App Store button, the live badges, the «What's new» section and
+  the app's icon; La Tansa is in `app-data.js` and `scripts/fetch-releases.mjs`.
+  The homepage and shared navigation are unchanged.
+
 ## 2026-12-02 La Tansa coming-soon pages published
 
 - `VERIFIED`: `/latansa/`, `/latansa/privacy/` and `/latansa/terms/` are live
