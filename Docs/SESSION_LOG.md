@@ -23,6 +23,22 @@ Public repo: keep entries free of secrets and private local machine paths.
 - ChatGPT review:  <what was sent out, if anything>
 -->
 
+## 2026-12-04 — La Tansa page: the new sample's pictures
+- Done: Replaced the 14 app pictures on https://saud.im/latansa/ (ar and en:
+  appointment, dose, family, night, pdf, record, today) with the app's new
+  sample, made from the iPhone 17 Pro Max simulator and saved at the same
+  820 x 1781 JPEG. The old ones showed a drug class over Amoxicillin and a real
+  hospital's name; the sample is now «دواء الحلق» / "Sore throat" and
+  «عيادة العظام» / "Orthopaedic clinic". Night is now Today at 10 PM, the
+  evening's last dose due. The alt text of today, night and dose changed with
+  them, in both languages. Nothing else on the page changed.
+- Decisions: Approved by Saud on 2026-12-04.
+- Open / next: None for this slice.
+- Deploy state: Published to `main` as `fe89c46`.
+- Live-check: about a minute after the push, all 14 pictures on saud.im were
+  byte-identical to the committed files, and the page showed the new alt text.
+- ChatGPT review: None.
+
 ## 2026-12-02 — La Tansa coming-soon candidate
 
 - Done: Added `/latansa/`, `/latansa/privacy/` and `/latansa/terms/` for the
