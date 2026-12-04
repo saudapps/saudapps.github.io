@@ -78,7 +78,8 @@
       phonespace: sequence.querySelector('[data-force-card="phonespace"]'),
       filed: sequence.querySelector('[data-force-card="filed"]'),
       dufaat: sequence.querySelector('[data-force-card="dufaat"]'),
-      dabta: sequence.querySelector('[data-force-card="dabta"]')
+      dabta: sequence.querySelector('[data-force-card="dabta"]'),
+      latansa: sequence.querySelector('[data-force-card="latansa"]')
     };
     var pending = false;
 
@@ -122,7 +123,8 @@
         phonespace: [.29 * width, -.2 * height],
         filed: [-.29 * width, .21 * height],
         dufaat: [.29 * width, .21 * height],
-        dabta: [0, .21 * height]
+        dabta: [0, .21 * height],
+        latansa: [0, -.2 * height]
       };
 
       Object.keys(cards).forEach(function (key) {

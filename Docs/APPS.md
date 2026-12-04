@@ -27,8 +27,10 @@ The Dabta landing and shared navigation changes become public after the website
 publication. Its pages retain the existing search-index settings.
 
 La Tansa 1.0 went Live on the App Store on 2026-12-04; its page moved to Phase 2
-(of [`ADD_NEW_APP.md`](ADD_NEW_APP.md)) on 2026-12-05 and carries the live hooks, the App Store button and the app's icon. It still has no homepage card or shared navigation entry; adding one
-is a separate, approved homepage change.
+(of [`ADD_NEW_APP.md`](ADD_NEW_APP.md)) on 2026-12-05 and carries the live hooks,
+the App Store button and the app's icon. The same day it joined the homepage
+(card 06, the sequence and the mobile list), the shared navigation on every
+page, and the Legal and Support pages.
 
 ## Promptbook
 

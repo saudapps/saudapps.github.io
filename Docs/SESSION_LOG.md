@@ -23,6 +23,28 @@ Public repo: keep entries free of secrets and private local machine paths.
 - ChatGPT review:  <what was sent out, if anything>
 -->
 
+## 2026-12-05 — La Tansa on the homepage and in the shared navigation
+- Done: Homepage: La Tansa is card 06 (icon, «Medication reminders», a
+  three-capsule mark, live badges and App Store link), force card 06 in the
+  sequence (top centre) and item 06 of the mobile list; every count reads six
+  (title, description, edition line, thesis, cue, sequence, chapters, studio
+  rail 01—06, footer). Six cards sit in one row only from 1760 px (narrower, a
+  name such as PhoneSpace breaks mid-word), in two rows of three down to 821 px
+  and in three rows of two below. La Tansa follows Dabta in the header, mobile
+  and footer menus of every page and in `product-cinema-info.js`; Legal lists
+  its privacy and terms, Support its FAQ. The wide header menu now folds into
+  «Menu» at 1380 px instead of 1280 px: with eleven links it ran into the
+  theme and language buttons at 1290 px in English. Cache keys of the shared
+  stylesheet, the homepage stylesheet and script, and the info script are
+  bumped on every page that loads them.
+- Decisions: the homepage tagline «Medication reminders» for the card and
+  «Medication times» for its force, matching the other apps' short labels.
+- Open / next: none for La Tansa.
+- Deploy state: on branch `claude/latansa-live`; published to `main` on Saud's
+  approval («نعم، أضفه») after an independent review.
+- Live-check: once GitHub Pages has published.
+- ChatGPT review: none.
+
 ## 2026-12-05 — La Tansa goes Live (Phase 2)
 - Done: La Tansa 1.0 is on the App Store (ID 6842928574). Following Phase 2 of
   ADD_NEW_APP.md on `/latansa/`: «Coming soon» became «Available on the App
