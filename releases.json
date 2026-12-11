@@ -1,9 +1,18 @@
 {
-  "updatedAt": "2026-12-04T22:51:05.930Z",
+  "updatedAt": "2026-12-11T18:58:47.460Z",
   "apps": {
     "sshift": {
       "appStoreId": "6751362215",
       "versions": [
+        {
+          "version": "5.4.0",
+          "state": "READY_FOR_SALE",
+          "releasedAt": "2026-12-10T19:26:59-08:00",
+          "whatsNew": {
+            "en": "See your whole year, find your next break and share your schedule in a few taps.\n\n• Switch between month and year views. Tap any month to open it.\n• Find consecutive days off and choose whether to include leave.\n• Export one, two, three or six months, a full calendar year, or your own date range. Preview the exact period and choose how many months to print per page.\n• Share a month or year as an image.\n• Review dates and shift types before exporting an ICS file or adding shifts to Apple Calendar.\n\nWe also improved landscape layouts, day editing, dashboard summaries, Arabic text and navigation through long schedules.",
+            "ar": "استعرض السنة كاملة، واعرف متى تبدأ راحتك القادمة، وشارك جدولك بالطريقة التي تناسبك.\n\n• تنقّل بين عرض الشهر والسنة، واضغط على أي شهر لعرض تفاصيله.\n• ابحث عن أيام الراحة المتصلة، واختر ما إذا كنت ترغب في احتساب الإجازات ضمنها.\n• صدّر شهرًا أو شهرين أو ٣ أو ٦ أشهر، أو سنة كاملة، أو فترة تختارها. تعرض معاينة PDF التواريخ المحددة، ويمكنك اختيار عدد الشهور في كل صفحة.\n• شارك جدول الشهر أو السنة كصورة.\n• راجع التواريخ وأنواع المناوبات قبل تصدير ملف ICS أو الإضافة إلى تقويم Apple.\n\nحسّنّا أيضًا العرض الأفقي ومحرر اليوم وملخص الإحصائيات والصياغة العربية وسرعة التنقّل في الجداول الطويلة."
+          }
+        },
         {
           "version": "5.3.0",
           "state": "READY_FOR_SALE",
@@ -185,6 +194,15 @@
     "dufaat": {
       "appStoreId": "6780440703",
       "versions": [
+        {
+          "version": "2.4.0",
+          "state": "READY_FOR_SALE",
+          "releasedAt": "2026-12-10T11:17:54-08:00",
+          "whatsNew": {
+            "en": "Share a PDF receipt directly to Dufaat and choose the installment or commitment it belongs to. You can also paste a receipt or transfer reference from the payment details and preview it before saving. Find La Tansa and Dabta under Our apps on Home.",
+            "ar": "شارك إيصال الـPDF مباشرةً مع دفعات، واختر القسط أو الالتزام الذي يخصّه. وتقدر الآن تلصق إيصالًا أو مرجع تحويل من تفاصيل الدفعة وتراجعه قبل الحفظ. تلقى «لا تنسى» و«ضبطة» ضمن «تطبيقاتنا» في الرئيسية."
+          }
+        },
         {
           "version": "2.3.1",
           "state": "READY_FOR_SALE",
