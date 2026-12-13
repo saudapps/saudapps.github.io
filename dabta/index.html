@@ -46,6 +46,19 @@
 <link rel="preload" href="/dabta/assets/fonts/NotoKufiArabic-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/product-cinema-site.css?v=20261205-latansa">
 <link rel="stylesheet" href="/dabta/product-cinema.css?v=dabta-2">
+<link rel="preload" href="/assets/glass/experience.js" as="script">
+<script>
+  // Give the enhanced view one second to load before revealing the static layout.
+  if (!location.hash && !new URLSearchParams(location.search).has('details')) {
+    document.documentElement.classList.add('glass-loading');
+    setTimeout(function () { document.documentElement.classList.remove('glass-loading'); }, 1000);
+  }
+</script>
+<style>
+  .glass-loading { background: #eef2f7 }
+  .glass-loading[data-theme="dark"] { background: #040711 }
+  .glass-loading body { visibility: hidden }
+</style>
 </head>
 <body class="product-cinema-rollout pc-dabta" data-title-en="Dabta — Salary, bills and what’s left" data-title-ar="ضبطة — راتب وفواتير وكم يتبقى لك">
 <a class="pc-site-skip" href="#main"><span data-en>Skip to content</span><span data-ar>تخطَّ إلى المحتوى</span></a>
@@ -110,7 +123,7 @@
         <h1 id="dabta-title"><span data-en>Salary, bills and what’s left</span><span data-ar>راتب وفواتير وكم يتبقى لك</span></h1>
         <p class="dt-lede"><span data-en>Set up your income and obligations once. Each month carries over, closes in about two minutes and shows what’s left. Private, on your phone, in Arabic and English.</span><span data-ar>سجّل دخلك والتزاماتك مرة واحدة، وكل شهر ينتقل معك، وتقفّله في دقيقتين تقريباً وتشوف كم باقي لك. خاص بك وعلى جوالك، بالعربية والإنجليزية.</span></p>
 
-        <p class="dt-meta"><span data-app="dabta" data-field="version">iOS · v1.0</span><span><span data-en>Requires iOS 26 or later</span><span data-ar>يتطلب iOS 26 أو أحدث</span></span><span><span data-en>Arabic and English</span><span data-ar>بالعربية والإنجليزية</span></span><span data-app="dabta" data-field="rating" style="display:none"></span><span data-app="dabta" data-field="updated" style="display:none"></span><span><span data-en>Private, on your phone</span><span data-ar>خاص بك وعلى جوالك</span></span></p>
+        <p class="dt-meta"><span data-app="dabta" data-field="version">iOS · v1.1.0</span><span><span data-en>Requires iOS 26 or later</span><span data-ar>يتطلب iOS 26 أو أحدث</span></span><span><span data-en>Arabic and English</span><span data-ar>بالعربية والإنجليزية</span></span><span data-app="dabta" data-field="rating" style="display:none"></span><span data-app="dabta" data-field="updated" style="display:none"></span><span><span data-en>Private, on your phone</span><span data-ar>خاص بك وعلى جوالك</span></span></p>
 
         <div class="dt-actions">
           <a class="pc-site-action pc-site-action--dabta" href="https://apps.apple.com/app/id6824462416"><span data-en>Download on the App Store</span><span data-ar>حمّل ضبطة من App Store</span><span aria-hidden="true">↗</span></a>
@@ -724,9 +737,13 @@
   <div class="pc-site-footer__base"><span><span data-en>© 2026 Saud Apps</span><span data-ar>© 2026 تطبيقات سعود</span></span><a href="mailto:support@saud.im">support@saud.im</a></div>
 </footer>
 
+<template id="cinema-scripts">
 <script src="/assets/product-cinema-core.js?v=20260825-bilingual1" defer></script>
 <script src="/dabta/product-cinema.js?v=dabta-1" defer></script>
 <script src="/app-data.js?v=20261122-dabta" defer></script>
 <script src="/releases-loader.js" defer></script>
+</template>
+<script src="/assets/glass/experience.js" defer></script>
+<script src="/assets/glass/start.js" defer onerror="document.getElementById('cinema-scripts').content.querySelectorAll('script').forEach(tag=>{const s=document.createElement('script');s.async=false;s.src=tag.src;document.head.append(s)})"></script>
 </body>
 </html>

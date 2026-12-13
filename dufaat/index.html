@@ -44,6 +44,19 @@
 <link rel="stylesheet" href="/dufaat/product-cinema.css?v=20260825-bilingual1">
 <link rel="stylesheet" href="/assets/product-cinema-atmosphere.css?v=atmosphere-legal-bg-1">
 <link rel="stylesheet" href="/assets/product-cinema-readability.css?v=20260826-4">
+<link rel="preload" href="/assets/glass/experience.js" as="script">
+<script>
+  // Give the enhanced view one second to load before revealing the static layout.
+  if (!location.hash && !new URLSearchParams(location.search).has('details')) {
+    document.documentElement.classList.add('glass-loading');
+    setTimeout(function () { document.documentElement.classList.remove('glass-loading'); }, 1000);
+  }
+</script>
+<style>
+  .glass-loading { background: #eef2f7 }
+  .glass-loading[data-theme="dark"] { background: #040711 }
+  .glass-loading body { visibility: hidden }
+</style>
 </head>
 <body class="product-cinema-rollout pc-dufaat">
 <a class="pc-site-skip" href="#main"><span data-en>Skip to content</span><span data-ar>تخطَّ إلى المحتوى</span></a>
@@ -113,7 +126,7 @@
 
         <div class="df-opening__metadata" role="group" aria-label="Dufaat App Store information">
           <span data-app="dufaat" data-field="status"><span data-en>On the App Store</span><span data-ar>على آب ستور</span></span>
-          <span data-app="dufaat" data-field="version">iOS · v2.2.1</span>
+          <span data-app="dufaat" data-field="version">iOS · v2.4.0</span>
           <span data-app="dufaat" data-field="rating" style="display:none"></span>
           <span data-app="dufaat" data-field="updated" style="display:none"></span>
           <span><span data-en>Private · on device</span><span data-ar>خاص · على الجهاز</span></span>
@@ -395,10 +408,14 @@
   <div class="pc-site-footer__base"><span><span data-en>© 2026 Saud Apps · by Saud Ismail</span><span data-ar>© 2026 تطبيقات سعود · بقلم سعود إسماعيل</span></span><a href="mailto:support@saud.im">support@saud.im</a></div>
 </footer>
 
+<template id="cinema-scripts">
 <script src="/assets/product-cinema-core.js?v=20260825-bilingual1" defer></script>
 <script src="/dufaat/product-cinema.js?v=batch3" defer></script>
 <script src="/assets/product-cinema-atmosphere.js?v=atmosphere-1" defer></script>
 <script src="/app-data.js" defer></script>
 <script src="/releases-loader.js" defer></script>
+</template>
+<script src="/assets/glass/experience.js" defer></script>
+<script src="/assets/glass/start.js" defer onerror="document.getElementById('cinema-scripts').content.querySelectorAll('script').forEach(tag=>{const s=document.createElement('script');s.async=false;s.src=tag.src;document.head.append(s)})"></script>
 </body>
 </html>

@@ -45,6 +45,19 @@
 <link rel="preload" href="/latansa/assets/fonts/NotoKufiArabic-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/product-cinema-site.css?v=20261205-latansa">
 <link rel="stylesheet" href="/latansa/product-cinema.css?v=latansa-2">
+<link rel="preload" href="/assets/glass/experience.js" as="script">
+<script>
+  // Give the enhanced view one second to load before revealing the static layout.
+  if (!location.hash && !new URLSearchParams(location.search).has('details')) {
+    document.documentElement.classList.add('glass-loading');
+    setTimeout(function () { document.documentElement.classList.remove('glass-loading'); }, 1000);
+  }
+</script>
+<style>
+  .glass-loading { background: #eef2f7 }
+  .glass-loading[data-theme="dark"] { background: #040711 }
+  .glass-loading body { visibility: hidden }
+</style>
 </head>
 <body class="product-cinema-rollout pc-latansa" data-title-en="La Tansa — Medication and appointment reminders" data-title-ar="لا تنسى — تذكير الأدوية ومواعيد الطبيب">
 <a class="pc-site-skip" href="#main"><span data-en>Skip to content</span><span data-ar>تخطَّ إلى المحتوى</span></a>
@@ -428,9 +441,13 @@
   <div class="pc-site-footer__base"><span><span data-en>© 2026 Saud Apps</span><span data-ar>© 2026 تطبيقات سعود</span></span><a href="mailto:support@saud.im">support@saud.im</a></div>
 </footer>
 
+<template id="cinema-scripts">
 <script src="/assets/product-cinema-core.js?v=20260825-bilingual1" defer></script>
 <script src="/latansa/product-cinema.js?v=latansa-1" defer></script>
 <script src="/app-data.js?v=20261205-latansa" defer></script>
 <script src="/releases-loader.js" defer></script>
+</template>
+<script src="/assets/glass/experience.js" defer></script>
+<script src="/assets/glass/start.js" defer onerror="document.getElementById('cinema-scripts').content.querySelectorAll('script').forEach(tag=>{const s=document.createElement('script');s.async=false;s.src=tag.src;document.head.append(s)})"></script>
 </body>
 </html>

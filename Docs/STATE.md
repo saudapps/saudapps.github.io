@@ -1,5 +1,13 @@
 # saud.im — Current State
 
+## 2026-12-14 Glass portfolio
+
+VERIFIED in this tree. The homepage and the six bilingual app routes add
+a geometric selector and animated product views above their existing Product
+Cinema pages. Direct links to sections and the `?details` query show the full
+static page. About, support and legal pages retain their original content and
+layout. This entry describes repository behavior independently of deployment.
+
 ## 2026-12-05 La Tansa on the homepage
 
 - La Tansa joins the homepage (card 06, the sequence, the mobile list; every

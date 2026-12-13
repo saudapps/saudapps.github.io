@@ -3,6 +3,15 @@
 This document records the current validation reality and the minimum review
 matrix for website changes. It does not claim an unexecuted check passed.
 
+## Glass coverage
+
+Run `node --test "tests/*.test.mjs"` and `python3 scripts/check_bilingual.py`.
+Check all six app links in both languages, both layouts, direct page loads,
+the browser Back button, reduced motion, theme and layout persistence, section
+anchors, App Store links and release history. Exercise both `?details` and
+JavaScript-disabled navigation. Block a Glass asset to verify fallback.
+Check tilt permissions separately on a physical phone.
+
 ## 2026-11-22 Dabta website publication candidate
 
 - The release and lockfile suites pass 21 assertions. Coverage includes

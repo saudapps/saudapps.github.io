@@ -3,6 +3,14 @@
 Authoritative checklist for keeping the public site (https://saud.im) in sync with an
 app's real release state. Run this whenever an app changes in a public-facing way.
 
+## Glass portfolio
+
+Include `assets/glass/experience.js` and both templates in
+`assets/glass/shell.html` when checking public copy, product artwork, version
+fallbacks and store URLs. Verify the corresponding Product Cinema HTML as
+well. Continue to treat the iTunes badge response and the generated release
+history as independent systems.
+
 ## When a website update is required
 Trigger the sync when ANY of these is true for an app:
 - A new App Store version is approved / released.

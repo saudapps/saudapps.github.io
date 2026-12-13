@@ -7,6 +7,17 @@ meaning beyond the visible interface and committed design structure.
 > This is a public repository. Use public product names only and keep private
 > product, repository, and machine information out of this document.
 
+## Glass on marketing routes
+
+Glass enhances Product Cinema with six equal segments around a phone. The
+default is a circle above 760 CSS pixels and a hexagon on smaller screens.
+Visitors can switch layouts and pause animation. The initial app varies
+between visits. Each app has its own color, geometry, transition and three
+feature views. The first visit includes a skippable logo sequence unless
+motion is reduced. Pointer lighting and optional device tilt share the same
+visual controls. Tilt readings stay on the device. The original system below
+continues to serve full details, fallback and information routes.
+
 ## Current versus historical guidance
 
 The earlier Stage 1/2/3 system—living-grid homepage, app-faithful motion pages,

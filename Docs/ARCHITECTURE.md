@@ -7,6 +7,22 @@ they conflict.
 > This is a public repository. Keep this document free of secrets, private app
 > source, internal product names, personal paths, and private operational data.
 
+## Glass enhancement
+
+The seven marketing documents retain their original HTML and SEO metadata.
+Each contains a template with its original script URLs. The deferred loader
+in `assets/glass/start.js` checks browser support and loads two local style
+sheets and the bilingual templates in `shell.html`. Missing dependencies,
+anchor links and `?details` select the original scripts. Successful mounting
+starts only the two existing data loaders. Their independent fields and release
+containers exist before either loader runs.
+
+`experience.js` uses the public route paths, History API and a six-entry
+catalog. When product content changes, check the catalog, both shell
+translations, the static product page and the homepage together. Public
+images come from the website. The new SVG marks and WebP fallback objects
+are under `assets/glass/`. No build or runtime package is required.
+
 ## Platform and deployment
 
 - Static site: plain HTML, CSS, and vanilla JavaScript.

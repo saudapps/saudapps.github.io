@@ -1,0 +1,141 @@
+#home {
+  width: min(92vw, calc(100svh - 193px), 1010px);
+  height: auto;
+  aspect-ratio: 1;
+  min-width: min(92vw, 426px);
+  container-type: size;
+}
+#network {
+  overflow: visible;
+}
+.node {
+  height: 23cqw;
+  width: 26cqw;
+  gap: 0.9cqw;
+}
+.node img {
+  width: 10.2cqw;
+}
+.node strong {
+  font-size: clamp(14px, 2.75cqw, 27px);
+  line-height: 1.16;
+  gap: 5px;
+}
+.node small {
+  font-size: clamp(10px, 1.7cqw, 16px);
+  max-width: 22cqw;
+  line-height: 1.25;
+}
+.heart {
+  width: 19.6cqw;
+  top: 48%;
+}
+.glow {
+  inset: -18% -83%;
+  opacity: 0.35;
+}
+#selector {
+  top: calc(100% + 1.55cqw);
+  max-width: unset;
+  box-shadow: 0 7px 21px #0002;
+}
+#selector button {
+  font-size: clamp(11px, 1.8cqw, 16px);
+  padding: 0 6px;
+  min-height: clamp(30px, 5cqw, 44px);
+}
+#selector button:not(#caption) {
+  min-width: clamp(28px, 5cqw, 46px);
+}
+#selector #caption {
+  min-width: 10cqw;
+}
+.rib.lit {
+  transform: scale(1.009);
+}
+@media (min-width: 761px) and (max-height: 780px) {
+  .node small {
+    display: none;
+  }
+  .node img {
+    width: 10.4cqw;
+  }
+  .node strong {
+    font-size: 2.8cqw;
+  }
+}
+@media (max-width: 760px) {
+  #home {
+    width: min(96vw, calc(100svh - 240px));
+    min-width: min(96vw, 360px);
+    transform: translateY(-15px);
+  }
+  .node {
+    gap: 1.65cqw;
+  }
+  .node img {
+    width: 11.5cqw;
+  }
+  .node strong {
+    font-size: 3.25cqw;
+  }
+  .heart {
+    top: 50%;
+    width: 20.5cqw;
+  }
+  #selector {
+    top: calc(50% + 57cqw);
+    padding: 0 5px;
+  }
+  #selector button {
+    min-height: 38px;
+    font-size: 13px;
+  }
+  #selector button:not(#caption) {
+    min-width: 38px;
+  }
+  #selector #caption {
+    min-width: 80px;
+  }
+  #hint .narrow {
+    font-size: 10px;
+  }
+}
+@media (min-width: 761px) and (min-height: 781px) and (max-height: 850px) {
+  .node strong {
+    font-size: 2.55cqw;
+  }
+  .node small {
+    font-size: 1.65cqw;
+  }
+}
+
+.node small {
+  position: absolute;
+  overflow: hidden;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+}
+.node img {
+  width: 10.4cqw;
+}
+.node strong {
+  font-size: 2.85cqw;
+}
+@media (min-width: 761px) {
+  .heart {
+    top: 49%;
+  }
+  #selector {
+    top: calc(100% + 2.1cqw);
+  }
+}
+@media (max-width: 760px) {
+  .node img {
+    width: 11.8cqw;
+  }
+  .node strong {
+    font-size: 3.25cqw;
+  }
+}
