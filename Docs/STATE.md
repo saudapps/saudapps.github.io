@@ -1,5 +1,17 @@
 # saud.im — Current State
 
+## 2026-12-14 Glass loading and reading stability
+
+VERIFIED locally. The home page retains random initial selection. Direct product
+links select their own screen. The reading sequence loads additional screens
+on approach, including direct feature links. Dabta keeps its inline artwork.
+The Glass surfaces use lossless 192px WebP icons. Original PNGs remain
+available to Product Cinema. Transitions share measurements and recover from
+slow frames gradually. Dabta and La Tansa titles, dates and square artwork
+are present in the initial HTML, and the legal directory reserves its artwork
+space. No change to document text, release sources, storage or tracking.
+This entry describes the implementation independently of deployment status.
+
 ## 2026-12-14 Dabta policy discovery
 
 VERIFIED locally. The Dabta privacy and terms pages now allow indexing.

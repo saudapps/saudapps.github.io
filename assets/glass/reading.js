@@ -39,7 +39,7 @@
   const icon = (key) => {
     const img = el("img", "g-icon");
     img.alt = "";
-    img.src = "/assets/product-cinema-v2/icon-" + key + "-192.png";
+    img.src = "/assets/glass/icons/" + key + ".webp";
     return img;
   };
   const name = (key) => {

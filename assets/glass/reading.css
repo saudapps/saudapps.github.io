@@ -230,7 +230,9 @@ body.g-ready .pc-site-footer a {
 body.g-ready .pc-site-footer a:hover {
   color: var(--tone);
 }
-body.g-ready :is(.crumb, .g-banner),
+body.g-ready .crumb,
+body.pc-info:is(.dt-doc, .lt-doc) > .crumb,
+body.pc-info .g-banner,
 html body.g-ready > main {
   width: var(--measure);
   max-width: none;
@@ -249,7 +251,8 @@ body.g-ready .g-content .wrap {
 body.g-ready main :is(.crumb, .g-banner) {
   width: 100%;
 }
-body.g-ready .crumb {
+body.g-ready .crumb,
+body.pc-info:is(.dt-doc, .lt-doc) > .crumb {
   display: flex;
   gap: 12px;
   align-items: center;
@@ -264,7 +267,48 @@ body.g-ready .crumb a {
   text-decoration: none;
   color: var(--tone);
 }
-body.g-ready .g-banner {
+/* Keep the original document flow aligned with the enhanced header.
+   The title and date are readable even if the reading script never runs. */
+body.pc-info:not(.g-ready) .hero.g-banner .g-copy {
+  width: auto;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+body.pc-info:not(.g-ready) .hero.g-banner .eyebrow {
+  min-height: 34px;
+}
+body.pc-info:is(.dt-doc, .lt-doc, [data-glass-page="legal"]):not(.g-ready) > main {
+  width: var(--measure);
+  margin-inline: auto;
+  padding-block: 40px;
+}
+body.pc-info:is(.dt-doc, .lt-doc, [data-glass-page="legal"]):not(.g-ready) > header {
+  width: min(92%, 1500px);
+  margin-inline: auto;
+  min-height: 86px;
+  padding: 12px 0;
+}
+html.pc-site-js body.pc-info[data-glass-page="legal"]:not(.g-ready) > .crumb,
+body.pc-info[data-glass-page="legal"] .g-banner .hero-eyebrow {
+  display: none;
+}
+@media (max-width: 930px) {
+  body.pc-info:is(.dt-doc, .lt-doc, [data-glass-page="legal"]):not(.g-ready) > header {
+    width: 100%;
+    min-height: 70px;
+    padding: 8px 12px;
+  }
+}
+@media (max-width: 760px) {
+  body.pc-info:not(.g-ready) .hero.g-banner .eyebrow {
+    min-height: 28px;
+  }
+}
+body.pc-info:is([data-glass-page="privacy"], [data-glass-page="terms"], [data-glass-page="legal"]) .g-art {
+  aspect-ratio: 1;
+}
+body.pc-info .g-banner {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -272,16 +316,16 @@ body.g-ready .g-banner {
   padding-block: 26px 38px;
   min-height: 260px;
 }
-body.g-ready .g-copy {
+body.pc-info .g-copy {
   min-width: 0;
   flex: 1;
 }
-body.g-ready .g-art {
+body.pc-info .g-art {
   width: clamp(204px, 24vw, 304px);
   height: auto;
   filter: drop-shadow(0 20px 24px #0a4b9a25);
 }
-body.g-ready .g-banner .eyebrow {
+body.pc-info .g-banner .eyebrow {
   color: var(--tone);
   display: flex;
   align-items: center;
@@ -300,7 +344,7 @@ body.g-ready .g-icon {
   border-radius: 26%;
   flex-shrink: 0;
 }
-body.g-ready .g-banner h1 {
+body.pc-info .g-banner h1 {
   font: 620 clamp(44px, 5.25vw, 76px) / 1.09 var(--pc-sans);
   letter-spacing: -0.057em;
   color: var(--ink);
@@ -310,13 +354,13 @@ body.g-ready .g-banner h1 {
   display: block;
   text-wrap: balance;
 }
-html[lang="ar"] body.g-ready .g-banner h1 {
+html[lang="ar"] body.pc-info .g-banner h1 {
   letter-spacing: 0;
   line-height: 1.43;
   font-weight: 640;
   font-size: clamp(36px, 4.2vw, 62px);
 }
-body.g-ready .g-banner :is(.hero-lede, .doc-meta) {
+body.pc-info .g-banner :is(.hero-lede, .doc-meta) {
   font: 400 clamp(16px, 1.48vw, 20px) / 1.7 var(--pc-sans);
   color: var(--muted);
   text-align: start;
@@ -325,7 +369,7 @@ body.g-ready .g-banner :is(.hero-lede, .doc-meta) {
   max-width: 57ch;
   display: block;
 }
-body.g-ready .g-banner .doc-meta {
+body.pc-info .g-banner .doc-meta {
   font-size: 15px;
 }
 body.g-ready .section--tight:where(:not(main)) {
@@ -886,7 +930,7 @@ body.g-ready .g-all .list-card {
   }
 }
 @media (max-width: 760px) {
-  html body.pc-info.g-ready {
+  html body.pc-info[data-glass-page] {
     --measure: 90%;
   }
   body.g-ready .pc-site-brand__mark {
@@ -905,36 +949,37 @@ body.g-ready .g-all .list-card {
     height: 38px;
     min-height: 0;
   }
-  body.g-ready .crumb {
+  body.g-ready .crumb,
+  body.pc-info:is(.dt-doc, .lt-doc) > .crumb {
     margin-top: 22px;
     gap: 8px;
     font-size: 12px;
   }
-  body.g-ready .g-banner {
+  body.pc-info .g-banner {
     padding-block: 32px;
     gap: 0;
     min-height: 0;
   }
-  body.g-ready .g-banner .eyebrow {
+  body.pc-info .g-banner .eyebrow {
     font-size: 14px;
   }
-  body.g-ready .g-banner .g-icon {
+  body.pc-info .g-banner .g-icon {
     width: 28px;
     height: 28px;
   }
-  html body.g-ready .g-banner h1,
-  html[lang="ar"] body.g-ready .g-banner h1 {
+  html body.pc-info .g-banner h1,
+  html[lang="ar"] body.pc-info .g-banner h1 {
     font-size: clamp(28px, 7.2vw, 44px);
     margin: 12px 0;
   }
-  body.g-ready .g-banner .g-art {
+  body.pc-info .g-banner .g-art {
     width: 30%;
     max-width: 180px;
   }
-  body.g-ready .g-banner .doc-meta {
+  body.pc-info .g-banner .doc-meta {
     font-size: 13px;
   }
-  body.g-ready .g-banner .hero-lede {
+  body.pc-info .g-banner .hero-lede {
     font-size: 15px;
   }
   body.g-ready[data-glass-page="about"] .g-banner {
@@ -1110,7 +1155,7 @@ body.g-ready .prose blockquote {
   padding: 12px 22px;
   border-radius: 10px;
 }
-body.g-ready .g-banner .doc-meta {
+body.pc-info .g-banner .doc-meta {
   text-transform: none;
 }
 body.g-ready .g-topics .faq-body code {
@@ -1203,7 +1248,7 @@ body.g-ready .pc-site-menu nav a {
 html[dir="rtl"] body.g-ready .lr-chev {
   transform: scaleX(-1);
 }
-body.g-ready .g-banner .g-art {
+body.pc-info .g-banner .g-art {
   pointer-events: none;
 }
 @media (min-width: 831px) {

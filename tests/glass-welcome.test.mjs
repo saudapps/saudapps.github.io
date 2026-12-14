@@ -55,5 +55,12 @@ test("Release fallback reserves six square icons and the all-apps slot", () => {
   assert.match(filters, /<button[^>]+disabled/);
   const links = [...filters.matchAll(/<a href="\/(\w+)\/"><img class="u-icon" src="([^"]+)" width="28" height="28"/g)];
   assert.equal(links.length, 6);
-  for (const [, key, src] of links) assert.equal(src, "/assets/product-cinema-v2/icon-" + key + "-192.png");
+  for (const [, key, src] of links) {
+    assert.equal(src, "/assets/glass/icons/" + key + ".webp");
+    const bytes = readFileSync(new URL(".." + src, import.meta.url));
+    assert.equal(bytes.toString("ascii", 8, 16), "WEBPVP8L");
+    const size = bytes.readUInt32LE(21);
+    assert.deepEqual([size & 0x3fff, (size >>> 14) & 0x3fff], [191, 191]);
+    assert.ok(bytes.length < readFileSync(new URL("../assets/product-cinema-v2/icon-" + key + "-192.png", import.meta.url)).length);
+  }
 });

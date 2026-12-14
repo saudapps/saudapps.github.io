@@ -51,7 +51,7 @@ window.mountGlass = function (styles, circleStyles, shell) {
       name: "SShift",
       desc: "تقويم الورديات",
       color: "#509aff",
-      img: "/assets/product-cinema-v2/icon-sshift-192.png",
+      img: "/assets/glass/icons/sshift.webp",
       first: "وردياتك واضحة",
       last: "من أول نظرة.",
       copy: "شوف أيام الدوام والراحة والإجازات في تقويم واحد، وخطّط لأسبوعك على حسب وردياتك.",
@@ -105,7 +105,7 @@ window.mountGlass = function (styles, circleStyles, shell) {
       name: "PhoneSpace",
       desc: "إدارة مساحة التخزين",
       color: "#ffbc62",
-      img: "/assets/product-cinema-v2/icon-phonespace-192.png",
+      img: "/assets/glass/icons/phonespace.webp",
       first: "مساحة أكبر",
       last: "للي يهمّك.",
       copy: "اعرف شو يشغل مساحة آيفونك، وراجع صورك وفيديوهاتك قبل ما تقرّر شو تحتفظ فيه.",
@@ -151,7 +151,7 @@ window.mountGlass = function (styles, circleStyles, shell) {
       name: "Filed",
       desc: "تنظيم ملفات PDF",
       color: "#63a7ff",
-      img: "/assets/product-cinema-v2/icon-filed-192.png",
+      img: "/assets/glass/icons/filed.webp",
       first: "كل مستند",
       last: "له مكانه.",
       copy: "اجمع ملفات PDF في مكتبة على آيفونك. رتّبها في مجلدات ووقّع المستند قبل ما ترسله.",
@@ -209,7 +209,7 @@ window.mountGlass = function (styles, circleStyles, shell) {
       name: "Dufaat",
       desc: "متابعة الأقساط",
       color: "#45e3c0",
-      img: "/assets/product-cinema-v2/icon-dufaat-192.png",
+      img: "/assets/glass/icons/dufaat.webp",
       first: "كل قسط",
       last: "في وقته.",
       copy: "تابع خطط التقسيط والمدفوعات القريبة، وشوف كم سدّدت وشو باقي عليك.",
@@ -251,7 +251,7 @@ window.mountGlass = function (styles, circleStyles, shell) {
       name: "ضبطة",
       desc: "الميزانية الشهرية",
       color: "#ff7a6e",
-      img: "/assets/product-cinema-v2/icon-dabta-192.png",
+      img: "/assets/glass/icons/dabta.webp",
       first: "كم باقي لك",
       last: "لين الراتب؟",
       copy: "رتّب دخلك والتزاماتك على موعد نزول الراتب. شوف المتاح لك اليوم ورحّل الباقي للشهر الياي.",
@@ -309,7 +309,7 @@ window.mountGlass = function (styles, circleStyles, shell) {
       name: "لا تنسى",
       desc: "تذكير بالأدوية والمواعيد",
       color: "#ff9245",
-      img: "/assets/product-cinema-v2/icon-latansa-192.png",
+      img: "/assets/glass/icons/latansa.webp",
       first: "دواؤك في وقته،",
       last: "وموعدك في يومه.",
       copy: "رتّب تذكيرات الأدوية ومواعيد الطبيب لك ولأهلك، وميّز كل دواء بصورته.",
@@ -1275,8 +1275,12 @@ window.mountGlass = function (styles, circleStyles, shell) {
     gl.linkProgram(prog);
     if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(prog));
     gl.useProgram(prog);
-    const loc = (s) => gl.getUniformLocation(prog, s),
-      buf = gl.createBuffer(),
+    const uniforms = new Map();
+    const loc = (name) => {
+      if (!uniforms.has(name)) uniforms.set(name, gl.getUniformLocation(prog, name));
+      return uniforms.get(name);
+    };
+    const buf = gl.createBuffer(),
       eb = gl.createBuffer();
     gl.bindBuffer(gl.ARRAY_BUFFER, buf);
     gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, eb);
@@ -1407,7 +1411,9 @@ window.mountGlass = function (styles, circleStyles, shell) {
     }
     const rgb = (s) => s.match(/[a-f0-9]{2}/gi).map((x) => parseInt(x, 16) / 255);
     function draw(scene, values = null) {
-      const side = Math.round(
+      // The full-screen transition already has its viewport dimensions. Reading
+      // clientWidth here would force layout after every camera update.
+      const side = scene ? 0 : Math.round(
         Math.min(
           cpu ? 570 : handheld.matches ? 900 : 1320,
           Math.max(480, metalCanvas.clientWidth * (window.devicePixelRatio || 1) * 1.3),
@@ -1464,14 +1470,14 @@ window.mountGlass = function (styles, circleStyles, shell) {
     ["#b02751", "#ffb16c"],
     ["#e76417", "#ffc471"],
   ];
-  function art(i) {
+  function art(i, inTransit = false) {
     try {
       geoID = i;
       engine = engine || forge();
       if (!engine) throw Error("static");
       engine.geometry(i);
-      engine.draw();
       metalCanvas.hidden = false;
+      if (!inTransit) engine.draw();
       wakeModel();
       $("#statuette").hidden = true;
     } catch {
@@ -1554,9 +1560,9 @@ window.mountGlass = function (styles, circleStyles, shell) {
     marketing = 0;
 
   // Public screenshots, or a labeled example for Dabta.
-  function screenOf(a, j) {
+  function screenOf(a, j, priority = "auto") {
     if (a.screens[j])
-      return '<img draggable="false" src="' + a.screens[j] + '" alt="' + a.name + " — " + a.labels[j] + '">';
+      return '<img draggable="false" fetchpriority="' + priority + '" src="' + a.screens[j] + '" alt="' + a.name + " — " + a.labels[j] + '">';
     const info = [
       [
         ar ? "باقي لك" : "Remaining",
@@ -1614,6 +1620,7 @@ window.mountGlass = function (styles, circleStyles, shell) {
   let trail = { enter: 0, position: 0, exit: 0 },
     scenes = [],
     slips = [],
+    pendingStory = null,
     picks = [],
     bands = [...document.querySelectorAll("#orbit>div")],
     scrollFrame = 0;
@@ -1644,8 +1651,14 @@ window.mountGlass = function (styles, circleStyles, shell) {
           '<button aria-label="' + label + '"><i>0' + (j + 1) + "</i><b>" + label + "</b></button>",
       )
       .join("");
+    // Keep all three transforms in place, but wait for the approach to the
+    // story before requesting offscreen shots. Dabta uses inline artwork.
+    pendingStory = a.screens.length ? a : null;
     $("#second .glass").innerHTML = a.views
-      .map((v, j) => '<div class="pane">' + screenOf(a, j) + "</div>")
+      .map((v, j) => {
+        const ready = !pendingStory || j === marketing;
+        return '<div class="pane">' + (ready ? screenOf(a, j) : "") + "</div>";
+      })
       .join("");
     scenes = [...document.querySelectorAll("#copies article")];
     slips = [...document.querySelectorAll("#second .pane")];
@@ -1781,6 +1794,14 @@ window.mountGlass = function (styles, circleStyles, shell) {
     if (current < 0 || opening || detail.hidden) return;
     const { top, h, d } = atStage(),
       y = scrollY - top;
+    if (pendingStory && y > -h && (scrollY > 0 || y > -0.84 * h)) {
+      const app = pendingStory;
+      pendingStory = null;
+      const visible = Math.round(clamp(y / d) * 2);
+      slips.forEach((pane, j) => {
+        if (!pane.firstElementChild) pane.innerHTML = screenOf(app, j, j === visible ? "high" : "auto");
+      });
+    }
     paintStory(clamp(y / d), soft(-0.84, 0, y / h), soft(0, 0.74, (y - d) / h));
   }
   function queueStory() {
@@ -2766,7 +2787,7 @@ window.mountGlass = function (styles, circleStyles, shell) {
     stand.style.opacity = soft(0.628, 0.78, t);
     stand.style.zIndex = 3;
   }
-  function premiere(i, source, backward = false) {
+  function premiere(i, source, backward = false, straight = false) {
     if (still || current !== i) return;
     if (!source) {
       if (!still) detail.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 540 });
@@ -2778,6 +2799,7 @@ window.mountGlass = function (styles, circleStyles, shell) {
       live = !!engine && !metalCanvas.hidden;
     const [fx, fy, fw] = mid($("#logo")),
       device = $("#primary"),
+      dw = device.offsetWidth,
       [tx, ty, tw] = mid(live ? metalCanvas : $("#statuette"));
     const [x0, y0, w0] = source,
       [cx, cy, cw] = mid(phone);
@@ -2800,7 +2822,7 @@ window.mountGlass = function (styles, circleStyles, shell) {
     document.body.append(portal);
     const stand = device.cloneNode(true);
     stand.id = "transit";
-    stand.style.width = device.offsetWidth + "px";
+    stand.style.width = dw + "px";
     stand.tabIndex = -1;
     portal.append(stand);
     device.style.visibility = "hidden";
@@ -2850,7 +2872,8 @@ window.mountGlass = function (styles, circleStyles, shell) {
       cx,
       cy,
       cw,
-      dw: device.offsetWidth,
+      dw,
+      straight,
       avatar,
       flat,
       words,
@@ -2861,12 +2884,21 @@ window.mountGlass = function (styles, circleStyles, shell) {
     };
     const state = filmState;
     advance(state.at);
-    let begin = 0;
+    // Recover lost time gradually on slow frames without skipping entire
+    // scenes. Discard accumulated lag after a pause or a direction change.
+    let begin = performance.now(),
+      lag = 0,
+      reversing = backward;
     function run(now) {
       if (filmState !== state) return;
-      if (!begin) begin = now;
-      const diff = Math.max(0, Math.min(now - begin, 68));
-      begin = now;
+      const elapsed = Math.max(0, now - begin);
+      begin = Math.max(begin, now);
+      const paused = elapsed > 1000 || document.hidden;
+      if (paused || reversing !== state.backward) lag = 0;
+      reversing = state.backward;
+      lag = paused ? 0 : Math.min(400, lag + Math.min(elapsed, 240));
+      const diff = Math.min(lag, 112, Math.max(20, elapsed * 1.5));
+      lag -= diff;
       const ms = state.at + diff * (state.backward ? -3090 / 2410 : 1);
       if ((state.backward && ms <= 0) || (!state.backward && ms >= state.length)) {
         advance(state.backward ? 0 : state.length);
@@ -3127,11 +3159,7 @@ window.mountGlass = function (styles, circleStyles, shell) {
     $("#hint").hidden = true;
     $("#next").hidden = false;
     window.scrollTo(0, 0);
-    premiere(i, source, true);
-    if (filmState) {
-      filmState.straight = wasHover;
-      advance(filmState.length);
-    }
+    premiere(i, source, true, wasHover);
   }
   let scrollTask = 0;
   function goBack(i) {
@@ -3164,7 +3192,7 @@ window.mountGlass = function (styles, circleStyles, shell) {
     cancelAnimationFrame(scrollTask);
     syncRoute();
     const prev = current,
-      i = apps.findIndex((a) => location.pathname.replace(/index\.html$/, "") === "/" + a.key + "/");
+      i = routeIndex();
     if (i < 0 && prev >= 0) {
       goBack(prev);
       return;
@@ -3246,9 +3274,9 @@ window.mountGlass = function (styles, circleStyles, shell) {
     $("#privacy").href = a.privacy;
     $("#terms").hidden = !a.terms;
     if (a.terms) $("#terms").href = a.terms;
-    $("#primary .glass").innerHTML = screenOf(a, marketing);
+    $("#primary .glass").innerHTML = screenOf(a, marketing, "high");
     setStory(a);
-    art(i);
+    art(i, !!source);
     if (!source) $("#title").focus({ preventScroll: true });
     premiere(i, source);
     if (!filmState) window.activeGlass?.settle(i);
@@ -3305,8 +3333,13 @@ window.mountGlass = function (styles, circleStyles, shell) {
     still = e.matches || read("motion") === "paused";
     pause();
   });
-  // Rotate the starting app so every product has the same chance of appearing first.
-  let featured = Math.floor(Math.random() * apps.length),
+  function routeIndex() {
+    const path = location.pathname.replace(/index\.html$/, "");
+    return apps.findIndex((app) => path === "/" + app.key + "/");
+  }
+  // Only the home route picks a random app. Direct links reuse their hero.
+  const initialApp = routeIndex();
+  let featured = initialApp < 0 ? Math.floor(Math.random() * apps.length) : initialApp,
     shot = 0,
     hovered = -1,
     cycle,
@@ -3760,7 +3793,7 @@ window.mountGlass = function (styles, circleStyles, shell) {
       nodes.forEach((n, j) => $("#wing" + j)?.classList.toggle("shown", j === i));
       const old = pane.lastElementChild;
       if (old) pane.replaceChildren(old);
-      pane.insertAdjacentHTML("beforeend", screenOf(a, idx));
+      pane.insertAdjacentHTML("beforeend", screenOf(a, idx, "high"));
       const fresh = pane.lastElementChild;
       if (old && !still) {
         const enter = fresh.animate(

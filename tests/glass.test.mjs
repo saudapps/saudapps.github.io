@@ -132,3 +132,35 @@ test('Dabta policy pages allow indexing and appear once at their canonical URLs'
     assert.equal(sitemap.split('<loc>' + url + '</loc>').length - 1, 1, path);
   }
 });
+
+test('Direct product URLs start with their own screen and home keeps random selection', () => {
+  const selection = experience.slice(experience.indexOf('function routeIndex()'), experience.indexOf('const pane = $("#inner")'));
+  const select = pathname => runInNewContext(selection + '\nfeatured', {
+    apps: keys.map(key => ({ key })), location: { pathname },
+    Math: { floor: Math.floor, random: () => 0.55 },
+  });
+  keys.forEach((key, i) => {
+    assert.equal(select('/' + key + '/'), i);
+    assert.equal(select('/' + key + '/index.html'), i);
+  });
+  assert.equal(select('/'), 3);
+});
+
+test('Story screenshots load on approach and are reused on subsequent scrolls', () => {
+  const follow = experience.slice(experience.indexOf('function followStory()'), experience.indexOf('function queueStory()'));
+  const calls = [];
+  const ctx = {
+    current: 0, opening: false, detail: { hidden: false }, pendingStory: { key: 'filed' },
+    slips: [{}, { firstElementChild: {} }, {}], scrollY: 0,
+    atStage: () => ({ top: 880, h: 800, d: 1600 }),
+    screenOf: (app, j, priority) => calls.push([app.key, j, priority]),
+    paintStory() {}, soft() {}, clamp: v => Math.min(1, Math.max(0, v)),
+  };
+  const update = runInNewContext(follow + '\nfollowStory', ctx);
+  update();
+  assert.deepEqual(calls, []);
+  ctx.scrollY = 2480;
+  update();
+  update();
+  assert.deepEqual(calls, [['filed', 0, 'auto'], ['filed', 2, 'high']]);
+});

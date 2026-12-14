@@ -3,6 +3,19 @@
 This document records the current validation reality and the minimum review
 matrix for website changes. It does not claim an unexecuted check passed.
 
+## Glass performance checks
+
+Use fresh browser contexts for home and all six direct links. Check one
+initial product screenshot per photo-based route, none for Dabta, and no
+unrelated product screenshot before interaction. Scroll to the third pane,
+enlarge it and return. Open feature and shot links directly. Compare normal
+and reduced motion, reverse during entry and try both geometries. Verify the
+original layout with scripts disabled and with the details query.
+Delay the reading script and artwork independently. Check title and content
+movement on legal, Dabta and La Tansa policies. Test both languages, dark
+mode and narrow screens. Compare transferred bytes and layout shift under
+matched conditions. Lab results do not represent field measurements.
+
 ## First interaction and updates stability
 
 Compare fresh contexts with identical viewport, locale, device scale, motion,

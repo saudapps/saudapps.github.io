@@ -16,7 +16,7 @@
   };
   function icon(key) {
     const img = el("img", "u-icon");
-    img.src = "/assets/product-cinema-v2/icon-" + key + "-192.png";
+    img.src = "/assets/glass/icons/" + key + ".webp";
     img.alt = "";
     return img;
   }

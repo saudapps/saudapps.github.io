@@ -65,3 +65,18 @@ test("Each active page declares matching standalone Open Graph and Twitter image
   const touch = readFileSync(new URL("assets/glass/touch-icon.png", root));
   assert.deepEqual([touch.readUInt32BE(16), touch.readUInt32BE(20)], [180, 180]);
 });
+
+test("Document titles and dated copy already occupy their banner before enhancement", () => {
+  for (const key of ["dabta", "latansa"]) {
+    for (const type of ["privacy", "terms"]) {
+      const html = read(key + "/" + type + "/index.html");
+      const banner = html.split('<section class="hero g-banner">')[1].split("</section>")[0];
+      for (const lang of ["en", "ar"]) {
+        assert.ok(banner.includes('<h1 class="section-title" data-' + lang + '>'));
+        assert.ok(banner.includes('<p class="doc-meta" data-' + lang + '>'));
+      }
+      assert.ok(banner.includes('/assets/glass/' + type + '.svg" alt="" width="360" height="360"'));
+      assert.equal(html.match(/<h1\b/g).length, 2);
+    }
+  }
+});
