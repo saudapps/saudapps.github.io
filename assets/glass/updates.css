@@ -1,9 +1,31 @@
 /* The reading shell owns the header, theme, typography and geometric background. */
-body[data-glass-page="updates"]:not(.g-ready) > :is(header, main, footer) {
+/* Match the reading shell before its deferred navigation and the feed arrive. */
+html:has(body[data-glass-page="updates"]) { scrollbar-gutter: stable; }
+body[data-glass-page="updates"]:not(.g-ready) > main {
   width: var(--measure);
-  margin: auto;
-  padding-block: 20px;
+  margin-inline: auto;
+  padding: 0;
 }
+body[data-glass-page="updates"]:not(.g-ready) > header {
+  box-sizing: border-box;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  width: min(92%, 1500px);
+  min-height: 86px;
+  margin: auto;
+  padding: 0;
+}
+@media (max-width: 930px) {
+  body[data-glass-page="updates"]:not(.g-ready) > header { min-height: 70px; }
+}
+@media (max-width: 760px) {
+  html body.pc-info[data-glass-page="updates"] { --measure: 90%; }
+}
+body[data-glass-page="updates"] > main { min-height: calc(100svh - 86px); }
+.u-filters button:disabled { cursor: default; }
 .u-hero {
   display: flex;
   align-items: center;
@@ -50,7 +72,8 @@ body[data-glass-page="updates"]:not(.g-ready) > :is(header, main, footer) {
   text-decoration: none;
   cursor: pointer;
 }
-.u-filters > * { flex: auto; }
+/* Keep the fallback links and the interactive filters the same size. */
+body.pc-info .u-filters > * { flex: auto; font: inherit; }
 .u-retry[hidden] { display: none; }
 .u-filters > :hover, .u-retry:hover, .u-share:hover { border-color: var(--tone); }
 .u-filters [aria-pressed="true"] {
@@ -58,7 +81,7 @@ body[data-glass-page="updates"]:not(.g-ready) > :is(header, main, footer) {
   background: var(--ink);
   box-shadow: 0 4px 24px var(--glow);
 }
-.u-icon { display: block; width: 28px; border-radius: 24%; }
+.u-icon { display: block; width: 28px; height: auto; aspect-ratio: 1; border-radius: 24%; }
 .u-status { margin: 0; color: var(--muted); font-size: 14px; }
 #timeline {
   margin-block: 0 90px;
@@ -137,7 +160,7 @@ body[data-glass-page="updates"]:not(.g-ready) > :is(header, main, footer) {
   .u-hero img { width: min(55%, 212px); }
   .u-hero p { font-size: 15px; margin: 8px auto; max-width: 360px; }
   .u-filters { gap: 6px; grid-template-columns: repeat(3, 1fr); margin-bottom: 18px; }
-  .u-filters > * { padding: 7px 0; font-size: 13px; gap: 5px; border-radius: 16px; }
+  .u-filters > * { padding: 7px 0; gap: 5px; border-radius: 16px; }
   .u-filters > :first-child { grid-row: auto; grid-column: 1 / -1; min-height: 44px; }
   .u-icon { width: 22px; }
   #timeline { padding: 0; border: none; margin-inline-start: 0; }
@@ -160,5 +183,5 @@ body[data-glass-page="updates"]:not(.g-ready) > :is(header, main, footer) {
   .u-hero h1, :lang(ar) .u-hero h1 { font-size: 29px; }
   .u-product { font-size: 15px; gap: 6px; }
   .u-bar { gap: 5px; }
-  .u-filters > * { font-size: 12px; }
+  body.pc-info .u-filters > * { font-size: 13px; }
 }

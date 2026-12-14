@@ -4037,7 +4037,9 @@ window.mountGlass = function (styles, circleStyles, shell) {
       staticLogo = new Image();
     staticLogo.src = emblems[0];
     const m = crystalForms(),
-      length = 3480;
+      length = 3480,
+      welcomeLength = 1960,
+      welcomeEvents = ["pointerdown", "click", "focusin", "scroll"];
     let base = "",
       active = false,
       raf = 0,
@@ -4046,6 +4048,7 @@ window.mountGlass = function (styles, circleStyles, shell) {
       scale = 1,
       start = null,
       origin,
+      displayCenter,
       returnFocus,
       manual = false;
     const rnd = (n) => {
@@ -4102,7 +4105,11 @@ window.mountGlass = function (styles, circleStyles, shell) {
       lens.height = Math.round(r * H);
       ctx.setTransform(lens.width / W, 0, 0, lens.height / H, 0, 0);
       origin = hud();
-      scale = Math.min(356, H * 0.405, W * 0.551);
+      const rect = phone.getBoundingClientRect();
+      scale = manual ? Math.min(356, H * 0.405, W * 0.551) : rect.width * 0.78;
+      displayCenter = manual
+        ? { x: W * 0.5, y: H * 0.5 - scale * 0.075 }
+        : { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
     }
     function fog(x, y, r, col, strength, s = 1) {
       if (strength < 0.002 || r < 0.04) return;
@@ -4276,8 +4283,8 @@ window.mountGlass = function (styles, circleStyles, shell) {
         unveil = soft(2480, 3400, t),
         pulse = soft(1650, 1930, t) * (1 - soft(1930, 2570, t));
       const s = Math.min(W, H),
-        centerY = H * 0.5 - scale * 0.075;
-      const x = blend(W * 0.5, origin.x, fly) - Math.sin(Math.PI * fly) * Math.min(48, 0.058 * W);
+        centerY = displayCenter.y;
+      const x = blend(displayCenter.x, origin.x, fly) - Math.sin(Math.PI * fly) * Math.min(48, 0.058 * W);
       const y = blend(centerY, origin.y, fly) - Math.sin(Math.PI * fly) * H * 0.061;
       const size = blend(
         scale * (1 + 0.51 * (1 - curve(0, 1670, t)) - 0.033 * soft(1840, 2450, t)),
@@ -4288,16 +4295,18 @@ window.mountGlass = function (styles, circleStyles, shell) {
       ctx.clearRect(0, 0, W, H);
       ctx.save();
       ctx.globalAlpha = intensity;
-      ctx.fillStyle = day ? "#f3f7fc" : "#030713";
-      ctx.fillRect(0, 0, W, H);
-      const breath = 0.5 + 0.5 * Math.sin((2 * Math.PI * t) / 3400);
-      fog(W * 0.45, H * 0.44, s * 0.76, day ? "#85beed" : "#123879", 0.29 + breath * 0.21, 0.88);
+      if (manual) {
+        ctx.fillStyle = day ? "#f3f7fc" : "#030713";
+        ctx.fillRect(0, 0, W, H);
+        const breath = 0.5 + 0.5 * Math.sin((2 * Math.PI * t) / 3400);
+        fog(W * 0.45, H * 0.44, s * 0.76, day ? "#85beed" : "#123879", 0.29 + breath * 0.21, 0.88);
+      }
       fog(x, y, size * 0.85, "#228bff", 0.17 + pulse * 0.34);
       for (let j = 0; j < 3; j++) {
         const roll = 0.04 + (j - 1) * 0.05 + t * 0.000017;
         const r = scale * (0.68 + j * 0.19 + 0.25 * (1 - curve(0, 1780, t)) + 0.8 * fly);
         ctx.save();
-        ctx.translate(W * 0.5, centerY);
+        ctx.translate(displayCenter.x, centerY);
         ctx.rotate(roll);
         const pts = Array.from({ length: 6 }, (_, k) => [
           r * Math.sin((k * Math.PI) / 3),
@@ -4313,7 +4322,7 @@ window.mountGlass = function (styles, circleStyles, shell) {
       for (let j = 0; j < 100; j++) {
         const dist = s * (0.21 + 0.63 * rnd(j + 80)) * (1 + 0.42 * (1 - soft(0, 2010, t)) + 0.32 * fly);
         const a = rnd(j + 125) * Math.PI * 2 + t * 0.000022,
-          wx = W * 0.5 + dist * Math.cos(a),
+          wx = displayCenter.x + dist * Math.cos(a),
           wy = centerY + dist * Math.sin(a);
         const r = 0.2 + 1.3 * rnd(j + 97);
         ctx.fillStyle =
@@ -4355,6 +4364,12 @@ window.mountGlass = function (styles, circleStyles, shell) {
       }
       ctx.restore();
       lens.style.opacity = 1 - swap;
+      if (!manual) {
+        // Only the screen artwork fades. The phone and its controls keep their hit areas.
+        pane.style.opacity = soft(2310, 3090, t);
+        mark.style.opacity = 0.48 + 0.52 * swap;
+        return;
+      }
       word.style.top = centerY + scale * 0.544 + "px";
       word.style.fontSize = Math.max(22, scale * 0.111) + "px";
       const appear = soft(1360, 1970, t);
@@ -4374,7 +4389,11 @@ window.mountGlass = function (styles, circleStyles, shell) {
       cancelAnimationFrame(raf);
       root.classList.remove("arriving");
       holder.hidden = true;
-      frame.inert = false;
+      if (manual) frame.inert = false;
+      else {
+        for (const type of welcomeEvents) document.removeEventListener(type, finish, { capture: true });
+        pane.style.removeProperty("opacity");
+      }
       mark.style.opacity = "";
       home.style.removeProperty("transform");
       home.style.removeProperty("opacity");
@@ -4390,12 +4409,13 @@ window.mountGlass = function (styles, circleStyles, shell) {
     function tick(t) {
       if (!active) return;
       if (start === null) start = t;
-      if (t - start >= length) {
+      const elapsed = (t - start) * (manual ? 1 : length / welcomeLength);
+      if (elapsed >= length) {
         finish();
         pulse17.begin(true);
         return;
       }
-      draw(t - start);
+      draw(elapsed);
       raf = requestAnimationFrame(tick);
     }
     function begin(replay = false) {
@@ -4414,10 +4434,17 @@ window.mountGlass = function (styles, circleStyles, shell) {
       manual = replay;
       active = true;
       returnFocus = document.activeElement;
-      root.classList.add("arriving");
+      // Only a deliberate replay takes over the screen and keyboard.
+      root.classList.toggle("arriving", manual);
+      holder.classList.toggle("welcome", !manual);
       home.classList.add("settled");
       holder.hidden = false;
-      frame.inert = true;
+      if (manual) frame.inert = true;
+      else {
+        // End the decoration before the underlying action, without consuming input.
+        for (const type of welcomeEvents)
+          document.addEventListener(type, finish, { capture: true, passive: true });
+      }
       base = getComputedStyle(home).transform;
       if (base === "none") base = "";
       setup();

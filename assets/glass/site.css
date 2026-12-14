@@ -3871,3 +3871,10 @@ html[lang="en"] #resources a:after {
   #shareShot { top: -12px; left: auto; right: -8px; }
   .rail-actions, .chapter-actions { gap: 8px; }
 }
+
+/* First visit paints over the phone without intercepting the portfolio. */
+#arrival.welcome {
+  pointer-events: none;
+  touch-action: auto;
+}
+#arrival.welcome :is(#arrivalName, #omitIntro) { display: none; }

@@ -13,8 +13,10 @@ Glass enhances Product Cinema with six equal segments around a phone. The
 default is a circle above 760 CSS pixels and a hexagon on smaller screens.
 Visitors can switch layouts and pause animation. The initial app varies
 between visits. Each app has its own color, geometry, transition and three
-feature views. The first visit includes a skippable logo sequence unless
-motion is reduced. Pointer lighting and optional device tilt share the same
+feature views. The first visit animates the mark over the phone while
+leaving all six choices interactive. Input dismisses the animation. The
+header mark replays the full skippable sequence on demand. Both respect
+reduced motion and pause. Pointer lighting and optional device tilt share the same
 visual controls. Tilt readings stay on the device. The original system below
 continues to serve full details, fallback and information routes.
 

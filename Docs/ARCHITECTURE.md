@@ -7,6 +7,20 @@ they conflict.
 > This is a public repository. Keep this document free of secrets, private app
 > source, internal product names, personal paths, and private operational data.
 
+## Glass welcome and updates layout
+
+The first automatic welcome uses the same canvas choreography as the
+full replay but starts from the phone. Its overlay ignores pointers.
+Temporary capture listeners end the welcome before the original action.
+Only a manual replay can make the site frame inert. The intro preference
+and reduced-motion path are unchanged.
+
+On the updates route the initial locale tracks the shared language choice.
+The unenhanced navigation and app links reserve the same space as the
+interactive layout. Square icon slots and a viewport-height main area keep
+the footer clear of incoming release notes. Static links still work if
+the feed fails or scripts are disabled.
+
 ## Discovery and release history
 
 The static marketing documents carry JSON-LD and canonical social tags.

@@ -1,5 +1,13 @@
 # saud.im — Current State
 
+## 2026-12-14 First interaction and release timeline
+
+VERIFIED locally in this tree. A first visit paints the short logo sequence
+over the phone without blocking app selection. The full intro remains
+available from the header. The updates page starts in the visitor's chosen
+language and reserves space for icons, controls and the timeline. No new
+analytics, storage, store parameters or data services. Publication pending.
+
 ## 2026-12-14 Search, sharing and updates
 
 VERIFIED in this tree. The home page, six products and the new bilingual

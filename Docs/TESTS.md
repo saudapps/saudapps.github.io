@@ -3,6 +3,17 @@
 This document records the current validation reality and the minimum review
 matrix for website changes. It does not claim an unexecuted check passed.
 
+## First interaction and updates stability
+
+Compare fresh contexts with identical viewport, locale, device scale, motion,
+network delays and featured app. Measure when all six icon centers accept
+input, then activate a link during the welcome using real pointer input.
+Check keyboard entry, replay, Escape, skip, return visits, reduced motion
+and both layouts. For updates, delay the reading script, icons and feed.
+Inspect layout shifts before interaction, check English and Arabic at
+compact and desktop widths and verify failure, retry and no-script links.
+Keep test instrumentation outside the public pages.
+
 ## Search, sharing and updates
 
 Run the Glass tests for static versus in-page JSON-LD, sitemap eligibility
