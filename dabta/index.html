@@ -45,14 +45,18 @@
     } catch (error) {}
   })();
 </script>
-<link rel="preload" href="/dabta/assets/fonts/NotoKufiArabic-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/product-cinema-site.css?v=20261205-latansa">
-<link rel="stylesheet" href="/dabta/product-cinema.css?v=dabta-2">
 <link rel="preload" href="/assets/glass/experience.js" as="script">
 <script>
+(function () {
   // Give the enhanced view one second to load before revealing the static layout.
   if (!location.hash && !new URLSearchParams(location.search).has('details')) {
     document.documentElement.classList.add('glass-loading');
+    var font = document.createElement('link');
+    font.rel = 'preload';
+    font.as = 'font';
+    font.crossOrigin = 'anonymous';
+    font.href = '/assets/fonts/alexandria/Alexandria-Arabic.woff2';
+    document.head.appendChild(font);
     setTimeout(function () { document.documentElement.classList.remove('glass-loading'); }, 1000);
     // Start the same-origin Glass assets alongside the script, only for enhanced routes.
     ['site.css', 'circle.css', 'shell.html'].forEach(function (name) {
@@ -64,7 +68,10 @@
       document.head.appendChild(link);
     });
   }
+})();
 </script>
+<link rel="stylesheet" href="/assets/product-cinema-site.css?v=20261205-latansa">
+<link rel="stylesheet" href="/dabta/product-cinema.css?v=dabta-2">
 <style>
   .glass-loading { background: #eef2f7 }
   .glass-loading[data-theme="dark"] { background: #040711 }

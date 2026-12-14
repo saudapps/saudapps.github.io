@@ -575,13 +575,14 @@ window.mountGlass = function (styles, circleStyles, shell) {
   const poly = (p, c, o = 1) => '<polygon points="' + pts(p) + '" fill="' + c + '" opacity="' + o + '"/>';
   const hex = (r, off = 30) => Array.from({ length: 7 }, (_, i) => P(r, 60 * i + off));
   const ang = [-60, 0, 60, 120, 180, 240];
+  const directDabta = /^\/dabta\/(?:index\.html)?$/.test(location.pathname);
   const nodes = apps.map((a, i) => {
     let n = document.createElement("a");
     n.href = "/" + a.key + "/";
     n.className = "node";
     n.style.setProperty("--tone", a.color);
     n.innerHTML =
-      '<img alt="" src="' +
+      (directDabta ? '<img loading="lazy" alt="" src="' : '<img alt="" src="') +
       a.img +
       '"><strong><bdi>' +
       a.name +
@@ -987,6 +988,29 @@ window.mountGlass = function (styles, circleStyles, shell) {
   // screenshots stay at native resolution, including in the zoom viewer.
   const touchDisplay = matchMedia("(pointer: coarse)");
   const handheld = matchMedia("(max-width: 760px), (pointer: coarse) and (max-height: 600px)");
+  // Observe only frames we already render. No extra loop, persistence or
+  // device classification. A burst of slow frames reduces ambient work;
+  // sustained smooth playback restores it without changing the film clock.
+  function frameBudget() {
+    let previous = null, late = 0, smooth = 0, limited = false;
+    function sample(now) {
+      if (previous === now) return;
+      const gap = previous === null ? 0 : now - previous;
+      previous = now;
+      if (gap <= 0 || gap > 350) {
+        late = smooth = 0;
+      } else if (gap > 42) {
+        smooth = 0;
+        late = Math.min(6, late + 2);
+        if (late >= 5) limited = true;
+      } else {
+        late = Math.max(0, late - 1);
+        if (++smooth >= 40) limited = false;
+      }
+    }
+    return { sample, get limited() { return limited; } };
+  }
+  const budget = frameBudget();
   // WebGL geometry for the product chapters.
   function forge(metalCanvas = $("#metalArt")) {
     let gl = metalCanvas.getContext("webgl2", {
@@ -1003,8 +1027,9 @@ window.mountGlass = function (styles, circleStyles, shell) {
       let s = gl.createShader(type);
       gl.shaderSource(s, "#version 300 es\n" + src);
       gl.compileShader(s);
-      if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(s));
+      // Submit both shaders before waiting for the link result.
       gl.attachShader(prog, s);
+      gl.deleteShader(s);
     }
     compile(
       gl.VERTEX_SHADER,
@@ -1470,7 +1495,10 @@ window.mountGlass = function (styles, circleStyles, shell) {
     ["#b02751", "#ffb16c"],
     ["#e76417", "#ffc471"],
   ];
+  let pendingHero = 0;
   function art(i, inTransit = false) {
+    cancelAnimationFrame(pendingHero);
+    pendingHero = 0;
     try {
       geoID = i;
       engine = engine || forge();
@@ -1481,6 +1509,7 @@ window.mountGlass = function (styles, circleStyles, shell) {
       wakeModel();
       $("#statuette").hidden = true;
     } catch {
+      engine = null;
       metalCanvas.hidden = true;
       $("#statuette").src = stills[i] || apps[i].img;
       $("#statuette").hidden = false;
@@ -1490,6 +1519,8 @@ window.mountGlass = function (styles, circleStyles, shell) {
   // Intersection, transition, dialog and preference changes wake it again.
   let driftFrame = 0;
   function wakeModel() {
+    if (directDabta && current === initialApp && seen && !engine && !pendingHero &&
+        !metalCanvas.hidden && !opening && !document.hidden) scheduleHero(current);
     if (
       !driftFrame &&
       engine &&
@@ -1506,6 +1537,7 @@ window.mountGlass = function (styles, circleStyles, shell) {
   }
   function drift(now) {
     driftFrame = 0;
+    budget.sample(now);
     if (
       engine &&
       !opening &&
@@ -1514,7 +1546,7 @@ window.mountGlass = function (styles, circleStyles, shell) {
       !document.hidden &&
       seen &&
       !zoom.open &&
-      now - tickTime > 35
+      now - tickTime > (budget.limited ? 50 : 35)
     ) {
       phase += Math.min(0.07, (now - tickTime) / 1000);
       tickTime = now;
@@ -1524,24 +1556,45 @@ window.mountGlass = function (styles, circleStyles, shell) {
   }
   document.addEventListener("visibilitychange", wakeModel);
   new MutationObserver(wakeModel).observe(root, { attributes: true, attributeFilter: ["class"] });
-  if ("requestIdleCallback" in window)
-    requestIdleCallback(
-      () => {
-        if (still || document.hidden || root.classList.contains("arriving")) return;
-        if (!engine) {
-          try {
-            engine = forge();
-          } catch {}
+  // Starting WebGL can stall the main thread even on an idle callback.
+  // Wait for the automatic welcome to finish, then prepare the program
+  // and the selected mesh in separate idle slots. Never draw a hidden hero.
+  function warmHome() {
+    if (current >= 0 || still || document.hidden) return;
+    const idle = window.requestIdleCallback
+      ? (job) => window.requestIdleCallback(job)
+      : (job) => setTimeout(job, 120);
+    const available = () => current < 0 && !still && !opening && !document.hidden &&
+      !intro16.active && !zoom.open && !$("#lens19").open;
+    idle(() => {
+      if (!available() || engine) return;
+      try {
+        engine = forge();
+      } catch {
+        // A real entry can retry or use its static figure.
+        return;
+      }
+      if (!engine) return;
+      idle(() => {
+        if (!available() || !engine) return;
+        try {
+          engine.geometry(featured);
+        } catch {
+          engine = null;
         }
-        if (engine && current < 0 && !opening) {
-          try {
-            engine.geometry(featured);
-            engine.draw();
-          } catch {}
-        }
-      },
-      { timeout: 1250 },
-    );
+      });
+    });
+  }
+  // Let the direct Dabta heading and phone paint before creating WebGL.
+  // Returning or replaying immediately must still have a complete model.
+  function scheduleHero(i) {
+    pendingHero = requestAnimationFrame(() => {
+      pendingHero = requestAnimationFrame(() => {
+        pendingHero = 0;
+        if (current === i && !opening && seen && !document.hidden) art(i);
+      });
+    });
+  }
   $("#hero").addEventListener("pointermove", (e) => {
     if (!opening && e.pointerType === "mouse") {
       pointerX = e.clientX / innerWidth - 0.5;
@@ -1652,11 +1705,11 @@ window.mountGlass = function (styles, circleStyles, shell) {
       )
       .join("");
     // Keep all three transforms in place, but wait for the approach to the
-    // story before requesting offscreen shots. Dabta uses inline artwork.
-    pendingStory = a.screens.length ? a : null;
+    // story before requesting offscreen shots or building Dabta's examples.
+    pendingStory = a;
     $("#second .glass").innerHTML = a.views
       .map((v, j) => {
-        const ready = !pendingStory || j === marketing;
+        const ready = j === marketing;
         return '<div class="pane">' + (ready ? screenOf(a, j) : "") + "</div>";
       })
       .join("");
@@ -2060,13 +2113,17 @@ window.mountGlass = function (styles, circleStyles, shell) {
     }
     function tick(now) {
       frame = 0;
-      if (!live || document.hidden || current < 0 || opening || zoom.open) return;
-      if (dirty || (!still && now - last >= 36)) {
+      if (!live || document.hidden || current < 0 || opening || zoom.open || detail.hidden) return;
+      // The observer margin may already include the next scene above the fold.
+      // A scroll calls refresh() before the orbit starts to enter.
+      if (!scrollY && !trail.enter) return;
+      budget.sample(now);
+      if (dirty || (!still && now - last >= (budget.limited ? 54 : 36))) {
         clock += Math.min(0.083, (now - last) * 0.001);
         last = now;
         render();
       }
-      if (!still) frame = requestAnimationFrame(tick);
+      if (!still && !failed) frame = requestAnimationFrame(tick);
     }
     function refresh() {
       dirty = true;
@@ -2209,7 +2266,7 @@ window.mountGlass = function (styles, circleStyles, shell) {
       if (f.live) {
         metalCanvas.style.opacity = "";
         $("#exhibit").insertBefore(metalCanvas, $("#statuette"));
-        engine.draw();
+        if (!f.backward) engine.draw();
       }
       $("#pattern canvas").style.opacity = "";
       f.device.style.visibility = "";
@@ -2707,7 +2764,12 @@ window.mountGlass = function (styles, circleStyles, shell) {
       bloom = Math.sin(pi * curve(0.07, 0.89, t));
     window.motion21?.apply(1 - soft(0.144, 0.37, t));
     window.lens22?.environment(1 - soft(0.145, 0.53, t));
-    chamber.paint(t);
+    // During a slow transition keep the foreground at full cadence and
+    // bound only the decorative background. Always paint both endpoints.
+    if (!budget.limited || !t || t === 1 || f.lastBackdrop == null || Math.abs(ms - f.lastBackdrop) >= 64) {
+      chamber.paint(t);
+      f.lastBackdrop = ms;
+    }
     const dock = t < 0.44;
     if (f.docked !== dock) {
       f.docked = dock;
@@ -2734,7 +2796,7 @@ window.mountGlass = function (styles, circleStyles, shell) {
     const z = soft(0.043, 0.138, t);
     if (live) {
       phase = baseTime + ms * 0.001;
-      engine.draw({ W, H, x, y, sw, sh, t, angle, disk, diam, basis: f.basis?.map((v) => v * approach) });
+      if (z > 0) engine.draw({ W, H, x, y, sw, sh, t, angle, disk, diam, basis: f.basis?.map((v) => v * approach) });
       metalCanvas.style.opacity = z;
     } else {
       const q = soft(0.55, 0.83, t);
@@ -2891,6 +2953,7 @@ window.mountGlass = function (styles, circleStyles, shell) {
       reversing = backward;
     function run(now) {
       if (filmState !== state) return;
+      budget.sample(now);
       const elapsed = Math.max(0, now - begin);
       begin = Math.max(begin, now);
       const paused = elapsed > 1000 || document.hidden;
@@ -3125,6 +3188,7 @@ window.mountGlass = function (styles, circleStyles, shell) {
     }
     window.scrollTo(0, 0);
 
+    if (!engine && !metalCanvas.hidden) art(i, true);
     const wasHover = $("#primary").matches(":hover");
     detail.hidden = true;
     home.hidden = false;
@@ -3163,6 +3227,9 @@ window.mountGlass = function (styles, circleStyles, shell) {
   }
   let scrollTask = 0;
   function goBack(i) {
+    if (directDabta) {
+      for (const node of nodes) node.querySelector("img").loading = "eager";
+    }
     if (trail.enter > 0.48) marketing = slide;
     if (zoom.open) zoom.close();
     if (filmState) {
@@ -3276,7 +3343,9 @@ window.mountGlass = function (styles, circleStyles, shell) {
     if (a.terms) $("#terms").href = a.terms;
     $("#primary .glass").innerHTML = screenOf(a, marketing, "high");
     setStory(a);
-    art(i, !!source);
+    if (directDabta && i === initialApp && !engine && !source && !metalCanvas.hidden) {
+      if (!pendingHero) scheduleHero(i);
+    } else art(i, !!source);
     if (!source) $("#title").focus({ preventScroll: true });
     premiere(i, source);
     if (!filmState) window.activeGlass?.settle(i);
@@ -3339,7 +3408,9 @@ window.mountGlass = function (styles, circleStyles, shell) {
   }
   // Only the home route picks a random app. Direct links reuse their hero.
   const initialApp = routeIndex();
-  let featured = initialApp < 0 ? Math.floor(Math.random() * apps.length) : initialApp,
+  const earlyPick = Number(document.getElementById("glass-start")?.dataset.featured);
+  const homePick = apps[earlyPick] ? earlyPick : Math.floor(Math.random() * apps.length);
+  let featured = initialApp >= 0 ? initialApp : homePick,
     shot = 0,
     hovered = -1,
     cycle,
@@ -3707,6 +3778,9 @@ window.mountGlass = function (styles, circleStyles, shell) {
       pending = 0;
       if (document.hidden || zoom.open || $("#lens19").open) return;
       const id = current < 0 ? featured : current;
+      const active = window.motion21?.active;
+      const interval = active ? (budget.limited ? 32 : 16) : (budget.limited ? 66 : 40);
+      if (!touchDisplay.matches && !still && !opening) budget.sample(now);
       if (opening && !document.hidden) {
         clock += Math.max(0, Math.min(0.075, (now - last) * 0.001));
         last = now;
@@ -3716,7 +3790,7 @@ window.mountGlass = function (styles, circleStyles, shell) {
         (!root.classList.contains("arriving") || dirty) &&
         !zoom.open &&
         !opening &&
-        (dirty || prev !== id || (!still && now - last > (window.motion21?.active ? 16 : 40)))
+        (dirty || prev !== id || (!still && now - last > interval))
       ) {
         const step = Math.min(0.082, (now - last) * 0.001);
         last = now;
@@ -3736,7 +3810,7 @@ window.mountGlass = function (styles, circleStyles, shell) {
         restTimer = setTimeout(() => {
           restTimer = 0;
           if (!document.hidden && !pending) pending = requestAnimationFrame(chamberLoop);
-        }, 54);
+        }, budget.limited ? 82 : 54);
       } else {
         pending = requestAnimationFrame(chamberLoop);
       }
@@ -4441,11 +4515,13 @@ window.mountGlass = function (styles, circleStyles, shell) {
     }
     function tick(t) {
       if (!active) return;
+      budget.sample(t);
       if (start === null) start = t;
       const elapsed = (t - start) * (manual ? 1 : length / welcomeLength);
       if (elapsed >= length) {
         finish();
         pulse17.begin(true);
+        if (!manual) warmHome();
         return;
       }
       draw(elapsed);
@@ -5358,6 +5434,7 @@ window.mountGlass = function (styles, circleStyles, shell) {
     function frame(now) {
       raf = 0;
       if (document.hidden) return;
+      budget.sample(now);
       const dt = Math.max(1, Math.min(45, now - last || 16));
       last = now;
       const k = 1 - Math.exp(-dt / (sensor ? 124 : 89));
@@ -5598,7 +5675,7 @@ window.mountGlass = function (styles, circleStyles, shell) {
       b.type = "button";
       b.title = name(i);
       b.setAttribute("aria-label", name(i));
-      b.innerHTML = '<img alt="" src="' + (i < 0 ? emblems[1] : apps[i].img) + '">';
+      b.innerHTML = '<img loading="lazy" alt="" src="' + (i < 0 ? emblems[1] : apps[i].img) + '">';
       b.onclick = () => pick(i);
       picks.append(b);
     }
@@ -6382,5 +6459,8 @@ window.mountGlass = function (styles, circleStyles, shell) {
     map();
     if (current >= 0) art(current);
   });
-  if (current < 0 && !still) intro16.begin();
+  if (current < 0 && !still) {
+    intro16.begin();
+    if (!intro16.active) warmHome();
+  }
 };

@@ -135,8 +135,9 @@ test('Dabta policy pages allow indexing and appear once at their canonical URLs'
 
 test('Direct product URLs start with their own screen and home keeps random selection', () => {
   const selection = experience.slice(experience.indexOf('function routeIndex()'), experience.indexOf('const pane = $("#inner")'));
-  const select = pathname => runInNewContext(selection + '\nfeatured', {
+  const select = (pathname, featured) => runInNewContext(selection + '\nfeatured', {
     apps: keys.map(key => ({ key })), location: { pathname },
+    document: { getElementById: () => featured == null ? null : { dataset: { featured } } },
     Math: { floor: Math.floor, random: () => 0.55 },
   });
   keys.forEach((key, i) => {
@@ -144,6 +145,10 @@ test('Direct product URLs start with their own screen and home keeps random sele
     assert.equal(select('/' + key + '/index.html'), i);
   });
   assert.equal(select('/'), 3);
+  assert.equal(select('/', '0'), 0);
+  assert.equal(select('/', '5'), 5);
+  assert.equal(select('/', '99'), 3);
+  assert.equal(select('/dabta/', '0'), 4);
 });
 
 test('Story screenshots load on approach and are reused on subsequent scrolls', () => {
@@ -163,4 +168,48 @@ test('Story screenshots load on approach and are reused on subsequent scrolls', 
   update();
   update();
   assert.deepEqual(calls, [['filed', 0, 'auto'], ['filed', 2, 'high']]);
+});
+
+test('Home preloads only its selected, localized hero and leaves fallback links alone', () => {
+  const boot = read('index.html').split('<script id="glass-start">')[1].split('</script>')[0];
+  const catalog = runInNewContext(experience.slice(experience.indexOf('const catalog ='), experience.indexOf('  if (!ar)\n    for (const app of catalog)')) + '\ncatalog');
+  function start(i, search, hash = '', saved = null) {
+    const links = [], dataset = {};
+    runInNewContext(boot, {
+      document: {
+        currentScript: { dataset }, head: { appendChild: link => links.push(link) },
+        documentElement: { classList: { add() {} } }, createElement: () => ({}),
+      },
+      setTimeout() {}, location: { search, hash }, URLSearchParams,
+      localStorage: { getItem: () => saved }, navigator: { language: 'ar-AE' },
+      Math: { floor: Math.floor, random: () => (i + 0.3) / keys.length },
+    });
+    return { links, picked: dataset.featured };
+  }
+  for (const [i, app] of catalog.entries()) {
+    for (const lang of ['ar', 'en']) {
+      const { links, picked } = start(i, '?lang=' + lang, '', lang === 'ar' ? 'en' : 'ar');
+      assert.equal(picked, i);
+      const image = app.screens[0];
+      const target = lang === 'ar' ? image : image?.replace('/ar/', '/en/').replace('library-ar', 'library-dark');
+      assert.deepEqual(links.filter(l => l.as === 'image').map(l => l.href), target ? [target] : []);
+      if (target) assert.ok(existsSync(new URL('.' + target, site)));
+    }
+  }
+  assert.deepEqual(start(0, '?details').links, []);
+  assert.deepEqual(start(0, '', '#apps').links, []);
+  assert.ok(!read('dabta/index.html').includes('rel="preload" href="/dabta/assets/fonts/'));
+});
+
+test('Repeated frame pressure eases ambient work, ignores duplicate samples and recovers', () => {
+  const budget = runInNewContext(experience.slice(experience.indexOf('function frameBudget()'),
+    experience.indexOf('const budget = frameBudget()')) + '\nframeBudget()');
+  for (const now of [0, 60, 60, 60, 60, 2000, 2060, 2120]) budget.sample(now);
+  assert.equal(budget.limited, false);
+  budget.sample(2180);
+  assert.equal(budget.limited, true);
+  for (let i = 1; i <= 39; i++) budget.sample(2180 + 16 * i);
+  assert.equal(budget.limited, true);
+  budget.sample(2820);
+  assert.equal(budget.limited, false);
 });

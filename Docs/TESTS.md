@@ -3,6 +3,18 @@
 This document records the current validation reality and the minimum review
 matrix for website changes. It does not claim an unexecuted check passed.
 
+## First view and ambient rendering
+
+Compare the same first product, language, viewport and device scale on
+compressed responses. Separately test random home visits. Record the
+hero request start, first input, frame gaps, transfer size and render time.
+Keep unusually slow runs visible in the results. Verify the first welcome,
+replay and immediate reversal. Open Dabta directly and from the portfolio,
+with and without WebGL or idle callbacks. Check the first screen, the orbit
+on scroll, linked features and return before the model is ready. Verify the
+other five products, keyboard, no-script fallback, pause and reduced motion.
+Do not extrapolate a simulated mobile score to physical devices.
+
 ## Glass performance checks
 
 Use fresh browser contexts for home and all six direct links. Check one

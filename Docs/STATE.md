@@ -1,5 +1,17 @@
 # saud.im — Current State
 
+## Glass first view and ambient rendering
+
+VERIFIED in the local preview. Home selects a product before loading the
+enhanced shell and preloads only its localized hero image. Dabta uses an
+inline demo. On a direct Dabta visit the first frame precedes model setup.
+Hidden portfolio icons and additional demo panes load on demand. Startup
+preparation of the home model waits until after the automatic welcome.
+Repeated slow frames temporarily reduce decorative redraw frequency, with
+recovery during smooth playback. No timing samples leave the page or persist.
+No change to published copy, links, release data or animation durations.
+Publication remains pending.
+
 ## 2026-12-14 Glass loading and reading stability
 
 VERIFIED locally. The home page retains random initial selection. Direct product

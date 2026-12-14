@@ -28,6 +28,55 @@
 <meta name="twitter:title" content="Saud Apps — thoughtful software for iPhone">
 <meta name="twitter:description" content="A small software studio building private, on-device iOS apps. No accounts, no tracking.">
 
+<link rel="preload" href="/assets/glass/experience.js" as="script">
+<script id="glass-start">
+(function () {
+  // Give the enhanced view one second to load before revealing the static layout.
+  if (!location.hash && !new URLSearchParams(location.search).has('details')) {
+    document.documentElement.classList.add('glass-loading');
+    var font = document.createElement('link');
+    font.rel = 'preload';
+    font.as = 'font';
+    font.crossOrigin = 'anonymous';
+    font.href = '/assets/fonts/alexandria/Alexandria-Arabic.woff2';
+    document.head.appendChild(font);
+    setTimeout(function () { document.documentElement.classList.remove('glass-loading'); }, 1000);
+    // Start the same-origin Glass assets alongside the script, only for enhanced routes.
+    ['site.css', 'circle.css', 'shell.html'].forEach(function (name) {
+      var link = document.createElement('link');
+      link.rel = 'preload';
+      link.as = 'fetch';
+      link.crossOrigin = 'anonymous';
+      link.href = '/assets/glass/' + name;
+      document.head.appendChild(link);
+    });
+    // Select once, before blocking styles. Dabta draws its example locally.
+    var savedLang;
+    try { savedLang = localStorage.getItem('saudapps-lang'); } catch (error) {}
+    var lang = [new URLSearchParams(location.search).get('lang'), savedLang]
+      .find(function (v) { return v === 'ar' || v === 'en'; });
+    var arabic = lang ? lang === 'ar' : /^ar/i.test(navigator.language);
+    var screens = [
+      '/sshift/assets/screenshots/5-2/01-calendar-dark-preview.jpg',
+      '/phonespace/assets/screenshots/home-dark.jpg',
+      arabic ? '/filed/assets/screenshots/library-ar.jpg' : '/filed/assets/screenshots/library-dark.jpg',
+      '/dufaat/assets/screenshots/plans-2-2.jpg',
+      null,
+      arabic ? '/latansa/assets/screenshots/ar/today.jpg' : '/latansa/assets/screenshots/en/today.jpg'
+    ];
+    var pick = Math.floor(Math.random() * screens.length);
+    document.currentScript.dataset.featured = pick;
+    if (screens[pick]) {
+      var link = document.createElement('link');
+      link.rel = 'preload';
+      link.as = 'image';
+      link.fetchPriority = 'high';
+      link.href = screens[pick];
+      document.head.appendChild(link);
+    }
+  }
+})();
+</script>
 <link rel="stylesheet" href="/assets/product-cinema-site.css?v=20261205-latansa">
 <style>
   body.product-cinema {
@@ -54,23 +103,6 @@
       document.documentElement.setAttribute('data-theme', theme);
     } catch (error) {}
   })();
-</script>
-<link rel="preload" href="/assets/glass/experience.js" as="script">
-<script>
-  // Give the enhanced view one second to load before revealing the static layout.
-  if (!location.hash && !new URLSearchParams(location.search).has('details')) {
-    document.documentElement.classList.add('glass-loading');
-    setTimeout(function () { document.documentElement.classList.remove('glass-loading'); }, 1000);
-    // Start the same-origin Glass assets alongside the script, only for enhanced routes.
-    ['site.css', 'circle.css', 'shell.html'].forEach(function (name) {
-      var link = document.createElement('link');
-      link.rel = 'preload';
-      link.as = 'fetch';
-      link.crossOrigin = 'anonymous';
-      link.href = '/assets/glass/' + name;
-      document.head.appendChild(link);
-    });
-  }
 </script>
 <style>
   .glass-loading { background: #eef2f7 }
