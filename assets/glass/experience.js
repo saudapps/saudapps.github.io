@@ -388,31 +388,37 @@ window.mountGlass = function (styles, circleStyles, shell) {
   }
   // Native share sheets can inspect the current document after an in-page
   // transition. Crawlers receive the matching tags from the route's HTML.
+  // Social title, social description, image alt and optional distinct HTML description.
   const shareCopy = {
     home: [
       "Saud Apps — thoughtful software for iPhone",
       "A small software studio building private, on-device iOS apps. No accounts, no tracking — sharpened with thoughtful AI.",
       "Saud Apps · Six iPhone apps",
+      "Saud Apps — six focused, private iPhone apps made by one independent developer.",
     ],
     sshift: [
       "SShift — Shift Calendar for iPhone",
       "Plan shifts, rest, and leave. Native iOS, bilingual in English and Arabic, with optional iCloud synchronization and private schedule sharing.",
       "SShift",
+      "Plan shifts, rest & leave. A bilingual iOS shift calendar with optional iCloud synchronization and private schedule sharing.",
     ],
     phonespace: [
       "PhoneSpace — Storage Cleaner for iPhone",
       "Review photos, videos, contacts, and files on your iPhone. Processing stays on-device and nothing is uploaded.",
       "PhoneSpace",
+      "PhoneSpace is a private, on-device storage cleaner for reviewing photos, videos, contacts, and files on iPhone.",
     ],
     filed: [
       "Filed — Your private PDF library",
       "Receive, organize, read, sign, and share PDFs on your iPhone. Filed is local-first, with no accounts and no tracking.",
       "Filed",
+      "Filed is a private, local-first PDF library for receiving, organizing, reading, signing, and sharing documents on iPhone.",
     ],
     dufaat: [
       "Dufaat — A calm path from due to settled",
       "Plan installments, see what is due, record payments, and keep proof on device. Optional Dufaat Plus is a one-time In-App Purchase.",
       "Dufaat",
+      "Dufaat is a private installment and Pay Soon tracker for iPhone and iPad, with an optional one-time Dufaat Plus In-App Purchase.",
     ],
     dabta: [
       "Dabta — Salary, bills and what’s left",
@@ -423,6 +429,7 @@ window.mountGlass = function (styles, circleStyles, shell) {
       "La Tansa — Medication and appointment reminders",
       "Reminders for medication times and doctor’s appointments, for you and for those you care for. Everything stays on your phone.",
       "La Tansa · لا تنسى",
+      "Reminders for medication times and doctor’s appointments, for you and for those you care for. Enter them once; the phone reminds you at the right time, with a photo of the medicine itself. Everything stays on your phone.",
     ],
   };
   function syncRoute() {
@@ -430,7 +437,9 @@ window.mountGlass = function (styles, circleStyles, shell) {
     const canonical = document.querySelector("link[rel=canonical]");
     if (canonical) canonical.href = "https://saud.im" + path;
     const key = catalog.find((app) => path === "/" + app.key + "/")?.key || "home";
-    const [title, description, alt] = shareCopy[key];
+    const [title, description, alt, pageDescription = description] = shareCopy[key];
+    const summary = document.querySelector('meta[name="description"]');
+    if (summary) summary.content = pageDescription;
     const fields = {
       title,
       description,
@@ -3321,14 +3330,16 @@ window.mountGlass = function (styles, circleStyles, shell) {
     function paint(u = 0, stamp = clock, id = current < 0 ? featured : current, lock = false) {
       if (!width || !height) resize();
       if (!width || !height || !ctx) return;
+      // During entry the film paints this layer directly while the ambient clock sleeps.
+      const now = performance.now();
       if (prev !== id || lock) {
         lightFrom = lightAt || [cos(ang[id]), sin(ang[id])];
         prev = id;
         from = pigment || colors[id];
         goal = colors[id];
-        changed = clock;
+        changed = now;
       }
-      let fade = still || lock || !from ? 1 : soft(0, 0.64, clock - changed);
+      const fade = still || lock || !from ? 1 : soft(0, 640, now - changed);
       pigment = goal.map((v, k) => mix(from[k], v, fade));
       const [tint, ice] = pigment,
         ink = day ? [201, 218, 239] : [3, 7, 18],

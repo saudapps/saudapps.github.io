@@ -662,8 +662,6 @@ body.pc-dufaat {
   html.pc-dufaat-enhanced .df-settlement__sticky { position: relative; top: auto; height: auto; padding: 0; display: block; }
   html.pc-dufaat-enhanced .df-settlement__stage { height: auto; margin-top: 46px; }
   html.pc-dufaat-enhanced .df-path { min-height: 680px; height: auto; }
-  html.pc-dufaat-enhanced .df-settlement__steps { position: relative; height: auto; padding: 12px 0; display: grid; grid-template-columns: repeat(2, 1fr); }
-  html.pc-dufaat-enhanced .df-settlement[data-stage] .df-settlement__steps article:nth-child(n) { position: relative; inset: auto; padding: 18px 22px; border-right: 1px solid var(--df-line); border-bottom: 1px solid var(--df-line); opacity: 1; transform: none; pointer-events: auto; }
   .df-obligation--one,
   .df-obligation--two,
   .df-obligation--soon,
@@ -672,6 +670,12 @@ body.pc-dufaat {
   .df-proof-marker,
   .df-path__product { opacity: 1; transform: none; }
   .df-path__product { transform: translateY(-50%); }
+}
+
+/* Keep the mobile single-column steps when motion is reduced. */
+@media (prefers-reduced-motion: reduce) and (min-width: 701px) {
+  html.pc-dufaat-enhanced .df-settlement__steps { position: relative; height: auto; padding: 12px 0; display: grid; grid-template-columns: repeat(2, 1fr); }
+  html.pc-dufaat-enhanced .df-settlement[data-stage] .df-settlement__steps article:nth-child(n) { position: relative; inset: auto; padding: 18px 22px; border-right: 1px solid var(--df-line); border-bottom: 1px solid var(--df-line); opacity: 1; transform: none; pointer-events: auto; }
 }
 
 /* ── RTL adaptations for the bilingual Dufaat route.

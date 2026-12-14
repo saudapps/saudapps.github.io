@@ -641,11 +641,15 @@ body.product-cinema-rollout.pc-phonespace:not(.pc-info) .ps-tools {
   html.pc-site-js .ps-sequence__sticky { position: relative; top: auto; height: auto; padding: 0; display: block; }
   html.pc-site-js .ps-sequence__stage { height: auto; margin-top: 48px; }
   html.pc-site-js .ps-pressure-visual { min-height: 650px; }
-  html.pc-site-js .ps-sequence__steps { min-height: 0; height: auto; display: grid; grid-template-columns: repeat(2, 1fr); }
-  html.pc-site-js .ps-sequence__step { position: relative; top: auto; padding: 24px; border-right: 1px solid var(--pc-line); border-bottom: 1px solid var(--pc-line); opacity: 1; transform: none; }
   .ps-pressure-visual__ring,
   .ps-pressure-visual__core,
   .ps-pressure-cluster { transition: none; }
+}
+
+/* Keep the mobile single-column steps when motion is reduced. */
+@media (prefers-reduced-motion: reduce) and (min-width: 621px) {
+  html.pc-site-js .ps-sequence__steps { min-height: 0; height: auto; display: grid; grid-template-columns: repeat(2, 1fr); }
+  html.pc-site-js .ps-sequence__step { position: relative; top: auto; padding: 24px; border-right: 1px solid var(--pc-line); border-bottom: 1px solid var(--pc-line); opacity: 1; transform: none; }
 }
 
 /* ── RTL adaptations for the bilingual PhoneSpace route.

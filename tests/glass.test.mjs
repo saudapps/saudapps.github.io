@@ -1,4 +1,5 @@
 import test from 'node:test';
+import { runInNewContext } from 'node:vm';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 
@@ -43,5 +44,28 @@ test('All seven static routes retain both data loaders and Product Cinema fallba
     assert.ok(doc.includes('/assets/glass/start.js'));
     assert.ok(doc.includes('data-field="version"'));
     if (path) assert.ok(doc.includes('data-releases="' + path.slice(0, -1) + '"'));
+  }
+});
+
+test('In-page navigation restores each standalone description, including home', () => {
+  const description = { content: '' };
+  const location = { pathname: '/' };
+  const document = {
+    querySelector: selector => selector === 'meta[name="description"]' ? description : null,
+    querySelectorAll: () => [],
+    getElementById: () => ({}),
+    createElement: () => ({}),
+    head: { append() {} },
+  };
+  const routes = experience.slice(experience.indexOf('const shareCopy ='), experience.indexOf('function navigate('));
+  const sync = runInNewContext(routes + '\nsyncRoute', {
+    location, document, catalog: keys.map(key => ({ key })), updates: { children: [] },
+  });
+  for (const key of [...keys, '', ...keys.slice().reverse(), '']) {
+    const path = key ? key + '/' : '';
+    location.pathname = '/' + path;
+    sync();
+    const [, expected] = read(path + 'index.html').match(/<meta name="description" content="([^"]+)"/);
+    assert.equal(description.content, expected.replaceAll('&amp;', '&'), location.pathname);
   }
 });

@@ -3,6 +3,20 @@
 This document records the current validation reality and the minimum review
 matrix for website changes. It does not claim an unexecuted check passed.
 
+## Glass navigation and compact layouts
+
+Compare the standard description against the direct HTML of all seven
+routes after selection, Back and Forward. Verify the sharing image and
+Dabta indexing separately. Select a different app without hovering and
+check that its tint fades in during entry on the circle and hexagon. Back
+out mid-flight, then repeat with motion paused.
+
+Check both languages at 320, 360, 375, 380, 381, 390, 414 and 415px. The
+six About labels should fit on one line. All product detail headers should
+keep their menu and language controls in view. With reduced motion, check
+PhoneSpace at 320, 620 and 621px and Filed and Dufaat at 320, 700 and 701px
+for single-column steps on mobile and no horizontal page scrolling.
+
 ## Glass reading checks
 
 Exercise the information pages at 320, 390, 1280 and 1440 CSS pixels. Check

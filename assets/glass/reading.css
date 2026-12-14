@@ -479,6 +479,7 @@ body.g-ready .g-orbit .g-art {
   filter: drop-shadow(0 18px 14px #1c5cac3b);
 }
 body.g-ready .g-orbit a {
+  white-space: nowrap;
   width: 22%;
   height: 22%;
   position: absolute;

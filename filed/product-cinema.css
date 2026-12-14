@@ -746,8 +746,6 @@ html.pc-site-observe .fl-signature-board.is-visible .fl-signature-path { stroke-
   html.pc-filed-enhanced .fl-filing__sticky { position: relative; top: auto; height: auto; padding: 0; display: block; }
   html.pc-filed-enhanced .fl-filing__stage { height: auto; margin-top: 46px; }
   html.pc-filed-enhanced .fl-file-system { min-height: 650px; height: auto; }
-  html.pc-filed-enhanced .fl-filing__steps { position: relative; height: auto; padding: 18px 0; display: grid; grid-template-columns: repeat(2, 1fr); }
-  html.pc-filed-enhanced .fl-filing__step { position: relative; inset: auto; padding: 18px 22px; border-right: 1px solid var(--fl-line); border-bottom: 1px solid var(--fl-line); opacity: 1; transform: none; pointer-events: auto; }
   .fl-sheet--one,
   .fl-sheet--two,
   .fl-sheet--three { transform: translate(-50%, -50%); }
@@ -755,6 +753,12 @@ html.pc-site-observe .fl-signature-board.is-visible .fl-signature-path { stroke-
   .fl-file-system__library { opacity: 1; transform: translate(-50%, -50%); }
   .fl-folder-plane { transform: none; }
   html.pc-site-observe .fl-signature-path { stroke-dasharray: none; stroke-dashoffset: 0; transition: none; }
+}
+
+/* Keep the mobile single-column steps when motion is reduced. */
+@media (prefers-reduced-motion: reduce) and (min-width: 701px) {
+  html.pc-filed-enhanced .fl-filing__steps { position: relative; height: auto; padding: 18px 0; display: grid; grid-template-columns: repeat(2, 1fr); }
+  html.pc-filed-enhanced .fl-filing__step { position: relative; inset: auto; padding: 18px 22px; border-right: 1px solid var(--fl-line); border-bottom: 1px solid var(--fl-line); opacity: 1; transform: none; pointer-events: auto; }
 }
 
 /* ── RTL adaptations for the bilingual Filed route.

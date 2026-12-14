@@ -348,6 +348,14 @@ html.pc-site-observe [data-pc-site-reveal].is-visible { opacity: 1; transform: n
   .pc-site-footer__base { display: grid; gap: 10px; }
 }
 
+@media (max-width: 414px) {
+  .pc-site-tools { font-size: 13px; }
+}
+
+@media (min-width: 341px) and (max-width: 380px) {
+  .pc-site-brand > span:last-child { display: none; }
+}
+
 @media (max-width: 340px) {
   .pc-site-header { padding-inline: 10px; gap: 4px; }
   .pc-site-brand { gap: 6px; }

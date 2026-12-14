@@ -1,5 +1,14 @@
 # saud.im — Current State
 
+## 2026-12-14 Glass navigation and compact layouts
+
+VERIFIED in this tree. The six app routes and home restore each document's
+standard description on in-page navigation. The background tint progresses
+during the entrance film independently of ambient animation. The About labels
+stay on one line. The compact Product Cinema header accommodates narrow
+phones. With reduced motion, PhoneSpace keeps single-column steps through
+620px, Filed and Dufaat through 700px. This describes repository behavior only.
+
 ## 2026-12-14 Glass reading experience
 
 VERIFIED in this tree. About, Support, Legal and eleven policy documents
