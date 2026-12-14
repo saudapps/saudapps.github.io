@@ -164,11 +164,11 @@
           >
             <path d="M19 12H5m6-6-6 6 6 6" /></svg
           >كل التطبيقات</a
-        ><button id="replay">
+        ><div class="rail-actions"><button class="share-action" id="shareApp" aria-label="مشاركة التطبيق" title="مشاركة التطبيق"><svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m-4 4 4-4 4 4M7 10H5a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-2"/></svg></button><button id="replay">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8">
             <path d="M4 11a8 8 0 1 0 2-5l-2 2m0-6v6h6" /></svg
           >إعادة المشهد
-        </button>
+        </button></div>
       </div>
       <section id="hero">
         <article id="intro">
@@ -229,7 +229,7 @@
             <a href="/">→ &nbsp; كل التطبيقات</a><button id="skipInfo">الخصوصية والدعم &nbsp; ↓</button>
           </div>
           <div id="story">
-            <div class="eyeline"><span id="chapter"></span><bdi id="count"></bdi></div>
+            <div class="eyeline"><span id="chapter"></span><div class="chapter-actions"><bdi id="count"></bdi><button class="share-action" id="shareFeature" aria-label="مشاركة الميزة" title="مشاركة الميزة"><svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m-4 4 4-4 4 4M7 10H5a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-2"/></svg></button></div></div>
             <div id="copies"></div>
             <div id="chapters" aria-label="مزايا التطبيق"></div>
             <p id="scrollnote">
@@ -284,6 +284,7 @@
         </nav>
       </section>
       <section id="updates"></section>
+      <a id="allUpdates" href="/updates/">تحديثات كل التطبيقات ←</a>
       <div id="footlinks">
         <a href="/">كل التطبيقات</a><a id="site" target="_blank" rel="noopener">التفاصيل الكاملة ↗</a
         ><button id="toTop">أعلى الصفحة ↑</button>
@@ -310,12 +311,14 @@
         ><span class="narrow">اسحب على الآيفون للتنقّل</span></span
       ><a id="next" hidden></a>
       <nav id="extras">
+        <a href="/updates/">التحديثات</a>
         <a href="/legal/">القانونية</a><a href="/about/">عن المطوّر</a><a href="/support/">الدعم</a>
       </nav>
     </footer>
   </div>
   <dialog id="zoom" aria-label="صور التطبيق">
     <button id="shut" aria-label="إغلاق">×</button>
+    <button class="share-action" id="shareShot" aria-label="مشاركة الصورة" title="مشاركة الصورة"><svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m-4 4 4-4 4 4M7 10H5a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-2"/></svg></button>
     <div id="full"></div>
     <div id="arrows">
       <button aria-label="الصورة السابقة" id="prevZoom">
@@ -554,11 +557,11 @@
           >
             <path d="M19 12H5m6-6-6 6 6 6" /></svg
           >All apps</a
-        ><button id="replay">
+        ><div class="rail-actions"><button class="share-action" id="shareApp" aria-label="Share app" title="Share app"><svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m-4 4 4-4 4 4M7 10H5a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-2"/></svg></button><button id="replay">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8">
             <path d="M4 11a8 8 0 1 0 2-5l-2 2m0-6v6h6" /></svg
           >Replay
-        </button>
+        </button></div>
       </div>
       <section id="hero">
         <article id="intro">
@@ -619,7 +622,7 @@
             <a href="/">← &nbsp; All apps</a><button id="skipInfo">Privacy and support &nbsp; ↓</button>
           </div>
           <div id="story">
-            <div class="eyeline"><span id="chapter"></span><bdi id="count"></bdi></div>
+            <div class="eyeline"><span id="chapter"></span><div class="chapter-actions"><bdi id="count"></bdi><button class="share-action" id="shareFeature" aria-label="Share feature" title="Share feature"><svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m-4 4 4-4 4 4M7 10H5a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-2"/></svg></button></div></div>
             <div id="copies"></div>
             <div id="chapters" aria-label="App features"></div>
             <p id="scrollnote">
@@ -673,6 +676,7 @@
         </nav>
       </section>
       <section id="updates"></section>
+      <a id="allUpdates" href="/updates/">All app updates →</a>
       <div id="footlinks">
         <a href="/">All apps</a><a id="site" target="_blank" rel="noopener">Full details ↗</a
         ><button id="toTop">Back to top ↑</button>
@@ -699,12 +703,14 @@
         ><span class="narrow">Swipe the phone</span></span
       ><a id="next" hidden></a>
       <nav id="extras">
+        <a href="/updates/">Updates</a>
         <a href="/legal/">Legal</a><a href="/about/">About</a><a href="/support/">Support</a>
       </nav>
     </footer>
   </div>
   <dialog id="zoom" aria-label="App screenshots">
     <button id="shut" aria-label="Close">×</button>
+    <button class="share-action" id="shareShot" aria-label="Share screenshot" title="Share screenshot"><svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m-4 4 4-4 4 4M7 10H5a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-2"/></svg></button>
     <div id="full"></div>
     <div id="arrows">
       <button aria-label="Previous image" id="prevZoom">

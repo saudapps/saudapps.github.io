@@ -1,0 +1,32 @@
+dialog.saud-share {
+  box-sizing: border-box;
+  width: min(396px, 92vw);
+  max-height: 90svh;
+  margin: auto;
+  padding: 0 20px 12px;
+  background: var(--card, var(--paper));
+  color: var(--fg, var(--ink));
+  border: 1px solid var(--thin, var(--edge));
+  border-radius: 25px;
+  box-shadow: 0 30px 90px #0005;
+  text-align: start;
+  font: inherit;
+  overflow: auto;
+}
+.saud-share::backdrop { background: #030816a6; backdrop-filter: blur(10px); }
+.saud-share img { display: block; width: calc(100% + 40px); max-width: none; margin: 0 -20px; aspect-ratio: 1200/630; }
+.saud-share h2 { color: inherit; margin: 17px 0 10px; font: inherit; font-weight: 600; font-size: 19px; }
+.saud-share label, .saud-share p { color: var(--sub, var(--muted)); font-size: 13px; }
+.saud-share p { margin: 8px 0 0; min-height: 22px; text-align: center; }
+.saud-share input {
+  box-sizing: border-box; width: 100%; padding: 12px; margin: 4px 0 14px; border-radius: 12px;
+  color: inherit; background: transparent; font: 16px system-ui; border: 1px solid var(--thin, var(--edge));
+}
+.saud-share div { display: flex; gap: 10px; }
+.saud-share button {
+  flex: 1; min-height: 44px; border: none; border-radius: 24px; cursor: pointer;
+  background: #1961bb; color: white; font: inherit; font-size: 15px;
+}
+.saud-share .share-native { background: var(--thin, var(--edge)); color: inherit; }
+.saud-share .share-close { position: absolute; inset: 10px 10px auto auto; width: 44px; background: #050c21bf; font: 25px Arial; }
+.saud-share :focus-visible { outline: 2px solid #62bcff; outline-offset: 2px; }

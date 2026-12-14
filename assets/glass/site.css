@@ -3833,3 +3833,41 @@ html[lang="en"] #resources a:after {
     font-size: 14px;
   }
 }
+
+/* Sharing in the product rail, feature sequence and image viewer. */
+.rail-actions, .chapter-actions { display: flex; align-items: center; gap: 14px; }
+.share-action {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  color: var(--accent);
+  border: 1px solid var(--thin);
+  background: var(--card);
+  border-radius: 50%;
+}
+.share-action[hidden] { display: none; }
+.share-action:hover { border-color: currentColor; }
+.chapter-actions .share-action { margin-block: -8px; }
+#shareShot {
+  position: absolute;
+  left: calc(100% + 24px);
+  top: 0;
+  background: #080c1cd9;
+  border-color: #fff6;
+  color: white;
+  z-index: 1;
+}
+#allUpdates {
+  display: block;
+  width: min(86%, 1140px);
+  margin: -24px auto 32px;
+  padding-block: 12px;
+  color: var(--accent);
+  font-size: 14px;
+}
+@media (max-width: 760px) {
+  #shareShot { top: -12px; left: auto; right: -8px; }
+  .rail-actions, .chapter-actions { gap: 8px; }
+}

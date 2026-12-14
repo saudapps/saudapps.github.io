@@ -1,5 +1,15 @@
 # saud.im — Current State
 
+## 2026-12-14 Search, sharing and updates
+
+VERIFIED in this tree. The home page, six products and the new bilingual
+`/updates/` page include structured metadata. The sitemap includes the Dabta
+product and updates page. Dabta policies and the parked product remain
+excluded. Shared feature and screenshot links open the selected content in
+Glass. The release timeline reads the existing public feed without changing
+its generation. This entry records local behavior only. Publication, indexing
+and third-party card caches are unverified.
+
 ## Glass mobile performance and badge localization
 
 The home page and six products request the Glass styles and shell in

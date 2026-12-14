@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Browse the latest releases and version history for SShift, PhoneSpace, Filed, Dufaat, Dabta and La Tansa.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0A0B0F">
+<link rel="icon" type="image/svg+xml" href="/assets/glass/mark-glass.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/glass/touch-icon.png">
+<title>App updates — Saud Apps</title>
+
+<link rel="canonical" href="https://saud.im/updates/">
+
+<!-- Open Graph -->
+<meta property="og:site_name" content="Saud Apps">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ar_AR">
+<meta property="og:url" content="https://saud.im/updates/">
+<meta property="og:title" content="App updates — Saud Apps">
+<meta property="og:image" content="https://saud.im/assets/glass/share/updates.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="App updates · Saud Apps">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://saud.im/assets/glass/share/updates.jpg">
+<meta name="twitter:image:alt" content="App updates · Saud Apps">
+<meta property="og:description" content="Browse the latest releases and version history for SShift, PhoneSpace, Filed, Dufaat, Dabta and La Tansa.">
+
+<!-- Twitter Card -->
+<meta name="twitter:title" content="App updates — Saud Apps">
+<meta name="twitter:description" content="Browse the latest releases and version history for SShift, PhoneSpace, Filed, Dufaat, Dabta and La Tansa.">
+
+<link rel="stylesheet" href="/assets/saud.css?v=20260705-1">
+<link rel="stylesheet" href="/assets/product-cinema-site.css?v=20261205-latansa">
+<link rel="stylesheet" href="/assets/product-cinema-info.css?v=20260825-bilingual1">
+<!-- anti-flash: set theme before first paint -->
+<script>
+  (function () {
+    try {
+      document.documentElement.classList.add('pc-site-js');
+      var s = localStorage.getItem('saudapps-theme');
+      var t = (s === 'light' || s === 'dark') ? s
+            : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', t);
+      var l = localStorage.getItem('saudapps-lang');
+      if (l === 'ar') { document.documentElement.setAttribute('lang','ar'); document.documentElement.setAttribute('dir','rtl'); }
+    } catch (e) {}
+  })();
+</script>
+<link rel="stylesheet" href="/assets/glass/reading.css">
+<link rel="stylesheet" href="/assets/glass/updates.css">
+<script type="application/ld+json" id="page-schema">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "App updates",
+  "url": "https://saud.im/updates/",
+  "isPartOf": { "@type": "WebSite", "name": "Saud Apps", "url": "https://saud.im/" }
+}
+</script>
+<script src="/assets/product-cinema-info.js?v=20261205-latansa" defer></script>
+<script src="/assets/product-cinema-core.js?v=20260825-bilingual1" defer></script>
+<script src="/assets/glass/reading.js" defer></script>
+<script src="/assets/glass/sharing.js" defer></script>
+<script src="/assets/glass/updates.js" defer></script>
+</head>
+<body data-glass-page="updates" class="product-cinema-rollout pc-info" data-pc-info="updates" data-pc-title="Updates">
+  <a class="pc-site-skip" href="#main"><span data-en>Skip to content</span><span data-ar>تخطَّ إلى المحتوى</span></a>
+  <header class="topbar"><a href="/">Saud Apps</a></header>
+  <main id="main">
+    <div class="u-hero">
+      <div>
+        <h1><span data-en>App updates</span><span data-ar>تحديثات التطبيقات</span></h1>
+        <p><span data-en>See what’s new in each app, from the latest features to small fixes.</span>
+          <span data-ar>اكتشف المزايا الجديدة والتحسينات في كل إصدار.</span></p>
+      </div>
+      <img src="/assets/glass/updates.svg" width="460" height="272" alt="">
+    </div>
+    <div class="u-filters" role="group" aria-label="Apps" data-aria-en="Apps" data-aria-ar="التطبيقات">
+      <a href="/sshift/">SShift</a>
+      <a href="/phonespace/">PhoneSpace</a>
+      <a href="/filed/">Filed</a>
+      <a href="/dufaat/"><span data-en>Dufaat</span><span data-ar>دُفعات</span></a>
+      <a href="/dabta/"><span data-en>Dabta</span><span data-ar>ضبطة</span></a>
+      <a href="/latansa/"><span data-en>La Tansa</span><span data-ar>لا تنسى</span></a>
+    </div>
+    <p class="u-status" role="status">
+      <span data-en>Choose an app to visit its page. Enable JavaScript to browse all releases here.</span>
+      <span data-ar>اختر تطبيقًا لزيارة صفحته. فعّل جافاسكربت لاستعراض كل الإصدارات هنا.</span>
+    </p>
+    <button class="u-retry" hidden><span data-en>Try again</span><span data-ar>إعادة المحاولة</span></button>
+    <div id="timeline"></div>
+  </main>
+  <footer class="site-footer"><a href="/">Saud Apps</a> · <a href="/support/">Support</a></footer>
+</body>
+</html>

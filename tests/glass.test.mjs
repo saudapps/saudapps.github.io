@@ -69,3 +69,54 @@ test('In-page navigation restores each standalone description, including home', 
     assert.equal(description.content, expected.replaceAll('&amp;', '&'), location.pathname);
   }
 });
+
+test('Discoverable Glass pages expose matching metadata and public sharing assets', () => {
+  const sitemap = read('sitemap.xml');
+  const feed = JSON.parse(read('releases.json')).apps;
+  const schema = {};
+  const paths = [...keys, 'updates'];
+  for (const key of ['', ...paths]) {
+    const path = key ? key + '/' : '';
+    const url = 'https://saud.im/' + path;
+    const doc = read(path + 'index.html');
+    const image = 'assets/glass/share/' + (key || 'home') + '.jpg';
+    assert.ok(existsSync(new URL(image, site)));
+    assert.ok(sitemap.includes('<loc>' + url + '</loc>'));
+    assert.ok(doc.includes('rel="canonical" href="' + url + '"'));
+    assert.ok(doc.includes('property="og:url" content="' + url + '"'));
+    for (const card of ['og:image', 'twitter:image']) {
+      assert.ok(doc.includes(card + '" content="https://saud.im/' + image + '"'));
+    }
+    assert.doesNotMatch(doc, /name="robots"[^>]*noindex/i);
+    const match = doc.match(/<script type="application\/ld\+json" id="page-schema">([\s\S]*?)<\/script>/);
+    schema[key] = JSON.parse(match[1]);
+    assert.equal(schema[key].url, url);
+    if (keys.includes(key)) {
+      assert.equal(schema[key].about['@type'], 'MobileApplication');
+      assert.ok(schema[key].about.downloadUrl.endsWith('id' + feed[key].appStoreId));
+      assert.equal(schema[key].breadcrumb.itemListElement[1].item, url);
+      assert.ok(doc.includes('href="/updates/"'));
+    }
+  }
+  assert.deepEqual(schema[''].hasPart.map(item => item.url), paths.map(key => schema[key].url));
+  assert.doesNotMatch(sitemap, /promptbook|dabta\/(privacy|terms)/i);
+  for (const path of ['dabta/terms', 'dabta/privacy', 'promptbook', 'promptbook/terms', 'promptbook/privacy']) {
+    assert.match(read(path + '/index.html'), /name="robots" content="noindex"/i);
+  }
+  const catalog = runInNewContext(experience.slice(experience.indexOf('const catalog ='), experience.indexOf('  if (!ar)\n    for (const app of catalog)')) + '\ncatalog');
+  const script = experience.slice(experience.indexOf('const shareCopy ='), experience.indexOf('function navigate('));
+  const tag = {};
+  const location = {};
+  const sync = runInNewContext(script + '\nsyncRoute', {
+    catalog, location, updates: { children: [] },
+    document: {
+      querySelector: selector => selector === '#page-schema' ? tag : null,
+      querySelectorAll: () => [], getElementById: () => ({}),
+    },
+  });
+  for (const key of [...keys, '']) {
+    location.pathname = key ? '/' + key + '/' : '/';
+    sync();
+    assert.deepEqual(JSON.parse(tag.textContent), schema[key], location.pathname);
+  }
+});

@@ -64,6 +64,7 @@
     nav.replaceChildren();
     for (const [key, en, arabic] of [
       ["", "Apps", "التطبيقات"],
+      ["updates", "Updates", "التحديثات"],
       ["about", "About", "عن المطوّر"],
       ["support", "Support", "التواصل"],
       ["legal", "Legal", "الخصوصية والشروط"],
@@ -73,6 +74,11 @@
         a.setAttribute("aria-current", "page");
       nav.append(a);
     }
+  }
+  for (const menu of all(".pc-site-menu nav, .pc-site-footer nav")) {
+    const updates = link("/updates/", "", "Updates", "التحديثات");
+    if (page === "updates") updates.setAttribute("aria-current", "page");
+    menu.insertBefore(updates, $('a[href="/about/"]', menu));
   }
   // Delegate to the site's existing language and theme handlers.
   const tools = $(".pc-site-tools");

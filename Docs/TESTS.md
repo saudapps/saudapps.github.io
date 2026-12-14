@@ -3,6 +3,18 @@
 This document records the current validation reality and the minimum review
 matrix for website changes. It does not claim an unexecuted check passed.
 
+## Search, sharing and updates
+
+Run the Glass tests for static versus in-page JSON-LD, sitemap eligibility
+and public store links. Verify feature and screenshot links 1 through 3,
+close and browser history, normal navigation, both languages, compact
+screens, reduced motion and keyboard focus. Check copy success, blocked
+clipboard and system share cancellation without sending a message.
+Check timeline dates against the public feed, filter and version links,
+missing translations, empty notes, failed requests, retry and no-script
+links. Preview markup and artwork locally. Recheck headers, cards and
+canonical URLs after any approved release.
+
 ## Mobile loading and badge checks
 
 Use fresh contexts for the home and direct product load comparison. Fix

@@ -65,6 +65,45 @@
   .glass-loading[data-theme="dark"] { background: #040711 }
   .glass-loading body { display: none }
 </style>
+<script type="application/ld+json" id="page-schema">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "PhoneSpace",
+  "url": "https://saud.im/phonespace/",
+  "description": "PhoneSpace is a private, on-device storage cleaner for reviewing photos, videos, contacts, and files on iPhone.",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Saud Apps",
+    "url": "https://saud.im/"
+  },
+  "breadcrumb": {
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Saud Apps",
+        "item": "https://saud.im/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "PhoneSpace",
+        "item": "https://saud.im/phonespace/"
+      }
+    ]
+  },
+  "about": {
+    "@type": "MobileApplication",
+    "name": "PhoneSpace",
+    "operatingSystem": "iOS",
+    "url": "https://saud.im/phonespace/",
+    "image": "https://saud.im/assets/glass/share/phonespace.jpg",
+    "downloadUrl": "https://apps.apple.com/us/app/phonespace-storage-cleaner/id6765632161"
+  }
+}
+</script>
 </head>
 <body class="product-cinema-rollout pc-phonespace">
 <a class="pc-site-skip" href="#main"><span data-en>Skip to content</span><span data-ar>تخطَّ إلى المحتوى</span></a>
@@ -371,6 +410,7 @@
     <a href="/about/"><span data-en>About</span><span data-ar>عن المطوّر</span></a>
     <a href="/support/"><span data-en>Support</span><span data-ar>الدعم</span></a>
     <a href="/legal/"><span data-en>Legal</span><span data-ar>الشؤون القانونية</span></a>
+    <a href="/updates/"><span data-en>Updates</span><span data-ar>التحديثات</span></a>
   </nav>
   <div class="pc-site-footer__base"><span><span data-en>© 2026 Saud Apps · by Saud Ismail</span><span data-ar>© 2026 تطبيقات سعود · بقلم سعود إسماعيل</span></span><a href="mailto:support@saud.im">support@saud.im</a></div>
 </footer>
@@ -382,6 +422,7 @@
 <script src="/app-data.js" defer></script>
 <script src="/releases-loader.js" defer></script>
 </template>
+<script src="/assets/glass/sharing.js" defer></script>
 <script src="/assets/glass/experience.js" defer></script>
 <script src="/assets/glass/start.js" defer onerror="document.getElementById('cinema-scripts').content.querySelectorAll('script').forEach(tag=>{const s=document.createElement('script');s.async=false;s.src=tag.src;document.head.append(s)})"></script>
 </body>

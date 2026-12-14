@@ -455,15 +455,31 @@ window.mountGlass = function (styles, circleStyles, shell) {
         tag.content = value;
       }
     }
-    let robots = document.querySelector("meta[name=robots]");
-    if (path === "/dabta/") {
-      if (!robots) {
-        robots = document.createElement("meta");
-        robots.name = "robots";
-        document.head.append(robots);
-      }
-      robots.content = "noindex";
-    } else if (robots?.content === "noindex") robots.remove();
+    const schema = document.querySelector("#page-schema");
+    if (schema) {
+      const site = { "@type": "WebSite", name: "Saud Apps", url: "https://saud.im/" };
+      const parts = [...catalog.map((a) => [a.key, a.en.name]), ["updates", "App updates"]];
+      const app = catalog.find((a) => a.key === key);
+      const page = { name: app?.en.name, url: "https://saud.im" + path };
+      const data = app ? {
+        "@type": "WebPage", ...page,
+        isPartOf: site,
+        breadcrumb: {
+          "@type": "BreadcrumbList",
+          itemListElement: [site, page].map(({ name, url }, i) => ({
+            "@type": "ListItem", position: i + 1, name, item: url,
+          })),
+        },
+        about: {
+          "@type": "MobileApplication", ...page, operatingSystem: "iOS",
+          image: fields.image, downloadUrl: app.store,
+        },
+      } : {
+        ...site,
+        hasPart: parts.map(([slug, name]) => ({ "@type": "WebPage", name, url: site.url + slug + "/" })),
+      };
+      schema.textContent = JSON.stringify({ "@context": "https://schema.org", ...data, description: pageDescription });
+    }
     document.getElementById("skip").href = path + "?details";
     for (const section of updates.children) section.hidden = path !== "/" + section.dataset.product + "/";
   }
@@ -2062,11 +2078,42 @@ window.mountGlass = function (styles, circleStyles, shell) {
     trail = { enter: 0, position: 0, exit: 0 };
     chamber.refresh();
   }
+  function shareProduct(kind, index) {
+    const app = apps[current];
+    const query = new URLSearchParams();
+    if (kind) query.set(kind, index + 1);
+    if (params.has("lang")) query.set("lang", lang);
+    const label = kind === "feature" ? app.views[index][0] : kind === "shot" ? app.labels[index] : "";
+    const search = query.toString();
+    window.saudShare({
+      path: "/" + app.key + "/" + (search ? "?" + search : ""),
+      title: app.name + (label ? " · " + label : ""),
+      image: "/assets/glass/share/" + app.key + ".jpg",
+    });
+  }
+  if (window.saudShare) {
+    $("#shareApp").onclick = () => shareProduct();
+    $("#shareFeature").onclick = () => shareProduct("feature", slide);
+    $("#shareShot").onclick = () => shareProduct("shot", showShot);
+  } else {
+    for (const button of document.querySelectorAll(".share-action")) button.hidden = true;
+  }
+  function updateShotURL(value) {
+    const url = new URL(location.href);
+    if (!url.searchParams.has("shot")) return;
+    if (value) url.searchParams.set("shot", value);
+    else url.searchParams.delete("shot");
+    history.replaceState(history.state, "", url);
+  }
+  zoom.addEventListener("close", () => {
+    if (!zoom.open) updateShotURL(null);
+  });
   function magnify(j) {
     showShot = (j + 3) % 3;
     $("#full").innerHTML = screenOf(apps[current], showShot);
     $("#arrows span").textContent = apps[current].labels[showShot] + " · " + (showShot + 1) + " / 3";
     if (!zoom.open) zoom.showModal();
+    updateShotURL(showShot + 1);
   }
   $("#primary").onclick = () => magnify(marketing);
   $("#second").onclick = $("#max").onclick = () => magnify(slide);
@@ -3112,6 +3159,7 @@ window.mountGlass = function (styles, circleStyles, shell) {
 
   // Use real product URLs for navigation and browser history.
   function route() {
+    document.querySelector(".saud-share[open]")?.close();
     darken();
     cancelAnimationFrame(scrollTask);
     syncRoute();
@@ -3199,6 +3247,18 @@ window.mountGlass = function (styles, circleStyles, shell) {
     if (!source) $("#title").focus({ preventScroll: true });
     premiere(i, source);
     if (!filmState) window.activeGlass?.settle(i);
+    const query = new URLSearchParams(location.search);
+    const target = query.get("shot") ?? query.get("feature");
+    if (!source && /^[123]$/.test(target)) {
+      const j = Number(target) - 1;
+      if (query.has("shot")) magnify(j);
+      else {
+        const { top, d } = atStage();
+        window.scrollTo({ top: top + d * j / 2, behavior: "instant" });
+        followStory();
+        $("#chapters").children[j].focus({ preventScroll: true });
+      }
+    }
   }
   $("#replay").onclick = replay;
   function pause() {

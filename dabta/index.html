@@ -3,7 +3,6 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="robots" content="noindex">
 <meta name="description" content="Set up your income and obligations once. Each month carries over, closes in about two minutes and shows what’s left. Private, on your phone, in Arabic and English.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#F6E1CC">
@@ -71,6 +70,45 @@
   .glass-loading[data-theme="dark"] { background: #040711 }
   .glass-loading body { display: none }
 </style>
+<script type="application/ld+json" id="page-schema">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Dabta",
+  "url": "https://saud.im/dabta/",
+  "description": "Set up your income and obligations once. Each month carries over, closes in about two minutes and shows what’s left. Private, on your phone, in Arabic and English.",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Saud Apps",
+    "url": "https://saud.im/"
+  },
+  "breadcrumb": {
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Saud Apps",
+        "item": "https://saud.im/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Dabta",
+        "item": "https://saud.im/dabta/"
+      }
+    ]
+  },
+  "about": {
+    "@type": "MobileApplication",
+    "name": "Dabta",
+    "operatingSystem": "iOS",
+    "url": "https://saud.im/dabta/",
+    "image": "https://saud.im/assets/glass/share/dabta.jpg",
+    "downloadUrl": "https://apps.apple.com/app/id6824462416"
+  }
+}
+</script>
 </head>
 <body class="product-cinema-rollout pc-dabta" data-title-en="Dabta — Salary, bills and what’s left" data-title-ar="ضبطة — راتب وفواتير وكم يتبقى لك">
 <a class="pc-site-skip" href="#main"><span data-en>Skip to content</span><span data-ar>تخطَّ إلى المحتوى</span></a>
@@ -745,6 +783,7 @@
     <a href="/dabta/privacy/"><span data-en>Privacy policy</span><span data-ar>سياسة الخصوصية</span></a>
     <a href="/dabta/terms/"><span data-en>Terms of use</span><span data-ar>شروط الاستخدام</span></a>
     <a href="/dabta/#support"><span data-en>Dabta support</span><span data-ar>دعم ضبطة</span></a>
+    <a href="/updates/"><span data-en>Updates</span><span data-ar>التحديثات</span></a>
   </nav>
   <div class="pc-site-footer__base"><span><span data-en>© 2026 Saud Apps</span><span data-ar>© 2026 تطبيقات سعود</span></span><a href="mailto:support@saud.im">support@saud.im</a></div>
 </footer>
@@ -755,6 +794,7 @@
 <script src="/app-data.js?v=20261122-dabta" defer></script>
 <script src="/releases-loader.js" defer></script>
 </template>
+<script src="/assets/glass/sharing.js" defer></script>
 <script src="/assets/glass/experience.js" defer></script>
 <script src="/assets/glass/start.js" defer onerror="document.getElementById('cinema-scripts').content.querySelectorAll('script').forEach(tag=>{const s=document.createElement('script');s.async=false;s.src=tag.src;document.head.append(s)})"></script>
 </body>

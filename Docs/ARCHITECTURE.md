@@ -7,6 +7,22 @@ they conflict.
 > This is a public repository. Keep this document free of secrets, private app
 > source, internal product names, personal paths, and private operational data.
 
+## Discovery and release history
+
+The static marketing documents carry JSON-LD and canonical social tags.
+Glass synchronizes metadata on route changes. The optional `sharing.js`
+dialog offers a same-origin link and copy fallback, with system sharing on
+supported browsers. Links use only the selected product and optional locale,
+`?feature=1` through `3`, or `?shot=1` through `3`. These are views of
+the canonical product and share its image. Static fallbacks show the product.
+
+The reading shell includes `/updates/`. Its six HTML product links also
+define the filter allowlist. `updates.js` sorts public READY_FOR_SALE records
+from `/releases.json` by timestamp, formats dates locally and inserts notes
+as text in the available language. `?app=sshift&version=5.4.0` illustrates
+a single release link. All filters share the updates canonical and card.
+The independent badge source, release workflow and product loaders are unchanged.
+
 ## Glass enhancement
 
 The seven marketing documents retain their standalone content and SEO metadata.

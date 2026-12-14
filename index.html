@@ -77,6 +77,52 @@
   .glass-loading[data-theme="dark"] { background: #040711 }
   .glass-loading body { display: none }
 </style>
+<script type="application/ld+json" id="page-schema">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Saud Apps",
+  "url": "https://saud.im/",
+  "description": "Saud Apps — six focused, private iPhone apps made by one independent developer.",
+  "hasPart": [
+    {
+      "@type": "WebPage",
+      "name": "SShift",
+      "url": "https://saud.im/sshift/"
+    },
+    {
+      "@type": "WebPage",
+      "name": "PhoneSpace",
+      "url": "https://saud.im/phonespace/"
+    },
+    {
+      "@type": "WebPage",
+      "name": "Filed",
+      "url": "https://saud.im/filed/"
+    },
+    {
+      "@type": "WebPage",
+      "name": "Dufaat",
+      "url": "https://saud.im/dufaat/"
+    },
+    {
+      "@type": "WebPage",
+      "name": "Dabta",
+      "url": "https://saud.im/dabta/"
+    },
+    {
+      "@type": "WebPage",
+      "name": "La Tansa",
+      "url": "https://saud.im/latansa/"
+    },
+    {
+      "@type": "WebPage",
+      "name": "App updates",
+      "url": "https://saud.im/updates/"
+    }
+  ]
+}
+</script>
 </head>
 <body class="product-cinema pc-home">
 <a class="pc-site-skip" href="#main"><span data-en>Skip to content</span><span data-ar>تخطَّ إلى المحتوى</span></a>
@@ -385,6 +431,7 @@
     <a href="/about/"><span data-en>About</span><span data-ar>عن المطوّر</span></a>
     <a href="/support/"><span data-en>Support</span><span data-ar>الدعم</span></a>
     <a href="/legal/"><span data-en>Legal</span><span data-ar>الشؤون القانونية</span></a>
+    <a href="/updates/"><span data-en>Updates</span><span data-ar>التحديثات</span></a>
   </nav>
   <div class="pc-site-footer__base"><span><span data-en>© 2026 Saud Apps · by Saud Ismail</span><span data-ar>© 2026 تطبيقات سعود · بقلم سعود إسماعيل</span></span><a href="mailto:support@saud.im">support@saud.im</a></div>
 </footer>
@@ -396,6 +443,7 @@
 <script src="/app-data.js?v=20261205-latansa" defer></script>
 <script src="/releases-loader.js" defer></script>
 </template>
+<script src="/assets/glass/sharing.js" defer></script>
 <script src="/assets/glass/experience.js" defer></script>
 <script src="/assets/glass/start.js" defer onerror="document.getElementById('cinema-scripts').content.querySelectorAll('script').forEach(tag=>{const s=document.createElement('script');s.async=false;s.src=tag.src;document.head.append(s)})"></script>
 </body>

@@ -70,6 +70,45 @@
   .glass-loading[data-theme="dark"] { background: #040711 }
   .glass-loading body { display: none }
 </style>
+<script type="application/ld+json" id="page-schema">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "La Tansa",
+  "url": "https://saud.im/latansa/",
+  "description": "Reminders for medication times and doctor’s appointments, for you and for those you care for. Enter them once; the phone reminds you at the right time, with a photo of the medicine itself. Everything stays on your phone.",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Saud Apps",
+    "url": "https://saud.im/"
+  },
+  "breadcrumb": {
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Saud Apps",
+        "item": "https://saud.im/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "La Tansa",
+        "item": "https://saud.im/latansa/"
+      }
+    ]
+  },
+  "about": {
+    "@type": "MobileApplication",
+    "name": "La Tansa",
+    "operatingSystem": "iOS",
+    "url": "https://saud.im/latansa/",
+    "image": "https://saud.im/assets/glass/share/latansa.jpg",
+    "downloadUrl": "https://apps.apple.com/app/id6842928574"
+  }
+}
+</script>
 </head>
 <body class="product-cinema-rollout pc-latansa" data-title-en="La Tansa — Medication and appointment reminders" data-title-ar="لا تنسى — تذكير الأدوية ومواعيد الطبيب">
 <a class="pc-site-skip" href="#main"><span data-en>Skip to content</span><span data-ar>تخطَّ إلى المحتوى</span></a>
@@ -449,6 +488,7 @@
     <a href="/latansa/privacy/"><span data-en>Privacy policy</span><span data-ar>سياسة الخصوصية</span></a>
     <a href="/latansa/terms/"><span data-en>Terms of use</span><span data-ar>شروط الاستخدام</span></a>
     <a href="/latansa/#support"><span data-en>La Tansa support</span><span data-ar>دعم لا تنسى</span></a>
+    <a href="/updates/"><span data-en>Updates</span><span data-ar>التحديثات</span></a>
   </nav>
   <div class="pc-site-footer__base"><span><span data-en>© 2026 Saud Apps</span><span data-ar>© 2026 تطبيقات سعود</span></span><a href="mailto:support@saud.im">support@saud.im</a></div>
 </footer>
@@ -459,6 +499,7 @@
 <script src="/app-data.js?v=20261205-latansa" defer></script>
 <script src="/releases-loader.js" defer></script>
 </template>
+<script src="/assets/glass/sharing.js" defer></script>
 <script src="/assets/glass/experience.js" defer></script>
 <script src="/assets/glass/start.js" defer onerror="document.getElementById('cinema-scripts').content.querySelectorAll('script').forEach(tag=>{const s=document.createElement('script');s.async=false;s.src=tag.src;document.head.append(s)})"></script>
 </body>

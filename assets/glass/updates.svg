@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 272" fill="none">
+  <defs>
+    <radialGradient id="aura">
+      <stop stop-color="#34c5ff" stop-opacity=".66"/>
+      <stop offset=".54" stop-color="#2781ff" stop-opacity=".24"/>
+      <stop offset="1" stop-color="#237eff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ice" x2=".8" y2="1">
+      <stop stop-color="#d6f7ff"/>
+      <stop offset=".28" stop-color="#7dc9ff" stop-opacity=".82"/>
+      <stop offset=".53" stop-color="#317cdf" stop-opacity=".78"/>
+      <stop offset=".92" stop-color="#0d3f9d" stop-opacity=".84"/>
+      <stop offset="1" stop-color="#72d3ff"/>
+    </linearGradient>
+    <linearGradient id="rim">
+      <stop stop-color="#fff"/><stop offset=".18" stop-color="#3594ff"/>
+      <stop offset=".45" stop-color="#aaeaff"/><stop offset=".51" stop-color="white"/>
+      <stop offset=".8" stop-color="#2788fa"/><stop offset="1" stop-color="#ecfeff"/>
+    </linearGradient>
+    <path id="plate" d="M208 33Q230 21 252 33L343 82Q366 95 343 108L252 158Q230 170 208 158L117 108Q94 95 117 82Z"/>
+    <g id="layer">
+      <use href="#plate" y="8" fill="#103b9a" stroke="#3fa5ff" stroke-width="2"/>
+      <use href="#plate" y="5" fill="#18559b" stroke="url(#rim)" stroke-width="4"/>
+      <use href="#plate" fill="url(#ice)" stroke="url(#rim)" stroke-width="2"/>
+      <use href="#plate" transform="translate(14 6) scale(.94)" stroke="#fff" opacity=".42"/>
+      <path d="M109 97L210 40Q229 30 248 40L302 69L145 118Z" fill="#cffaff" opacity=".16"/>
+    </g>
+    <path id="arrow" d="M181 94L229 68L279 94M229 70V128" stroke-width="13" stroke-linejoin="round" stroke-linecap="round"/>
+    <filter id="blur" x="-120%" y="-120%" width="340%" height="340%"><feGaussianBlur stdDeviation="5"/></filter>
+    <path id="star" d="M0 -16Q1 -1 16 0Q1 1 0 16Q-1 1 -16 0Q-1 -1 0 -16" fill="#fff"/>
+  </defs>
+  <ellipse cx="230" cy="143" rx="226" ry="136" fill="url(#aura)"/>
+  <g stroke="#5ba6ff" stroke-opacity=".4">
+    <ellipse cx="230" cy="160" rx="218" ry="76" transform="rotate(-9 230 160)"/>
+    <ellipse cx="230" cy="150" rx="194" ry="91" transform="rotate(12 230 150)" stroke-dasharray="3 6"/>
+  </g>
+  <use href="#layer" y="76" opacity=".82"/>
+  <use href="#layer" y="38" opacity=".94"/>
+  <use href="#layer"/>
+  <use href="#arrow" stroke="#0f58ca" y="7"/>
+  <use href="#arrow" stroke="#88dfff" y="4"/>
+  <use href="#arrow" stroke="#fff"/>
+  <g fill="#8fddff">
+    <circle cx="46" cy="146" r="3"/><circle cx="381" cy="76" r="4"/>
+    <circle cx="402" cy="184" r="2"/><circle cx="134" cy="41" r="2"/>
+    <circle cx="88" cy="212" r="2"/><circle cx="329" cy="213" r="3"/>
+  </g>
+  <g filter="url(#blur)" fill="#fff"><circle cx="230" cy="167" r="7"/><circle cx="343" cy="84" r="6"/></g>
+  <use href="#star" x="230" y="167"/><use href="#star" x="343" y="84"/><use href="#star" x="123" y="151"/>
+</svg>
