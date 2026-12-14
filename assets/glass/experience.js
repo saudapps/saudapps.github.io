@@ -2891,7 +2891,7 @@ window.mountGlass = function (styles, circleStyles, shell) {
     $("#next").hidden = true;
     $("#shape").hidden = false;
     showcase(i, marketing);
-    route();
+    route({ replayFilm: true });
   }
   addEventListener("resize", () => {
     if (opening) stopFilm();
@@ -3158,7 +3158,7 @@ window.mountGlass = function (styles, circleStyles, shell) {
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
 
   // Use real product URLs for navigation and browser history.
-  function route() {
+  function route({ replayFilm = false } = {}) {
     document.querySelector(".saud-share[open]")?.close();
     darken();
     cancelAnimationFrame(scrollTask);
@@ -3169,7 +3169,11 @@ window.mountGlass = function (styles, circleStyles, shell) {
       goBack(prev);
       return;
     }
-    if (filmState?.backward && i === prev && !still) {
+    // A restored link must land at its content even during a return film.
+    const query = new URLSearchParams(location.search);
+    const target = query.get("shot") ?? query.get("feature");
+    const linked = !replayFilm && /^[123]$/.test(target);
+    if (!linked && filmState?.backward && i === prev && !still) {
       filmState.backward = false;
       return;
     }
@@ -3177,7 +3181,8 @@ window.mountGlass = function (styles, circleStyles, shell) {
     if (zoom.open) zoom.close();
     window.scrollTo(0, 0);
     const source =
-      window.lens22 && i >= 0 && prev < 0 && !still && !home.hidden ? mid(nodes[i].querySelector("img")) : null;
+      !linked && window.lens22 && i >= 0 && prev < 0 && !still && !home.hidden
+        ? mid(nodes[i].querySelector("img")) : null;
     if (source) {
       const r = home.getBoundingClientRect();
       home.inert = true;
@@ -3247,9 +3252,7 @@ window.mountGlass = function (styles, circleStyles, shell) {
     if (!source) $("#title").focus({ preventScroll: true });
     premiere(i, source);
     if (!filmState) window.activeGlass?.settle(i);
-    const query = new URLSearchParams(location.search);
-    const target = query.get("shot") ?? query.get("feature");
-    if (!source && /^[123]$/.test(target)) {
+    if (linked) {
       const j = Number(target) - 1;
       if (query.has("shot")) magnify(j);
       else {
@@ -3296,7 +3299,7 @@ window.mountGlass = function (styles, circleStyles, shell) {
     if (e.key === "Escape" && !document.querySelector("dialog[open]") && !zoom.open && current >= 0)
       navigate("home");
   });
-  addEventListener("popstate", route);
+  addEventListener("popstate", () => route());
   small.addEventListener("change", map);
   reduced.addEventListener("change", (e) => {
     still = e.matches || read("motion") === "paused";
