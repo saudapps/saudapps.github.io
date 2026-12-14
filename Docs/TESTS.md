@@ -3,6 +3,16 @@
 This document records the current validation reality and the minimum review
 matrix for website changes. It does not claim an unexecuted check passed.
 
+## App Store campaign links
+
+Run the Glass tests to check each campaign against its public product ID.
+Compare the primary and closing Glass buttons after opening a product
+and changing products. Check the static home and six product routes with
+enhancement disabled. The links must match the Apple-generated destinations
+in both languages. Keep campaign parameters out of JSON-LD, shared site
+links and canonical URLs. Check links without installing apps. A working
+link does not verify attribution in App Store Connect.
+
 ## First view and ambient rendering
 
 Compare the same first product, language, viewport and device scale on

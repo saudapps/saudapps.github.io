@@ -34,6 +34,29 @@ test('The enhanced and static store links agree and local artwork exists', () =>
   for (const [, path] of files) assert.ok(existsSync(new URL('.' + path, site)), path);
 });
 
+test('Apple campaign links cover every download button and stay out of search metadata', () => {
+  const products = JSON.parse(read('releases.json')).apps;
+  const expected = keys.map(key =>
+    'https://apps.apple.com/app/apple-store/id' + products[key].appStoreId +
+    '?pt=128075273&ct=saudim-' + key + '&mt=8');
+  const buttons = doc => [...doc.matchAll(/href="(https:\/\/apps\.apple\.com\/[^"]+)"/g)]
+    .map(match => match[1].replaceAll('&amp;', '&'));
+  const home = buttons(read('index.html'));
+  assert.deepEqual(home, [...expected, expected[0], expected[0]]);
+  const campaigns = [...experience.matchAll(/campaignUrl: "([^"]+)"/g)].map(match => match[1]);
+  assert.deepEqual(campaigns, expected);
+  for (const id of ['download', 'getApp']) {
+    assert.ok(experience.includes('$("#' + id + '").href = a.campaignUrl;'));
+  }
+  assert.ok(experience.includes('downloadUrl: app.store,'));
+  keys.forEach((key, index) => {
+    const doc = read(key + '/index.html');
+    assert.doesNotMatch(doc.split('</head>')[0], /saudim-|[?&]pt=/);
+    const count = ['dabta', 'latansa'].includes(key) ? 1 : 2;
+    assert.deepEqual(buttons(doc), Array(count).fill(expected[index]), key);
+  });
+});
+
 test('All seven static routes retain both data loaders and Product Cinema fallback', () => {
   for (const path of ['', ...keys.map(k => k + '/')]) {
     const doc = read(path + 'index.html');

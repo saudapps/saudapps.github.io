@@ -1,5 +1,13 @@
 # saud.im — Current State
 
+## 2026-12-14 Apple campaign links
+
+VERIFIED locally. The six products use App Store Connect campaign links
+on Glass download buttons and static Product Cinema links. Each app has
+one public campaign name across languages and layouts. No visitor ID,
+additional storage or new script is involved. Search metadata retains
+the untagged App Store URLs. Publication and Apple reporting are pending.
+
 ## Glass first view and ambient rendering
 
 VERIFIED in the local preview. Home selects a product before loading the

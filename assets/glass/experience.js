@@ -70,6 +70,7 @@ window.mountGlass = function (styles, circleStyles, shell) {
       ],
       labels: ["التقويم", "لوحة المتابعة", "المظهر"],
       store: "https://apps.apple.com/us/app/sshift/id6751362215",
+      campaignUrl: "https://apps.apple.com/app/apple-store/id6751362215?pt=128075273&ct=saudim-sshift&mt=8",
       screens: [
         "/sshift/assets/screenshots/5-2/01-calendar-dark-preview.jpg",
         "/sshift/assets/screenshots/5-2/02-dashboard-light-preview.jpg",
@@ -120,6 +121,7 @@ window.mountGlass = function (styles, circleStyles, shell) {
       ],
       labels: ["المكتبة", "حجم الصور", "تحويل الصور"],
       store: "https://apps.apple.com/us/app/phonespace-storage-cleaner/id6765632161",
+      campaignUrl: "https://apps.apple.com/app/apple-store/id6765632161?pt=128075273&ct=saudim-phonespace&mt=8",
       screens: [
         "/phonespace/assets/screenshots/home-dark.jpg",
         "/phonespace/assets/screenshots/resize.jpg",
@@ -170,6 +172,7 @@ window.mountGlass = function (styles, circleStyles, shell) {
       ],
       labels: ["المكتبة", "المجلدات", "التوقيع"],
       store: "https://apps.apple.com/ae/app/filed-pdf-organizer/id6781196551",
+      campaignUrl: "https://apps.apple.com/app/apple-store/id6781196551?pt=128075273&ct=saudim-filed&mt=8",
       screens: [
         "/filed/assets/screenshots/library-ar.jpg",
         "/filed/assets/screenshots/folder.jpg",
@@ -220,6 +223,7 @@ window.mountGlass = function (styles, circleStyles, shell) {
       ],
       labels: ["الخطط", "قريبًا", "نظرة مالية"],
       store: "https://apps.apple.com/ae/app/dufaat/id6780440703",
+      campaignUrl: "https://apps.apple.com/app/apple-store/id6780440703?pt=128075273&ct=saudim-dufaat&mt=8",
       screens: [
         "/dufaat/assets/screenshots/plans-2-2.jpg",
         "/dufaat/assets/screenshots/pay-soon-2-2.jpg",
@@ -274,6 +278,7 @@ window.mountGlass = function (styles, circleStyles, shell) {
       ],
       labels: ["ميزانيتي", "الفواتير", "الترحيل"],
       store: "https://apps.apple.com/app/id6824462416",
+      campaignUrl: "https://apps.apple.com/app/apple-store/id6824462416?pt=128075273&ct=saudim-dabta&mt=8",
       screens: [],
       privacy: "/dabta/privacy/",
       terms: "/dabta/terms/",
@@ -320,6 +325,7 @@ window.mountGlass = function (styles, circleStyles, shell) {
       ],
       labels: ["اليوم", "صورة الدواء", "المواعيد"],
       store: "https://apps.apple.com/app/id6842928574",
+      campaignUrl: "https://apps.apple.com/app/apple-store/id6842928574?pt=128075273&ct=saudim-latansa&mt=8",
       screens: [
         "/latansa/assets/screenshots/ar/today.jpg",
         "/latansa/assets/screenshots/ar/dose.jpg",
@@ -1719,7 +1725,7 @@ window.mountGlass = function (styles, circleStyles, shell) {
     picks.forEach((el, k) => (el.onclick = () => display(k)));
     $("#endingLogo").src = a.img;
     $("#endingTitle").textContent = a.name;
-    $("#getApp").href = a.store;
+    $("#getApp").href = a.campaignUrl;
     $("#getApp").innerHTML = $("#download").innerHTML;
     $("#contact").href = ["dabta", "latansa"].includes(a.key) ? "/" + a.key + "/?details#support" : "/support/";
     paintStory(0, 0, 0);
@@ -3335,7 +3341,7 @@ window.mountGlass = function (styles, circleStyles, shell) {
     $("#tag").innerHTML = a.first + "<span>" + a.last + "</span>";
     $("#introtext").textContent = a.copy;
     $("#site").href = "/" + a.key + "/?details";
-    $("#download").href = a.store;
+    $("#download").href = a.campaignUrl;
     $("#next").href = "/" + next.key + "/";
     $("#next").innerHTML = (ar ? "التالي · <bdi>" : "Next · <bdi>") + next.name + "</bdi> ←";
     $("#privacy").href = a.privacy;
