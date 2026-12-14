@@ -386,10 +386,66 @@ window.mountGlass = function (styles, circleStyles, shell) {
       '"></div></details>';
     updates.append(section);
   }
+  // Native share sheets can inspect the current document after an in-page
+  // transition. Crawlers receive the matching tags from the route's HTML.
+  const shareCopy = {
+    home: [
+      "Saud Apps — thoughtful software for iPhone",
+      "A small software studio building private, on-device iOS apps. No accounts, no tracking — sharpened with thoughtful AI.",
+      "Saud Apps · Six iPhone apps",
+    ],
+    sshift: [
+      "SShift — Shift Calendar for iPhone",
+      "Plan shifts, rest, and leave. Native iOS, bilingual in English and Arabic, with optional iCloud synchronization and private schedule sharing.",
+      "SShift",
+    ],
+    phonespace: [
+      "PhoneSpace — Storage Cleaner for iPhone",
+      "Review photos, videos, contacts, and files on your iPhone. Processing stays on-device and nothing is uploaded.",
+      "PhoneSpace",
+    ],
+    filed: [
+      "Filed — Your private PDF library",
+      "Receive, organize, read, sign, and share PDFs on your iPhone. Filed is local-first, with no accounts and no tracking.",
+      "Filed",
+    ],
+    dufaat: [
+      "Dufaat — A calm path from due to settled",
+      "Plan installments, see what is due, record payments, and keep proof on device. Optional Dufaat Plus is a one-time In-App Purchase.",
+      "Dufaat",
+    ],
+    dabta: [
+      "Dabta — Salary, bills and what’s left",
+      "Set up your income and obligations once. Each month carries over, closes in about two minutes and shows what’s left. Private, on your phone, in Arabic and English.",
+      "Dabta · ضبطة",
+    ],
+    latansa: [
+      "La Tansa — Medication and appointment reminders",
+      "Reminders for medication times and doctor’s appointments, for you and for those you care for. Everything stays on your phone.",
+      "La Tansa · لا تنسى",
+    ],
+  };
   function syncRoute() {
     const path = location.pathname.replace(/index\.html$/, "");
     const canonical = document.querySelector("link[rel=canonical]");
     if (canonical) canonical.href = "https://saud.im" + path;
+    const key = catalog.find((app) => path === "/" + app.key + "/")?.key || "home";
+    const [title, description, alt] = shareCopy[key];
+    const fields = {
+      title,
+      description,
+      image: "https://saud.im/assets/glass/share/" + key + ".jpg",
+      "image:alt": alt,
+    };
+    const ogUrl = document.querySelector('meta[property="og:url"]');
+    if (ogUrl) ogUrl.content = "https://saud.im" + path;
+    for (const [field, value] of Object.entries(fields)) {
+      for (const tag of document.querySelectorAll(
+        'meta[property="og:' + field + '"],meta[name="twitter:' + field + '"]',
+      )) {
+        tag.content = value;
+      }
+    }
     let robots = document.querySelector("meta[name=robots]");
     if (path === "/dabta/") {
       if (!robots) {
@@ -902,6 +958,9 @@ window.mountGlass = function (styles, circleStyles, shell) {
     pi = Math.PI,
     TAU = 2 * pi;
 
+  // Limit intermediate surfaces on high-density phones. The DOM, type and
+  // screenshots stay at native resolution, including in the zoom viewer.
+  const handheld = matchMedia("(max-width: 760px), (pointer: coarse) and (max-height: 600px)");
   // WebGL geometry for the product chapters.
   function forge(metalCanvas = $("#metalArt")) {
     let gl = metalCanvas.getContext("webgl2", {
@@ -1324,12 +1383,16 @@ window.mountGlass = function (styles, circleStyles, shell) {
     function draw(scene, values = null) {
       const side = Math.round(
         Math.min(
-          cpu ? 570 : 1320,
+          cpu ? 570 : handheld.matches ? 900 : 1320,
           Math.max(480, metalCanvas.clientWidth * (window.devicePixelRatio || 1) * 1.3),
         ),
       );
       const scale = scene
-        ? Math.min(1.65, (cpu ? 760 : 1620) / Math.max(scene.W, scene.H), devicePixelRatio * 1.16)
+        ? Math.min(
+            handheld.matches ? 1.4 : 1.65,
+            (cpu ? 760 : 1620) / Math.max(scene.W, scene.H),
+            devicePixelRatio * 1.16,
+          )
         : 1;
       const width = scene ? Math.round(scene.W * scale) : side,
         height = scene ? Math.round(scene.H * scale) : side;
@@ -1383,6 +1446,7 @@ window.mountGlass = function (styles, circleStyles, shell) {
       engine.geometry(i);
       engine.draw();
       metalCanvas.hidden = false;
+      wakeModel();
       $("#statuette").hidden = true;
     } catch {
       metalCanvas.hidden = true;
@@ -1390,7 +1454,26 @@ window.mountGlass = function (styles, circleStyles, shell) {
       $("#statuette").hidden = false;
     }
   }
+  // Only animate the model when the product hero is actually visible.
+  // Intersection, transition, dialog and preference changes wake it again.
+  let driftFrame = 0;
+  function wakeModel() {
+    if (
+      !driftFrame &&
+      engine &&
+      current >= 0 &&
+      seen &&
+      !still &&
+      !opening &&
+      !document.hidden &&
+      !zoom.open &&
+      !$("#lens19").open
+    ) {
+      driftFrame = requestAnimationFrame(drift);
+    }
+  }
   function drift(now) {
+    driftFrame = 0;
     if (
       engine &&
       !opening &&
@@ -1405,9 +1488,10 @@ window.mountGlass = function (styles, circleStyles, shell) {
       tickTime = now;
       engine.draw();
     }
-    requestAnimationFrame(drift);
+    wakeModel();
   }
-  requestAnimationFrame(drift);
+  document.addEventListener("visibilitychange", wakeModel);
+  new MutationObserver(wakeModel).observe(root, { attributes: true, attributeFilter: ["class"] });
   if ("requestIdleCallback" in window)
     requestIdleCallback(
       () => {
@@ -1432,8 +1516,12 @@ window.mountGlass = function (styles, circleStyles, shell) {
       pointerY = e.clientY / innerHeight - 0.5;
     }
   });
-  new IntersectionObserver((es) => (seen = es[0].isIntersecting)).observe($("#hero"));
+  new IntersectionObserver(([entry]) => {
+    seen = entry.isIntersecting;
+    wakeModel();
+  }).observe($("#hero"));
   const zoom = $("#zoom");
+  for (const dialog of [zoom, $("#lens19")]) dialog.addEventListener("close", wakeModel);
   let showShot = 0,
     opening = false,
     ending,
@@ -3141,7 +3229,7 @@ window.mountGlass = function (styles, circleStyles, shell) {
   addEventListener("popstate", route);
   small.addEventListener("change", map);
   reduced.addEventListener("change", (e) => {
-    still = e.matches;
+    still = e.matches || read("motion") === "paused";
     pause();
   });
   // Rotate the starting app so every product has the same chance of appearing first.
@@ -3208,13 +3296,28 @@ window.mountGlass = function (styles, circleStyles, shell) {
       width = r.width;
       height = r.height;
       if (!width || !height) return;
-      let ratio = Math.min(devicePixelRatio, 1.85, Math.sqrt(1910000 / (width * height)));
+      let ratio = Math.min(
+        devicePixelRatio,
+        handheld.matches ? 1.35 : 1.85,
+        Math.sqrt(1910000 / (width * height)),
+      );
       layer.width = Math.round(width * ratio);
       layer.height = Math.round(height * ratio);
       ctx.setTransform(layer.width / width, 0, 0, layer.height / height, 0, 0);
       dirty = true;
     }
-    new ResizeObserver(resize).observe(box);
+    let pending = 0;
+    function wake() {
+      dirty = true;
+      if (!pending && !document.hidden) pending = requestAnimationFrame(chamberLoop);
+    }
+    new ResizeObserver(() => {
+      resize();
+      wake();
+    }).observe(box);
+    document.addEventListener("visibilitychange", wake);
+    for (const dialog of [zoom, $("#lens19")]) dialog.addEventListener("close", wake);
+    new MutationObserver(wake).observe(root, { attributes: true, attributeFilter: ["class"] });
     function paint(u = 0, stamp = clock, id = current < 0 ? featured : current, lock = false) {
       if (!width || !height) resize();
       if (!width || !height || !ctx) return;
@@ -3490,6 +3593,8 @@ window.mountGlass = function (styles, circleStyles, shell) {
       dirty = false;
     }
     function chamberLoop(now) {
+      pending = 0;
+      if (document.hidden || zoom.open || $("#lens19").open) return;
       const id = current < 0 ? featured : current;
       if (opening && !document.hidden) {
         clock += Math.max(0, Math.min(0.075, (now - last) * 0.001));
@@ -3511,15 +3616,16 @@ window.mountGlass = function (styles, circleStyles, shell) {
         }
         paint(current < 0 ? 0 : 1);
       }
-      requestAnimationFrame(chamberLoop);
+      // advance() paints the same layer itself during transitions.
+      // Once the story ends, keep the last frame until scroll or resize.
+      if (!still && !opening && !root.classList.contains("arriving") && (current < 0 || trail.exit < 1))
+        pending = requestAnimationFrame(chamberLoop);
     }
-    requestAnimationFrame(chamberLoop);
+    wake();
     return {
       paint,
       rail: () => rails,
-      refresh() {
-        dirty = true;
-      },
+      refresh: wake,
     };
   })();
   function backgroundArt() {
@@ -3548,6 +3654,7 @@ window.mountGlass = function (styles, circleStyles, shell) {
       change = featured !== i,
       refresh = shot !== idx || !pane.childElementCount || change;
     featured = i;
+    if (change) chamber.refresh();
     shot = idx;
     if (refresh) {
       center.style.setProperty("--accent", a.color);
@@ -3864,10 +3971,7 @@ window.mountGlass = function (styles, circleStyles, shell) {
     mark.innerHTML = opt(1);
     $(".brand").innerHTML = "Saud<span>Apps</span>";
     $("#by").innerHTML = opt(1) + (ar ? "سعود إسماعيل" : "Saud Ismail");
-    const fav = document.createElement("link");
-    fav.rel = "icon";
-    fav.href = emblems[1];
-    document.head.append(fav);
+
     $("#watch").innerHTML = ar
       ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 10a8.3 8.3 0 1 1 1 7M4 4v6h6"/><path d="m10 8 6 4-6 4Z" fill="currentColor" stroke="none"/></svg>إعادة المقدّمة'
       : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 10a8.3 8.3 0 1 1 1 7M4 4v6h6"/><path d="m10 8 6 4-6 4Z" fill="currentColor" stroke="none"/></svg>Replay intro';
@@ -3903,7 +4007,7 @@ window.mountGlass = function (styles, circleStyles, shell) {
     function setup() {
       W = holder.clientWidth;
       H = holder.clientHeight;
-      const r = Math.min(devicePixelRatio, 2.3, Math.sqrt(2600000 / (W * H)));
+      const r = Math.min(devicePixelRatio, handheld.matches ? 1.8 : 2.3, Math.sqrt(2600000 / (W * H)));
       lens.width = Math.round(r * W);
       lens.height = Math.round(r * H);
       ctx.setTransform(lens.width / W, 0, 0, lens.height / H, 0, 0);
@@ -4568,7 +4672,7 @@ window.mountGlass = function (styles, circleStyles, shell) {
         "px;height:" +
         H +
         "px";
-      dpr = Math.min(devicePixelRatio, 2.38, Math.sqrt(2350000 / (W * H)));
+      dpr = Math.min(devicePixelRatio, handheld.matches ? 1.65 : 2.38, Math.sqrt(2350000 / (W * H)));
       layer.width = Math.round(W * dpr);
       layer.height = Math.round(H * dpr);
       g.setTransform(layer.width / W, 0, 0, layer.height / H, 0, 0);
@@ -4856,7 +4960,7 @@ window.mountGlass = function (styles, circleStyles, shell) {
       if (home.hidden || !home.clientWidth || !home.clientHeight || !g) return;
       const w = home.clientWidth,
         h = home.clientHeight,
-        ratio = Math.min(devicePixelRatio, 2.35, 1490 / Math.max(w, h)),
+        ratio = Math.min(devicePixelRatio, handheld.matches ? 1.75 : 2.35, 1490 / Math.max(w, h)),
         key = [w, h, ratio, roundMode].join("/");
       if (key === metrics) return;
       metrics = key;
@@ -5539,7 +5643,7 @@ window.mountGlass = function (styles, circleStyles, shell) {
       depth = span * 0.046;
       phoneZ = span * 0.18;
       view.style.perspective = D + "px";
-      const r = Math.min(devicePixelRatio, 2, 1270 / Math.max(w, h));
+      const r = Math.min(devicePixelRatio, handheld.matches ? 1.6 : 2, 1270 / Math.max(w, h));
       edge.width = Math.round(w * r * 1.08);
       edge.height = Math.round(h * r * 1.08);
       const z = span * 0.024;

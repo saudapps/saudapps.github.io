@@ -23,6 +23,20 @@ translations, the static product page and the homepage together. Public
 images come from the website. The new SVG marks and WebP fallback objects
 are under `assets/glass/`. No build or runtime package is required.
 
+## Reading routes and sharing
+
+The existing bilingual HTML is the source of the support and policy text.
+After the site's existing shell and language controls run, `reading.js`
+and `reading.css` add navigation and artwork. The reader builds its index
+from the visible section headings. Support also reads the two public Dabta
+and La Tansa help sections from the same origin. It copies a restricted set
+of text nodes and links into disclosures. The permanent help links remain
+available if the requests fail. Search stays in the browser.
+
+Each active page declares its own static Open Graph and Twitter preview in
+`assets/glass/share/`. The interactive portfolio syncs metadata during
+client-side navigation. Check both the HTML and the route metadata together.
+
 ## Platform and deployment
 
 - Static site: plain HTML, CSS, and vanilla JavaScript.

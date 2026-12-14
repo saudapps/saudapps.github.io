@@ -1,5 +1,12 @@
 # saud.im — Current State
 
+## 2026-12-14 Glass reading experience
+
+VERIFIED in this tree. About, Support, Legal and eleven policy documents
+share a quieter Glass layout. Support can search all six products. The
+website has a Glass touch icon and 21 individual sharing images. Small
+screens use lighter animation surfaces. This entry describes code only.
+
 ## 2026-12-14 Glass portfolio
 
 VERIFIED in this tree. The homepage and the six bilingual app routes add

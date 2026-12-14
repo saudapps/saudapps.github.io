@@ -18,6 +18,20 @@ motion is reduced. Pointer lighting and optional device tilt share the same
 visual controls. Tilt readings stay on the device. The original system below
 continues to serve full details, fallback and information routes.
 
+## Glass reading and identity
+
+The information pages use quiet blue folds, Arabic and English typography,
+and light and dark surfaces. The developer mark links visually to all six
+products. Keep the directory and contact cards equal in weight. The reading
+index sits beside the document on desktop and collapses at 830 CSS pixels.
+Use the Glass mark for the browser, the opaque 180-pixel PNG for iOS, and
+1200 × 630 bilingual JPEGs for link previews.
+
+On phones, cap the resolution of compositing layers independently of the
+DOM and screenshot assets. Pause background drawing at rest after the story
+and suspend the model loop while the hero is outside the viewport. Retain
+the reduced-motion, static and touch-only paths.
+
 ## Current versus historical guidance
 
 The earlier Stage 1/2/3 system—living-grid homepage, app-faithful motion pages,

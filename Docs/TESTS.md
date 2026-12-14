@@ -3,6 +3,15 @@
 This document records the current validation reality and the minimum review
 matrix for website changes. It does not claim an unexecuted check passed.
 
+## Glass reading checks
+
+Exercise the information pages at 320, 390, 1280 and 1440 CSS pixels. Check
+both languages and themes, section anchors, menu keyboard dismissal, the six
+FAQ filters, search, dynamic FAQ failure and static fallback. Compare source
+policy text and links with the reviewed baseline. Check all 21 social images
+and the iOS icon. Compare active and paused animation work at the same device
+scale and viewport. Verify sensor input separately on an actual device.
+
 ## Glass coverage
 
 Run `node --test "tests/*.test.mjs"` and `python3 scripts/check_bilingual.py`.
