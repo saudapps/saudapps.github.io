@@ -1,5 +1,12 @@
 # saud.im — Current State
 
+## 2026-12-14 Dabta policy discovery
+
+VERIFIED locally. The Dabta privacy and terms pages now allow indexing.
+The sitemap lists each canonical policy URL once, bringing the total to
+22 URLs. Policy text, language controls and presentation are unchanged.
+Publication and search engine indexing are pending.
+
 ## 2026-12-14 First interaction and release timeline
 
 VERIFIED locally in this tree. A first visit paints the short logo sequence
@@ -12,8 +19,8 @@ analytics, storage, store parameters or data services. Publication pending.
 
 VERIFIED in this tree. The home page, six products and the new bilingual
 `/updates/` page include structured metadata. The sitemap includes the Dabta
-product and updates page. Dabta policies and the parked product remain
-excluded. Shared feature and screenshot links open the selected content in
+product and updates page. The parked product remains excluded.
+Shared feature and screenshot links open the selected content in
 Glass. The release timeline reads the existing public feed without changing
 its generation. This entry records local behavior only. Publication, indexing
 and third-party card caches are unverified.

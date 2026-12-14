@@ -99,8 +99,8 @@ test('Discoverable Glass pages expose matching metadata and public sharing asset
     }
   }
   assert.deepEqual(schema[''].hasPart.map(item => item.url), paths.map(key => schema[key].url));
-  assert.doesNotMatch(sitemap, /promptbook|dabta\/(privacy|terms)/i);
-  for (const path of ['dabta/terms', 'dabta/privacy', 'promptbook', 'promptbook/terms', 'promptbook/privacy']) {
+  assert.doesNotMatch(sitemap, /promptbook/i);
+  for (const path of ['promptbook', 'promptbook/terms', 'promptbook/privacy']) {
     assert.match(read(path + '/index.html'), /name="robots" content="noindex"/i);
   }
   const catalog = runInNewContext(experience.slice(experience.indexOf('const catalog ='), experience.indexOf('  if (!ar)\n    for (const app of catalog)')) + '\ncatalog');
@@ -118,5 +118,17 @@ test('Discoverable Glass pages expose matching metadata and public sharing asset
     location.pathname = key ? '/' + key + '/' : '/';
     sync();
     assert.deepEqual(JSON.parse(tag.textContent), schema[key], location.pathname);
+  }
+});
+
+test('Dabta policy pages allow indexing and appear once at their canonical URLs', () => {
+  const sitemap = read('sitemap.xml');
+  for (const page of ['privacy', 'terms']) {
+    const path = 'dabta/' + page + '/';
+    const doc = read(path + 'index.html');
+    const url = 'https://saud.im/' + path;
+    assert.doesNotMatch(doc, /<meta\b[^>]*\bnoindex\b/i, path);
+    assert.ok(doc.includes('rel="canonical" href="' + url + '"'), path);
+    assert.equal(sitemap.split('<loc>' + url + '</loc>').length - 1, 1, path);
   }
 });
