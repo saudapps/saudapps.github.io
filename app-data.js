@@ -52,9 +52,12 @@
 
   function fmtRating(avg, count) {
     if (!Number.isInteger(count) || count < 1 || !Number.isFinite(avg)) return null;
-    if (!arabic()) return `★ ${avg.toFixed(1)} (${count})`;
+    // Round once so the same App Store record never changes score on language switch.
+    const rounded = avg.toFixed(1);
+    if (!arabic()) return `★ ${rounded} (${count})`;
+    const stars = score.format(Number(rounded));
     const number = totals.format(count);
-    if (!plurals) return `★ ${score.format(avg)} (${number})`;
+    if (!plurals) return `★ ${stars} (${number})`;
     const labels = {
       one: 'تقييم واحد',
       two: 'تقييمان',
@@ -62,7 +65,7 @@
       many: number + ' تقييمًا',
       other: number + ' تقييم',
     };
-    return `★ ${score.format(avg)} · ${labels[plurals.select(count)]}`;
+    return `★ ${stars} · ${labels[plurals.select(count)]}`;
   }
 
   // ── DOM updater ────────────────────────────────────────────

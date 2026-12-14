@@ -79,3 +79,12 @@ test('Missing dates and zero ratings stay hidden in both languages', async () =>
     assert.equal(fields.rating.style.display, 'none');
   }
 });
+
+test('A half-step score keeps its English rounding when the language changes', async () => {
+  const { fields, change } = await fixture({ averageUserRating: 4.85, userRatingCount: 2 }, 'en');
+  assert.equal(fields.rating.textContent, '★ 4.8 (2)');
+  change('ar');
+  assert.equal(fields.rating.textContent, '★ ٤٫٨ · تقييمان');
+  change('en');
+  assert.equal(fields.rating.textContent, '★ 4.8 (2)');
+});
