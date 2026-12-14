@@ -3820,8 +3820,11 @@ html[lang="en"] #resources a:after {
   #hint .narrow {
     display: flex;
   }
+  #frame #selector {
+    max-width: none;
+  }
   #frame header .tool,
-  #frame #selector button {
+  #frame #selector :is(#before, #caption, #after) {
     min-width: 44px;
     min-height: 44px;
   }
