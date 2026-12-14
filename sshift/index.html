@@ -61,12 +61,21 @@
   if (!location.hash && !new URLSearchParams(location.search).has('details')) {
     document.documentElement.classList.add('glass-loading');
     setTimeout(function () { document.documentElement.classList.remove('glass-loading'); }, 1000);
+    // Start the same-origin Glass assets alongside the script, only for enhanced routes.
+    ['site.css', 'circle.css', 'shell.html'].forEach(function (name) {
+      var link = document.createElement('link');
+      link.rel = 'preload';
+      link.as = 'fetch';
+      link.crossOrigin = 'anonymous';
+      link.href = '/assets/glass/' + name;
+      document.head.appendChild(link);
+    });
   }
 </script>
 <style>
   .glass-loading { background: #eef2f7 }
   .glass-loading[data-theme="dark"] { background: #040711 }
-  .glass-loading body { visibility: hidden }
+  .glass-loading body { display: none }
 </style>
 </head>
 <body class="product-cinema pc-sshift">
@@ -132,7 +141,7 @@
 
     <figure class="pc-product-hero-screen pc-screen-frame">
       <span class="pc-product-hero-screen__day" aria-hidden="true"><span data-en>MON · TUE · WED · THU · FRI · SAT · SUN</span><span data-ar>الاثنين · الثلاثاء · الأربعاء · الخميس · الجمعة · السبت · الأحد</span></span>
-      <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" data-pc-lang-image data-en-src="/sshift/assets/screenshots/5-2/01-calendar-dark-preview.jpg" data-ar-src="/sshift/assets/screenshots/5-2/01-calendar-dark-preview.jpg" data-alt-en="SShift calendar in English showing the current shift pattern" data-alt-ar="تقويم SShift بالإنجليزية يعرض نمط الورديات الحالي" alt="SShift calendar in English showing the current shift pattern" width="819" height="1781" fetchpriority="high" decoding="async">
+      <img loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" data-pc-lang-image data-en-src="/sshift/assets/screenshots/5-2/01-calendar-dark-preview.jpg" data-ar-src="/sshift/assets/screenshots/5-2/01-calendar-dark-preview.jpg" data-alt-en="SShift calendar in English showing the current shift pattern" data-alt-ar="تقويم SShift بالإنجليزية يعرض نمط الورديات الحالي" alt="SShift calendar in English showing the current shift pattern" width="819" height="1781" fetchpriority="high" decoding="async">
       <script>
         (function () {
           var image = document.currentScript.previousElementSibling;

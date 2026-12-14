@@ -49,12 +49,21 @@
   if (!location.hash && !new URLSearchParams(location.search).has('details')) {
     document.documentElement.classList.add('glass-loading');
     setTimeout(function () { document.documentElement.classList.remove('glass-loading'); }, 1000);
+    // Start the same-origin Glass assets alongside the script, only for enhanced routes.
+    ['site.css', 'circle.css', 'shell.html'].forEach(function (name) {
+      var link = document.createElement('link');
+      link.rel = 'preload';
+      link.as = 'fetch';
+      link.crossOrigin = 'anonymous';
+      link.href = '/assets/glass/' + name;
+      document.head.appendChild(link);
+    });
   }
 </script>
 <style>
   .glass-loading { background: #eef2f7 }
   .glass-loading[data-theme="dark"] { background: #040711 }
-  .glass-loading body { visibility: hidden }
+  .glass-loading body { display: none }
 </style>
 </head>
 <body class="product-cinema-rollout pc-phonespace">
@@ -143,7 +152,7 @@
         <span class="ps-hero-cluster ps-hero-cluster--contacts" aria-hidden="true"><i></i><span data-en>Contacts</span><span data-ar>جهات الاتصال</span></span>
         <span class="ps-hero-cluster ps-hero-cluster--files" aria-hidden="true"><i></i><span data-en>Files</span><span data-ar>الملفات</span></span>
         <figure class="ps-hero-device">
-          <img id="ps-hero-screen" data-pc-theme-image data-light-src="/phonespace/assets/screenshots/home-light.jpg" data-dark-src="/phonespace/assets/screenshots/home-dark.jpg" alt="PhoneSpace library showing its storage ring, Photos, Videos, Contacts, Files, and device storage overview" width="820" height="1781" fetchpriority="high" decoding="async">
+          <img loading="lazy" id="ps-hero-screen" data-pc-theme-image data-light-src="/phonespace/assets/screenshots/home-light.jpg" data-dark-src="/phonespace/assets/screenshots/home-dark.jpg" alt="PhoneSpace library showing its storage ring, Photos, Videos, Contacts, Files, and device storage overview" width="820" height="1781" fetchpriority="high" decoding="async">
           <script>
             (function () {
               var image = document.getElementById('ps-hero-screen');

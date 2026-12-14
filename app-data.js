@@ -22,6 +22,13 @@
   const CACHE_KEY = id => `appdata:${id}`;
 
   // ── Formatters ─────────────────────────────────────────────
+  const arabic = () => document.documentElement.lang === 'ar';
+  const locale = 'ar-u-nu-arab';
+  const relative = Intl.RelativeTimeFormat && new Intl.RelativeTimeFormat(locale);
+  const score = new Intl.NumberFormat(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  const totals = new Intl.NumberFormat(locale);
+  const plurals = Intl.PluralRules && new Intl.PluralRules('ar');
+
   function fmtUpdated(iso) {
     if (!iso) return null;
     const then = new Date(iso).getTime();
@@ -30,16 +37,32 @@
     const day = 24 * 60 * 60 * 1000;
     const days = Math.floor(diffMs / day);
 
-    if (days < 1)   return 'Updated today';
-    if (days < 7)   return `Updated ${days}d ago`;
-    if (days < 30)  return `Updated ${Math.floor(days / 7)}w ago`;
-    if (days < 365) return `Updated ${Math.floor(days / 30)}mo ago`;
-    return `Updated ${Math.floor(days / 365)}y ago`;
+    if (days < 1) return arabic() ? 'حُدّث اليوم' : 'Updated today';
+    if (days === 1 && arabic()) return 'حُدّث أمس';
+    const [amount, unit] = days < 7 ? [days, 'day']
+      : days < 30 ? [Math.floor(days / 7), 'week']
+      : days < 365 ? [Math.floor(days / 30), 'month']
+      : [Math.floor(days / 365), 'year'];
+    if (arabic()) {
+      if (!relative) return 'آخر تحديث ' + new Date(then).toLocaleDateString(locale);
+      return 'حُدّث ' + relative.format(-amount, unit);
+    }
+    return `Updated ${amount}${unit === 'month' ? 'mo' : unit[0]} ago`;
   }
 
   function fmtRating(avg, count) {
-    if (!count || count < 1 || typeof avg !== 'number') return null;
-    return `★ ${avg.toFixed(1)} (${count})`;
+    if (!Number.isInteger(count) || count < 1 || !Number.isFinite(avg)) return null;
+    if (!arabic()) return `★ ${avg.toFixed(1)} (${count})`;
+    const number = totals.format(count);
+    if (!plurals) return `★ ${score.format(avg)} (${number})`;
+    const labels = {
+      one: 'تقييم واحد',
+      two: 'تقييمان',
+      few: number + ' تقييمات',
+      many: number + ' تقييمًا',
+      other: number + ' تقييم',
+    };
+    return `★ ${score.format(avg)} · ${labels[plurals.select(count)]}`;
   }
 
   // ── DOM updater ────────────────────────────────────────────
@@ -127,9 +150,16 @@
 
   // ── Init ───────────────────────────────────────────────────
   function init() {
+    // Re-render loaded badges on the static detail view without another lookup.
+    const loaded = new Map();
+    document.addEventListener('saudapps:langchange', () => {
+      loaded.forEach((data, key) => applyToCard(key, data));
+    });
     Object.entries(APPS).forEach(([key, id]) => {
       fetchApp(id).then(data => {
-        if (data !== undefined) applyToCard(key, data);
+        if (data === undefined) return;
+        loaded.set(key, data);
+        applyToCard(key, data);
       });
     });
   }

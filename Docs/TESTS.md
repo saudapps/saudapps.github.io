@@ -3,6 +3,24 @@
 This document records the current validation reality and the minimum review
 matrix for website changes. It does not claim an unexecuted check passed.
 
+## Mobile loading and badge checks
+
+Use fresh contexts for the home and direct product load comparison. Fix
+the featured product, device scale, motion preference and network profile.
+Record time to the first mounted Glass frame independently of the full
+intro and image completion. Confirm that the three Glass fetches are not
+duplicated. Check all seven pages with JavaScript off, a failed shell
+request and direct details links. Check the one-second reveal on slow
+connections, including focus before enhancement finishes.
+
+Switch languages with fresh, cached and missing data. Check the rating
+and update badges independently of release history. Check Arabic singular,
+dual and plural counts, and verify that toggling the full page language
+does not trigger a new lookup. Test both shapes on touch phones and tablets
+in portrait and landscape. Compare actual background draws separately from
+frame callbacks at rest, during interactions, with motion paused and after
+resuming. These metrics cannot establish physical battery consumption.
+
 ## Glass navigation and compact layouts
 
 Compare the standard description against the direct HTML of all seven

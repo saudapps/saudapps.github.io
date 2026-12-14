@@ -9,7 +9,11 @@ they conflict.
 
 ## Glass enhancement
 
-The seven marketing documents retain their original HTML and SEO metadata.
+The seven marketing documents retain their standalone content and SEO metadata.
+Their heads preload the three Glass fetches unless an anchor or details
+query requests the static view. A one-second timeout unhides the fallback
+document if enhancement is slow. Offscreen fallback artwork uses native
+lazy loading so it can still load without JavaScript.
 Each contains a template with its original script URLs. The deferred loader
 in `assets/glass/start.js` checks browser support and loads two local style
 sheets and the bilingual templates in `shell.html`. Missing dependencies,
@@ -208,7 +212,9 @@ This system:
 
 - runs in the visitor's browser;
 - calls the public iTunes lookup API;
-- covers SShift, PhoneSpace, Dufaat, and Filed;
+- covers SShift, PhoneSpace, Dufaat, Filed, Dabta, and La Tansa;
+- formats ratings and relative update times in the document language and
+  reuses loaded records on the static view's language change event;
 - caches each result in `localStorage` for 30 minutes;
 - uses an eight-second request timeout;
 - falls back to stale cache, then to hardcoded HTML.

@@ -51,12 +51,21 @@
   if (!location.hash && !new URLSearchParams(location.search).has('details')) {
     document.documentElement.classList.add('glass-loading');
     setTimeout(function () { document.documentElement.classList.remove('glass-loading'); }, 1000);
+    // Start the same-origin Glass assets alongside the script, only for enhanced routes.
+    ['site.css', 'circle.css', 'shell.html'].forEach(function (name) {
+      var link = document.createElement('link');
+      link.rel = 'preload';
+      link.as = 'fetch';
+      link.crossOrigin = 'anonymous';
+      link.href = '/assets/glass/' + name;
+      document.head.appendChild(link);
+    });
   }
 </script>
 <style>
   .glass-loading { background: #eef2f7 }
   .glass-loading[data-theme="dark"] { background: #040711 }
-  .glass-loading body { visibility: hidden }
+  .glass-loading body { display: none }
 </style>
 </head>
 <body class="product-cinema-rollout pc-dufaat">
@@ -117,7 +126,7 @@
     <div class="df-opening__layout">
       <div class="df-opening__copy">
         <div class="df-lockup">
-          <img src="/dufaat/assets/icon-dufaat.png" alt="Dufaat app icon" width="256" height="256">
+          <img loading="lazy" src="/dufaat/assets/icon-dufaat.png" alt="Dufaat app icon" width="256" height="256">
           <span><small><span data-en>Saud Apps · Product 04</span><span data-ar>تطبيقات سعود · المنتج ٠٤</span></small><strong>Dufaat</strong></span>
         </div>
 
@@ -142,7 +151,7 @@
       <div class="df-opening__evidence" aria-label="Real Dufaat installment plan screen">
         <div class="df-opening__rail" aria-hidden="true"><span><span data-en>PLAN</span><span data-ar>خطة</span></span><span><span data-en>DUE</span><span data-ar>مستحق</span></span><span><span data-en>PAID</span><span data-ar>مدفوع</span></span><span><span data-en>PROOF</span><span data-ar>إثبات</span></span></div>
         <figure class="df-device df-device--hero">
-          <img src="/dufaat/assets/screenshots/plans-2-2.jpg" alt="Dufaat Installments screen showing personal plans, progress, remaining amounts, and next payment dates" width="820" height="1781" fetchpriority="high" decoding="async">
+          <img loading="lazy" src="/dufaat/assets/screenshots/plans-2-2.jpg" alt="Dufaat Installments screen showing personal plans, progress, remaining amounts, and next payment dates" width="820" height="1781" fetchpriority="high" decoding="async">
         </figure>
         <p class="df-opening__evidence-note" aria-hidden="true"><span><span data-en>Real interface</span><span data-ar>واجهة حقيقية</span></span><strong><span data-en>Installments · current view</span><span data-ar>الأقساط · العرض الحالي</span></strong></p>
       </div>

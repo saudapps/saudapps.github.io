@@ -1,5 +1,6 @@
 @font-face {
   font-family: Ax;
+  font-display: swap;
   src: url(/assets/fonts/alexandria/Alexandria-Arabic.woff2);
   font-weight: 100 900;
 }
@@ -3809,4 +3810,23 @@ html[lang="en"] #tag {
 }
 html[lang="en"] #resources a:after {
   content: "↗";
+}
+
+/* Touch tablets use the same swipe gesture as phones, even in landscape. */
+@media (pointer: coarse) and (min-width: 761px) {
+  #hint .wide {
+    display: none;
+  }
+  #hint .narrow {
+    display: flex;
+  }
+  #frame header .tool,
+  #frame #selector button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  #frame #selector #caption {
+    padding-inline: 8px;
+    font-size: 14px;
+  }
 }

@@ -54,12 +54,21 @@
   if (!location.hash && !new URLSearchParams(location.search).has('details')) {
     document.documentElement.classList.add('glass-loading');
     setTimeout(function () { document.documentElement.classList.remove('glass-loading'); }, 1000);
+    // Start the same-origin Glass assets alongside the script, only for enhanced routes.
+    ['site.css', 'circle.css', 'shell.html'].forEach(function (name) {
+      var link = document.createElement('link');
+      link.rel = 'preload';
+      link.as = 'fetch';
+      link.crossOrigin = 'anonymous';
+      link.href = '/assets/glass/' + name;
+      document.head.appendChild(link);
+    });
   }
 </script>
 <style>
   .glass-loading { background: #eef2f7 }
   .glass-loading[data-theme="dark"] { background: #040711 }
-  .glass-loading body { visibility: hidden }
+  .glass-loading body { display: none }
 </style>
 </head>
 <body class="product-cinema-rollout pc-latansa" data-title-en="La Tansa — Medication and appointment reminders" data-title-ar="لا تنسى — تذكير الأدوية ومواعيد الطبيب">
@@ -118,7 +127,7 @@
     <div class="lt-opening__layout">
       <div class="lt-opening__copy">
         <div class="lt-lockup">
-          <img class="lt-icon" src="/latansa/assets/icon-latansa.png" alt="" width="76" height="76">
+          <img loading="lazy" class="lt-icon" src="/latansa/assets/icon-latansa.png" alt="" width="76" height="76">
           <span><strong><span data-en>La Tansa</span><span data-ar>لا تنسى</span></strong><small><span data-en>Medication and appointment reminders</span><span data-ar>تذكير الأدوية ومواعيد الطبيب</span></small></span>
         </div>
 

@@ -969,6 +969,7 @@ window.mountGlass = function (styles, circleStyles, shell) {
 
   // Limit intermediate surfaces on high-density phones. The DOM, type and
   // screenshots stay at native resolution, including in the zoom viewer.
+  const touchDisplay = matchMedia("(pointer: coarse)");
   const handheld = matchMedia("(max-width: 760px), (pointer: coarse) and (max-height: 600px)");
   // WebGL geometry for the product chapters.
   function forge(metalCanvas = $("#metalArt")) {
@@ -1504,7 +1505,7 @@ window.mountGlass = function (styles, circleStyles, shell) {
   if ("requestIdleCallback" in window)
     requestIdleCallback(
       () => {
-        if (root.classList.contains("arriving")) return;
+        if (still || document.hidden || root.classList.contains("arriving")) return;
         if (!engine) {
           try {
             engine = forge();
@@ -3308,7 +3309,7 @@ window.mountGlass = function (styles, circleStyles, shell) {
       let ratio = Math.min(
         devicePixelRatio,
         handheld.matches ? 1.35 : 1.85,
-        Math.sqrt(1910000 / (width * height)),
+        Math.sqrt((touchDisplay.matches ? 1350000 : 1910000) / (width * height)),
       );
       layer.width = Math.round(width * ratio);
       layer.height = Math.round(height * ratio);
@@ -3316,7 +3317,10 @@ window.mountGlass = function (styles, circleStyles, shell) {
       dirty = true;
     }
     let pending = 0;
+    let restTimer = 0;
     function wake() {
+      clearTimeout(restTimer);
+      restTimer = 0;
       dirty = true;
       if (!pending && !document.hidden) pending = requestAnimationFrame(chamberLoop);
     }
@@ -3629,14 +3633,26 @@ window.mountGlass = function (styles, circleStyles, shell) {
       }
       // advance() paints the same layer itself during transitions.
       // Once the story ends, keep the last frame until scroll or resize.
-      if (!still && !opening && !root.classList.contains("arriving") && (current < 0 || trail.exit < 1))
+      if (still || opening || root.classList.contains("arriving") || (current >= 0 && trail.exit >= 1)) return;
+      // Leave the frame queue between slow ambient draws on touch screens.
+      // Scroll, resizing, new selections and motion changes wake it immediately.
+      if (touchDisplay.matches && !window.motion21?.active && now - changed >= 640) {
+        restTimer = setTimeout(() => {
+          restTimer = 0;
+          if (!document.hidden && !pending) pending = requestAnimationFrame(chamberLoop);
+        }, 54);
+      } else {
         pending = requestAnimationFrame(chamberLoop);
+      }
     }
     wake();
     return {
       paint,
       rail: () => rails,
       refresh: wake,
+      resumeMotion() {
+        if (restTimer) wake();
+      },
     };
   })();
   function backgroundArt() {
@@ -5225,6 +5241,7 @@ window.mountGlass = function (styles, circleStyles, shell) {
       lighting19.x += k * (X - lighting19.x);
       lighting19.y += k * (Y - lighting19.y);
       const moving21 = window.motion21?.step(dt, sensor ? lighting19.x : X, sensor ? lighting19.y : Y);
+      if (moving21) chamber.resumeMotion();
       if (moving21 || Math.abs(X - lighting19.x) + Math.abs(Y - lighting19.y) > 0.001)
         raf = requestAnimationFrame(frame);
       else {

@@ -55,12 +55,21 @@
   if (!location.hash && !new URLSearchParams(location.search).has('details')) {
     document.documentElement.classList.add('glass-loading');
     setTimeout(function () { document.documentElement.classList.remove('glass-loading'); }, 1000);
+    // Start the same-origin Glass assets alongside the script, only for enhanced routes.
+    ['site.css', 'circle.css', 'shell.html'].forEach(function (name) {
+      var link = document.createElement('link');
+      link.rel = 'preload';
+      link.as = 'fetch';
+      link.crossOrigin = 'anonymous';
+      link.href = '/assets/glass/' + name;
+      document.head.appendChild(link);
+    });
   }
 </script>
 <style>
   .glass-loading { background: #eef2f7 }
   .glass-loading[data-theme="dark"] { background: #040711 }
-  .glass-loading body { visibility: hidden }
+  .glass-loading body { display: none }
 </style>
 </head>
 <body class="product-cinema-rollout pc-dabta" data-title-en="Dabta — Salary, bills and what’s left" data-title-ar="ضبطة — راتب وفواتير وكم يتبقى لك">
@@ -119,7 +128,7 @@
     <div class="dt-opening__layout">
       <div class="dt-opening__copy">
         <div class="dt-lockup">
-          <img src="/dabta/assets/icon-dabta.png" data-pc-theme-image data-light-src="/dabta/assets/icon-dabta.png" data-dark-src="/dabta/assets/icon-dabta-dark.png" alt="Dabta app icon" data-alt-en="Dabta app icon" data-alt-ar="أيقونة تطبيق ضبطة" width="256" height="256">
+          <img loading="lazy" src="/dabta/assets/icon-dabta.png" data-pc-theme-image data-light-src="/dabta/assets/icon-dabta.png" data-dark-src="/dabta/assets/icon-dabta-dark.png" alt="Dabta app icon" data-alt-en="Dabta app icon" data-alt-ar="أيقونة تطبيق ضبطة" width="256" height="256">
           <span><strong><span data-en>Dabta</span><span data-ar>ضبطة</span></strong><small><span data-en>Monthly Budget</span><span data-ar>ميزانية الشهر</span></small></span>
         </div>
 

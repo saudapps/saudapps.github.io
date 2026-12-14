@@ -51,12 +51,21 @@
   if (!location.hash && !new URLSearchParams(location.search).has('details')) {
     document.documentElement.classList.add('glass-loading');
     setTimeout(function () { document.documentElement.classList.remove('glass-loading'); }, 1000);
+    // Start the same-origin Glass assets alongside the script, only for enhanced routes.
+    ['site.css', 'circle.css', 'shell.html'].forEach(function (name) {
+      var link = document.createElement('link');
+      link.rel = 'preload';
+      link.as = 'fetch';
+      link.crossOrigin = 'anonymous';
+      link.href = '/assets/glass/' + name;
+      document.head.appendChild(link);
+    });
   }
 </script>
 <style>
   .glass-loading { background: #eef2f7 }
   .glass-loading[data-theme="dark"] { background: #040711 }
-  .glass-loading body { visibility: hidden }
+  .glass-loading body { display: none }
 </style>
 </head>
 <body class="product-cinema-rollout pc-filed">
@@ -117,7 +126,7 @@
     <div class="fl-opening__layout">
       <div class="fl-opening__copy">
         <div class="fl-lockup">
-          <img src="/filed/assets/app-icon.png" alt="Filed app icon" width="64" height="64">
+          <img loading="lazy" src="/filed/assets/app-icon.png" alt="Filed app icon" width="64" height="64">
           <span><small><span data-en>Saud Apps · Product 03</span><span data-ar>تطبيقات سعود · المنتج ٠٣</span></small><strong>Filed</strong></span>
         </div>
 
@@ -143,7 +152,7 @@
         <div class="fl-loose-plane fl-loose-plane--two" aria-hidden="true"><i></i><i></i></div>
         <div class="fl-index-rail" aria-hidden="true"><span>IN</span><span>PDF</span><span>FILE</span></div>
         <figure class="fl-device fl-device--hero">
-          <img id="fl-hero-screen" src="/filed/assets/screenshots/library-light.jpg" data-pc-theme-image data-light-src="/filed/assets/screenshots/library-light.jpg" data-dark-src="/filed/assets/screenshots/library-dark.jpg" alt="Filed library with search, colored folders, file counts, and an add button" width="820" height="1781" fetchpriority="high" decoding="async">
+          <img loading="lazy" id="fl-hero-screen" src="/filed/assets/screenshots/library-light.jpg" data-pc-theme-image data-light-src="/filed/assets/screenshots/library-light.jpg" data-dark-src="/filed/assets/screenshots/library-dark.jpg" alt="Filed library with search, colored folders, file counts, and an add button" width="820" height="1781" fetchpriority="high" decoding="async">
           <script>
             (function () {
               var image = document.getElementById('fl-hero-screen');

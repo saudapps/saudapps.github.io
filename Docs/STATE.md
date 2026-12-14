@@ -1,5 +1,17 @@
 # saud.im — Current State
 
+## Glass mobile performance and badge localization
+
+The home page and six products request the Glass styles and shell in
+parallel with the main script. The original document stays available on
+static and deep-link routes and if enhancement fails. Touch tablets use
+larger selector targets and swipe guidance. Slow background redraws are
+paced separately from interactions and entry films on touch screens.
+
+Arabic badges localize relative update times, ratings and rating counts.
+The source, cache, identifiers and independent release feed are unchanged.
+This section describes the tree independently of deployment.
+
 ## 2026-12-14 Glass navigation and compact layouts
 
 VERIFIED in this tree. The six app routes and home restore each document's
