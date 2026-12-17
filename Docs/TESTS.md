@@ -3,6 +3,16 @@
 This document records the current validation reality and the minimum review
 matrix for website changes. It does not claim an unexecuted check passed.
 
+## Filed gallery preview
+
+The local 44-test run and bilingual validation passed. The added test
+checks phone screen paths, panel order, both languages and WebP assets.
+Local Chromium checks covered the Glass route, localized zoom, direct
+links, dismissal, keyboard navigation, sharing links and navigation back
+from another product. Static, blocked enhancement and no-script fallbacks
+were also checked. Widths across the runs ranged from 320 to 1440 CSS
+pixels. Real iPhone Safari and production deployment remain unverified.
+
 ## App Store campaign links
 
 Run the Glass tests to check each campaign against its public product ID.

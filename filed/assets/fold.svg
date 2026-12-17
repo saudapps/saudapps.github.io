@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 385" preserveAspectRatio="none" fill="none">
+  <defs>
+    <linearGradient id="rim">
+      <stop stop-color="#5edfff" stop-opacity=".08"/><stop offset=".22" stop-color="#849fff"/>
+      <stop offset=".47" stop-color="#ecfdff"/><stop offset=".72" stop-color="#63d8ff"/><stop offset="1" stop-color="#617fff" stop-opacity=".15"/>
+    </linearGradient>
+    <linearGradient id="paper" x2="0" y2="1">
+      <stop stop-color="#daeaff" stop-opacity=".7"/><stop offset=".13" stop-color="#658eff" stop-opacity=".55"/>
+      <stop offset=".6" stop-color="#1045ed" stop-opacity=".46"/><stop offset="1" stop-color="#2863ff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="glass" x2=".07" y2="1">
+      <stop stop-color="#155fff" stop-opacity=".13"/><stop offset=".48" stop-color="#1753f7" stop-opacity=".7"/>
+      <stop offset=".78" stop-color="#24beff" stop-opacity=".46"/><stop offset="1" stop-color="#6184ff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <path d="M-10 22C316-16 545 384 973 228C1194 211 1297 165 1510 194V392H-10Z" fill="url(#glass)" stroke="url(#rim)" stroke-width="1.5"/>
+  <path d="M-10 167C387 310 539 385 1015 194C1182 147 1441 118 1510 110V387H-10Z" fill="url(#paper)" stroke="url(#rim)" stroke-width="2"/>
+  <path d="M-10 222C506 461 792 181 1045 240S1318 141 1510 150V394H-10Z" fill="url(#glass)" stroke="url(#rim)" stroke-width="1.5"/>
+</svg>

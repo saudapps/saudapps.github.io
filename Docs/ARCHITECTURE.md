@@ -7,6 +7,16 @@ they conflict.
 > This is a public repository. Keep this document free of secrets, private app
 > source, internal product names, personal paths, and private operational data.
 
+## Filed gallery
+
+Glass mounts the localized gallery only for Filed, between the feature
+sequence and product links. The existing viewer uses a separate sequence
+for the six panels. The link `/filed/?poster=3&lang=ar` opens the Arabic
+scanning panel. Existing `shot` and `feature` links retain their three
+positions. The gallery loads small WebP previews lazily and requests the
+larger panel when opened. Static HTML uses the existing theme and language
+image hooks.
+
 ## Glass welcome and updates layout
 
 The first automatic welcome uses the same canvas choreography as the

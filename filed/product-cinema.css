@@ -94,8 +94,7 @@ body.pc-filed { background: var(--fl-canvas); color: var(--fl-ink); }
   border-radius: 29px;
 }
 
-.fl-product-figure figcaption,
-.fl-record-card figcaption {
+.fl-product-figure figcaption {
   margin-top: 13px;
   padding-top: 10px;
   display: flex;
@@ -109,8 +108,7 @@ body.pc-filed { background: var(--fl-canvas); color: var(--fl-ink); }
   text-transform: uppercase;
 }
 
-.fl-product-figure figcaption strong,
-.fl-record-card figcaption strong { color: var(--fl-ink); text-align: right; }
+.fl-product-figure figcaption strong { color: var(--fl-ink); text-align: right; }
 
 /* Opening — real product evidence remains dominant. */
 .fl-opening {
@@ -492,28 +490,19 @@ html.pc-site-observe .fl-signature-board.is-visible .fl-signature-path { stroke-
 
 /* Seven-screen product record. */
 .fl-record__grid {
-  margin-top: 50px;
+  margin-top: 42px;
   display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  column-gap: clamp(18px, 2.2vw, 34px);
-  row-gap: clamp(16px, 1.8vw, 28px);
-  align-items: start;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(14px, 2vw, 32px);
 }
-.fl-record-card { grid-column: span 3; }
-.fl-record-card--lead { width: 85%; grid-column: span 4; justify-self: start; }
-.fl-record-card--compact { grid-column: span 2; }
-.fl-record-card--arabic { width: 77%; grid-column: 8 / 12; margin-top: -14%; justify-self: end; }
+.fl-record-card { margin: 0; }
 .fl-record-card img {
   width: 100%;
   height: auto;
-  border: 0;
-  border-radius: 24px;
-  background: #08090b;
-  box-shadow: 0 0 0 5px #08090b, 0 0 0 6px var(--fl-line-strong);
+  display: block;
+  border-radius: 9% / 4.14%;
+  border: 1px solid var(--fl-line);
 }
-.fl-record-card:nth-child(2),
-.fl-record-card:nth-child(6) { margin-top: 72px; }
-.fl-record-card:nth-child(n+5) { align-self: end; }
 
 /* Release renderer + resilient static baseline. */
 .fl-releases { background: var(--fl-canvas-2); }
@@ -573,7 +562,6 @@ html.pc-site-observe .fl-signature-board.is-visible .fl-signature-path { stroke-
   .fl-opening__copy { grid-column: 1 / 7; }
   .fl-opening__evidence { grid-column: 7 / -1; }
   .fl-device--hero { width: min(29vw, 320px); }
-  .fl-record-card--arabic { margin-top: 0; }
 }
 
 @media (max-width: 900px) {
@@ -607,10 +595,6 @@ html.pc-site-observe .fl-signature-board.is-visible .fl-signature-path { stroke-
   .fl-reader__copy h2 { font-size: clamp(54px, 8.5vw, 80px); }
   .fl-signature-board { grid-column: 1 / 8; min-height: 400px; }
   .fl-product-figure--signature { grid-column: 8 / 12; }
-  .fl-record-card { grid-column: span 4; }
-  .fl-record-card--lead { width: 92%; grid-column: span 5; }
-  .fl-record-card--compact { grid-column: span 3; }
-  .fl-record-card--arabic { width: 90%; grid-column: span 4; }
 }
 
 @media (max-width: 700px) {
@@ -676,14 +660,7 @@ html.pc-site-observe .fl-signature-board.is-visible .fl-signature-path { stroke-
   .fl-product-figure--signature { width: min(70vw, 290px); margin: 14px auto 0; }
   .fl-control__grid { display: block; }
   .fl-control__grid article { min-height: 220px; border-right: 0; }
-  .fl-record__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 14px; }
-  .fl-record-card,
-  .fl-record-card--compact,
-  .fl-record-card--arabic { grid-column: span 1; margin-top: 0; }
-  .fl-record-card--lead { grid-column: span 2; width: min(70vw, 300px); }
-  .fl-record-card--arabic { width: 100%; justify-self: stretch; }
-  .fl-record-card figcaption { display: grid; gap: 4px; }
-  .fl-record-card figcaption strong { text-align: left; }
+  .fl-record__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
   .fl-release-layout { display: block; }
   .fl-release-wall { margin-top: 26px; box-shadow: 6px 6px 0 var(--fl-solid-offset); }
   .fl-coda { min-height: 520px; }
@@ -774,14 +751,12 @@ html[dir="rtl"] .fl-control__grid article { border-right: 0; border-left: 1px so
 html[dir="rtl"] .fl-control__grid article:first-child { border-left: 0; }
 html[dir="rtl"] .fl-coda__rail span { border-right: 0; border-left: 1px solid var(--fl-line); }
 html[dir="rtl"] .fl-coda__rail span:first-child { border-left: 0; }
-html[dir="rtl"] .fl-record-card figcaption strong { text-align: left; }
 html[dir="rtl"] .fl-device--hero { margin-left: 0; margin-right: auto; }
 html[dir="rtl"] .fl-coda__links a span[aria-hidden="true"] { display: inline-block; transform: scaleX(-1); }
 html[lang="ar"] .fl-kicker,
 html[lang="ar"] .fl-rule-label,
 html[lang="ar"] .fl-filing__step > span,
 html[lang="ar"] .fl-folder-row small,
-html[lang="ar"] .fl-record-card figcaption span,
 html[lang="ar"] .fl-opening__metadata span,
 html[lang="ar"] .fl-opening__edition span,
 html[lang="ar"] .fl-reader__copy .fl-kicker,

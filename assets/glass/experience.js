@@ -156,27 +156,27 @@ window.mountGlass = function (styles, circleStyles, shell) {
       img: "/assets/glass/icons/filed.webp",
       first: "كل مستند",
       last: "له مكانه.",
-      copy: "اجمع ملفات PDF في مكتبة على آيفونك. رتّبها في مجلدات ووقّع المستند قبل ما ترسله.",
+      copy: "امسح أوراقك ورتّب ملفات PDF على آيفونك. وقّع نسخة بخط يدك واحتفظ بالأصل في المجلد نفسه.",
       views: [
-        [
-          "المكتبة",
-          "رتّب أوراقك بالألوان",
-          "خلّ المعاملات في مجلد والفواتير في مجلد ثاني. ميّزها باللون عشان توصل للملف بسرعة.",
-        ],
-        [
-          "المجلدات",
-          "من المجلد إلى الملف",
-          "شوف الملفات اللي تخص معاملة وحدة مع بعض، وافتح المستند المطلوب من داخل مجلده.",
-        ],
-        ["التوقيع", "وقّع بخطّ يدك", "ارسم توقيعك، وحطّه في مكانه على صفحة المستند قبل المشاركة."],
+        ["المكتبة", "مجلّد لكل معاملة", "اجمع عقودك وفواتيرك في مجلّدات ملوّنة على آيفونك، وافتح أي ملف من دون حساب."],
+        ["الوسوم", "اعرف ما يحتاج مراجعة", "اختر وسم «مراجعة» لعرض العقود اللي تنتظر توقيعك، أو ابحث باسم الملف."],
+        ["التوقيع", "وقّع نسخة واحتفظ بالأصل", "ارسم توقيعك وضعه على الصفحة. شارك النسخة الموقّعة من دون تغيير الملف الأصلي."],
       ],
-      labels: ["المكتبة", "المجلدات", "التوقيع"],
+      labels: ["المكتبة", "الوسوم", "التوقيع"],
+      posters: [
+        ["library", "كل مستند له مكانه", "A place for every PDF"],
+        ["sign", "وقّع نسخة واحتفظ بالأصل", "Sign a copy. Keep the original."],
+        ["scan", "من الورق إلى PDF", "From paper to PDF"],
+        ["tags", "رتّب ملفاتك بالألوان", "Organize by color"],
+        ["reader", "اقرأ كل التفاصيل", "Read every detail"],
+        ["privacy", "ملفاتك تبقى على جهازك", "Your files stay on your device"],
+      ],
       store: "https://apps.apple.com/ae/app/filed-pdf-organizer/id6781196551",
       campaignUrl: "https://apps.apple.com/app/apple-store/id6781196551?pt=128075273&ct=saudim-filed&mt=8",
       screens: [
-        "/filed/assets/screenshots/library-ar.jpg",
-        "/filed/assets/screenshots/folder.jpg",
-        "/filed/assets/screenshots/signature.jpg",
+        "/filed/assets/showcase/ar/folders.webp",
+        "/filed/assets/showcase/ar/filters.webp",
+        "/filed/assets/showcase/ar/signature.webp",
       ],
       privacy: "/filed/privacy/",
       terms: "/filed/terms/",
@@ -184,27 +184,15 @@ window.mountGlass = function (styles, circleStyles, shell) {
       en: {
         name: "Filed",
         desc: "PDF library",
-        first: "Your PDFs,",
-        last: "in order.",
-        copy: "Organize documents in folders, find the right file and sign it on your iPhone.",
+        first: "A place for",
+        last: "every PDF.",
+        copy: "Scan and organize documents on your iPhone. Sign a copy by hand and keep the original in the same folder.",
         views: [
-          [
-            "Library",
-            "Sort by color",
-            "Give bills and forms different folder colors so you can find them at a glance.",
-          ],
-          [
-            "Folders",
-            "Keep related files together",
-            "Open a folder to find the documents for a single project.",
-          ],
-          [
-            "Sign",
-            "Sign in your own hand",
-            "Draw your signature and place it on the page before sharing the PDF.",
-          ],
+          ["Library", "A folder for every project", "Keep contracts and invoices in color-coded folders on your iPhone. No account required."],
+          ["Tags", "See what needs attention", "Filter by Review to find contracts that need a signature, or search for a file by name."],
+          ["Sign", "Sign a copy. Keep the original.", "Draw your signature and place it on the page. Share the signed copy without changing the original."],
         ],
-        labels: ["Library", "Folders", "Sign"],
+        labels: ["Library", "Tags", "Sign"],
       },
     },
     {
@@ -1697,7 +1685,30 @@ window.mountGlass = function (styles, circleStyles, shell) {
     const { top, d } = atStage();
     jumpTo(top + [0, 0.5, 1][j] * d);
   }
+  // The three live screens keep their original links. Store artwork has
+  // its own sequence so the full posters never sit inside a second phone.
+  function setPosters(app) {
+    $("#posters")?.remove();
+    detail.classList.toggle("filed", app.key === "filed");
+    if (!app.posters) return;
+    const section = document.createElement("section");
+    section.id = "posters";
+    section.setAttribute("aria-labelledby", "posterTitle");
+    section.innerHTML = '<h2 id="posterTitle">' + (ar ? "جولة في Filed" : "A tour of Filed") + '</h2><div></div>';
+    app.posters.forEach(([file, arabic, english], i) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.setAttribute("aria-haspopup", "dialog");
+      button.setAttribute("aria-label", (ar ? "تكبير · " + arabic : "Enlarge · " + english));
+      button.innerHTML = '<img alt="" width="480" height="1043" loading="lazy" decoding="async" src="/filed/assets/showcase/' +
+        lang + "/" + file + '-sm.webp">';
+      button.onclick = () => magnify(i, true);
+      section.lastElementChild.append(button);
+    });
+    vessel.after(section);
+  }
   function setStory(a) {
+    setPosters(a);
     slide = 0;
     trail = { enter: 0, position: 0, exit: 0 };
     $("#chapter").textContent = (ar ? "داخل " : "Inside ") + a.name;
@@ -2166,8 +2177,9 @@ window.mountGlass = function (styles, circleStyles, shell) {
     const app = apps[current];
     const query = new URLSearchParams();
     if (kind) query.set(kind, index + 1);
-    if (params.has("lang")) query.set("lang", lang);
-    const label = kind === "feature" ? app.views[index][0] : kind === "shot" ? app.labels[index] : "";
+    if (params.has("lang") || kind === "poster") query.set("lang", lang);
+    const label = kind === "poster" ? app.posters[index][ar ? 1 : 2]
+      : kind === "feature" ? app.views[index][0] : kind === "shot" ? app.labels[index] : "";
     const search = query.toString();
     window.saudShare({
       path: "/" + app.key + "/" + (search ? "?" + search : ""),
@@ -2178,24 +2190,43 @@ window.mountGlass = function (styles, circleStyles, shell) {
   if (window.saudShare) {
     $("#shareApp").onclick = () => shareProduct();
     $("#shareFeature").onclick = () => shareProduct("feature", slide);
-    $("#shareShot").onclick = () => shareProduct("shot", showShot);
+    $("#shareShot").onclick = () => shareProduct(zoom.classList.contains("poster") ? "poster" : "shot", showShot);
   } else {
     for (const button of document.querySelectorAll(".share-action")) button.hidden = true;
   }
   function updateShotURL(value) {
     const url = new URL(location.href);
-    if (!url.searchParams.has("shot")) return;
-    if (value) url.searchParams.set("shot", value);
-    else url.searchParams.delete("shot");
+    const kind = zoom.classList.contains("poster") ? "poster" : "shot";
+    if (!url.searchParams.has(kind)) return;
+    if (value) url.searchParams.set(kind, value);
+    else url.searchParams.delete(kind);
     history.replaceState(history.state, "", url);
   }
   zoom.addEventListener("close", () => {
     if (!zoom.open) updateShotURL(null);
   });
-  function magnify(j) {
-    showShot = (j + 3) % 3;
-    $("#full").innerHTML = screenOf(apps[current], showShot);
-    $("#arrows span").textContent = apps[current].labels[showShot] + " · " + (showShot + 1) + " / 3";
+  function magnify(j, poster = zoom.open && zoom.classList.contains("poster")) {
+    const app = apps[current];
+    const total = poster ? app.posters.length : app.labels.length;
+    showShot = (j + total) % total;
+    zoom.classList.toggle("poster", poster);
+    let label = app.labels[showShot];
+    if (poster) {
+      const item = app.posters[showShot];
+      label = item[ar ? 1 : 2];
+      const image = new Image();
+      image.alt = label;
+      image.src = "/filed/assets/showcase/" + lang + "/" + item[0] + ".webp";
+      $("#full").replaceChildren(image);
+    } else {
+      $("#full").innerHTML = screenOf(app, showShot);
+    }
+    const caption = $("#arrows span");
+    caption.setAttribute("aria-live", "polite");
+    const position = document.createElement("bdi");
+    position.dir = "ltr";
+    position.textContent = (showShot + 1) + " / " + total;
+    caption.replaceChildren(label + " · ", position);
     if (!zoom.open) zoom.showModal();
     updateShotURL(showShot + 1);
   }
@@ -2207,7 +2238,8 @@ window.mountGlass = function (styles, circleStyles, shell) {
   zoom.onkeydown = (e) => {
     if (["ArrowRight", "ArrowLeft"].includes(e.key)) {
       e.preventDefault();
-      magnify(showShot + (e.key === "ArrowLeft" ? 1 : -1));
+      const nextKey = !ar && apps[current].posters ? "ArrowRight" : "ArrowLeft";
+      magnify(showShot + (e.key === nextKey ? 1 : -1));
     }
   };
   function swipe(el, go) {
@@ -2235,7 +2267,7 @@ window.mountGlass = function (styles, circleStyles, shell) {
     });
     el.onpointercancel = () => (start = null);
   }
-  swipe($("#full"), (n) => magnify(showShot + n));
+  swipe($("#full"), (n) => magnify(showShot + (!ar && apps[current].posters ? -n : n)));
   swipe($("#second"), (n) => display((slide + n + 3) % 3));
   $("#discover").onclick = () => display(0);
   const mid = (el) => {
@@ -3272,8 +3304,9 @@ window.mountGlass = function (styles, circleStyles, shell) {
     }
     // A restored link must land at its content even during a return film.
     const query = new URLSearchParams(location.search);
-    const target = query.get("shot") ?? query.get("feature");
-    const linked = !replayFilm && /^[123]$/.test(target);
+    const poster = apps[i]?.posters && !query.has("shot") && !query.has("feature") && query.has("poster");
+    const target = poster ? query.get("poster") : query.get("shot") ?? query.get("feature");
+    const linked = !replayFilm && (poster ? /^[1-6]$/ : /^[123]$/).test(target);
     if (!linked && filmState?.backward && i === prev && !still) {
       filmState.backward = false;
       return;
@@ -3357,7 +3390,8 @@ window.mountGlass = function (styles, circleStyles, shell) {
     if (!filmState) window.activeGlass?.settle(i);
     if (linked) {
       const j = Number(target) - 1;
-      if (query.has("shot")) magnify(j);
+      if (poster) magnify(j, true);
+      else if (query.has("shot")) magnify(j);
       else {
         const { top, d } = atStage();
         window.scrollTo({ top: top + d * j / 2, behavior: "instant" });

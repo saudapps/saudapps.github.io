@@ -236,3 +236,31 @@ test('Repeated frame pressure eases ambient work, ignores duplicate samples and 
   budget.sample(2820);
   assert.equal(budget.limited, false);
 });
+
+test('Filed keeps the three phone links and pairs the six store panels in both languages', () => {
+  const source = experience.slice(experience.indexOf('const catalog ='), experience.indexOf('  const updates ='));
+  const doc = read('filed/index.html');
+  const panels = ['library', 'sign', 'scan', 'tags', 'reader', 'privacy'];
+  for (const lang of ['ar', 'en']) {
+    const apps = runInNewContext(source + '\ncatalog', { ar: lang === 'ar' });
+    const app = apps.find(item => item.key === 'filed');
+    const base = '/filed/assets/showcase/' + lang + '/';
+    assert.deepEqual([...app.screens], ['folders', 'filters', 'signature'].map(name => base + name + '.webp'));
+    assert.deepEqual(Array.from(app.posters, row => row[0]), panels);
+    assert.equal(app.views.length, 3);
+    assert.equal(app.labels.length, 3);
+    let previous = -1;
+    for (const [name, ar, en] of app.posters) {
+      assert.ok(ar && en);
+      const path = base + name;
+      const at = doc.indexOf('data-' + lang + '-src="' + path + '.webp"');
+      assert.ok(at > previous, path + ' in static order');
+      previous = at;
+      for (const suffix of ['.webp', '-sm.webp']) {
+        const image = readFileSync(new URL('.' + path + suffix, site));
+        assert.equal(image.toString('ascii', 8, 12), 'WEBP');
+      }
+    }
+    for (const path of app.screens) assert.ok(existsSync(new URL('.' + path, site)));
+  }
+});

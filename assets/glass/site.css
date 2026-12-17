@@ -3878,3 +3878,81 @@ html[lang="en"] #resources a:after {
   touch-action: auto;
 }
 #arrival.welcome :is(#arrivalName, #omitIntro) { display: none; }
+
+/* Filed echoes the folded edge of its icon underneath the phone. */
+#detail.filed #intro .identity img {
+  border-radius: 23%;
+  width: clamp(50px, 5.3vw, 84px);
+  box-shadow: 0 0 0 1px #8dbbff66, 0 12px 35px -14px #2368ffb0;
+}
+#detail.filed #hero::before {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  bottom: 0;
+  inset-inline: -6%;
+  height: 29%;
+  z-index: -1;
+  background: url("/filed/assets/fold.svg") center / 100% 100% no-repeat;
+  opacity: .62;
+  mask-image: linear-gradient(to top, transparent, black 43%);
+}
+html[dir="ltr"] #detail.filed #hero::before { transform: scaleX(-1); }
+@supports (color: light-dark(black, white)) and (background-clip: text) {
+  #detail.filed #tag span {
+    background: linear-gradient(110deg, var(--accent) 23%, light-dark(#0067ac,#80edff));
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    width: fit-content;
+  }
+}
+#posters {
+  width: min(90%, 1480px);
+  margin: auto;
+  padding: clamp(44px, 6vw, 104px) 0;
+  border-top: 1px solid var(--thin);
+}
+#posters h2 {
+  font-size: clamp(27px, 3.2vw, 52px);
+  letter-spacing: -.035em;
+  margin: 0 0 .85em;
+}
+#posters > div {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(12px, 1.25vw, 22px);
+}
+#posters button {
+  padding: 0;
+  border-radius: 9% / 4.14%;
+  cursor: zoom-in;
+  box-shadow: 0 0 0 1px var(--thin), 0 20px 35px -22px #00297550;
+}
+#posters img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: inherit;
+}
+#posters button:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  html:not(.still) #posters button { transition: transform .32s ease; }
+  html:not(.still) #posters button:hover { transform: translateY(-6px); }
+}
+#zoom.poster #full { border-radius: 5% / 2.3%; aspect-ratio: 1320 / 2868; }
+#zoom.poster #arrows span { line-height: 1.55; font-size: 13px; padding-inline: 6px; flex: 1 1 0; }
+@media (max-width: 1150px) {
+  #posters > div { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2vw; }
+}
+@media (max-width: 760px) {
+  #detail.filed #intro .identity img { width: 44px; }
+  #detail.filed #tag span { margin-inline: auto; }
+  #detail.filed #hero::before { height: 26%; }
+  #zoom.poster #full { height: min(71svh, 172vw); }
+}
+@media (max-width: 590px) {
+  #posters > div { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+}
+@media (forced-colors: active) {
+  #detail.filed #tag span { -webkit-text-fill-color: currentColor; }
+}

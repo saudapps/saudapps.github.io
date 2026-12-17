@@ -1,5 +1,13 @@
 # saud.im — Current State
 
+## Filed website preview
+
+VERIFIED locally. The bilingual Filed page uses the updated icon, three
+localized phone screens, and six store panels in both Glass and the static
+presentation. The large sharing image for the product route uses the new
+icon. This preview does not announce a new release. Public version data,
+download links and legal content are unchanged. Publication is pending.
+
 ## 2026-12-14 Apple campaign links
 
 VERIFIED locally. The six products use App Store Connect campaign links

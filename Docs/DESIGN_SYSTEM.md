@@ -7,6 +7,14 @@ meaning beyond the visible interface and committed design structure.
 > This is a public repository. Use public product names only and keep private
 > product, repository, and machine information out of this document.
 
+## Filed in Glass
+
+The folded blue edge on the opening scene follows the app icon. Keep the
+phone screens free of marketing frames. The six framed store images follow
+the three feature scenes, in reading order in either language. They are
+also available in the flat Product Cinema gallery. The other app chapters
+retain their own compositions.
+
 ## Glass on marketing routes
 
 Glass enhances Product Cinema with six equal segments around a phone. The
