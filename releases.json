@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T06:07:32.129Z",
+  "updatedAt": "2026-12-18T06:10:17.036Z",
   "apps": {
     "sshift": {
       "appStoreId": "6751362215",
@@ -274,7 +274,7 @@
         {
           "version": "1.0.3",
           "state": "READY_FOR_SALE",
-          "releasedAt": "2026-12-17T06:23:21-08:00",
+          "releasedAt": "2026-12-18T06:01:34Z",
           "whatsNew": {
             "en": "Filed has a new icon on your Home Screen and at launch. The lock and share screens now use the Filed name consistently in Arabic and English.",
             "ar": "تظهر أيقونة Filed الجديدة على الشاشة الرئيسية وعند فتح التطبيق. وحّدنا اسم Filed في رسائل القفل والمشاركة بالعربية والإنجليزية."
