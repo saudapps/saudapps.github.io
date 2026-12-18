@@ -9,6 +9,11 @@ version labels and fallback notes match the public release. Live badges
 and generated history still update independently. Download links and
 legal content are unchanged.
 
+VERIFIED. Pages run `50237484532` published the reviewed site `967665c`
+with the automatic release notes from `bdacf37`. All 52 live checks
+matched the deployed files. The follow-up date mapping uses Apple's
+public release timestamp for Filed 1.0.3.
+
 ## 2026-12-14 Apple campaign links
 
 VERIFIED locally. The six products use App Store Connect campaign links

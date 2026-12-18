@@ -29,7 +29,11 @@ export const APPS = [
   { key: 'sshift',     appStoreId: '6751362215' },
   { key: 'phonespace', appStoreId: '6765632161' },
   { key: 'dufaat',     appStoreId: '6780440703' },
-  { key: 'filed',      appStoreId: '6781196551' },
+  {
+    key: 'filed', appStoreId: '6781196551',
+    // Apple’s public lookup confirms when this manually released version went live.
+    verifiedReleaseDates: { '1.0.3': '2026-12-18T06:01:34Z' },
+  },
   {
     key: 'dabta', appStoreId: '6824462416',
     // Connect falls back to the preparation date for this manual release.

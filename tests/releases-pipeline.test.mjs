@@ -366,3 +366,20 @@ test('Dabta 1.0 uses its verified public release date, not the creation date', a
     ...initial, releasedAt: '2026-11-21T17:44:00Z',
   }]);
 });
+
+test('Filed uses the public release date only for 1.0.3 and preserves both notes', async () => {
+  const app = APPS.find(app => app.key === 'filed');
+  const current = version('1.0.3', LIVE_STATE, '2026-12-17T06:23:21-08:00');
+  current.whatsNew.ar = 'أيقونة جديدة';
+  const previous = version('1.0.2', LIVE_STATE, '2026-11-26T04:36:31-08:00');
+  const result = await buildOutput({
+    nowIso: '2026-12-18T06:10:00Z',
+    apps: [app],
+    knownGood: null,
+    fetchApp: async () => [current, previous],
+  });
+  assert.equal(result.ok, true);
+  assert.deepEqual(result.json.apps.filed.versions, [
+    { ...current, releasedAt: '2026-12-18T06:01:34Z' }, previous,
+  ]);
+});

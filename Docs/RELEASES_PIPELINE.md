@@ -17,6 +17,14 @@ this pipeline is working** — they are two independent systems. (This distincti
 caused real confusion once: badges showed the right version while What's New was
 silently frozen.)
 
+## Filed 1.0.3 release date
+
+For this manual release, the Connect fallback gave the preparation date.
+Apple’s public lookup for app 6781196551 reported a currentVersionReleaseDate
+of `2026-12-18T06:01:34Z`. The existing verifiedReleaseDates map applies
+that timestamp only to Filed 1.0.3. Version eligibility and notes still
+come from the normal sync.
+
 ## The four stages
 1. **Trigger** — `.github/workflows/sync-releases.yml` runs on:
    - **`push` to `main`** — PRIMARY. Every deploy re-syncs, so a new App Store
