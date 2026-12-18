@@ -180,7 +180,7 @@ window.mountGlass = function (styles, circleStyles, shell) {
       ],
       privacy: "/filed/privacy/",
       terms: "/filed/terms/",
-      version: "iOS · v1.0.2",
+      version: "iOS · v1.0.3",
       en: {
         name: "Filed",
         desc: "PDF library",

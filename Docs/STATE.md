@@ -1,12 +1,13 @@
 # saud.im — Current State
 
-## Filed website preview
+## Filed 1.0.3 — 2026-12-18
 
-VERIFIED locally. The bilingual Filed page uses the updated icon, three
-localized phone screens, and six store panels in both Glass and the static
-presentation. The large sharing image for the product route uses the new
-icon. This preview does not announce a new release. Public version data,
-download links and legal content are unchanged. Publication is pending.
+VERIFIED. Apple lists Filed 1.0.3. The bilingual Filed page uses the new
+icon, localized phone screens and six store panels in Glass and the
+static presentation. The sharing image uses the new icon. The static
+version labels and fallback notes match the public release. Live badges
+and generated history still update independently. Download links and
+legal content are unchanged.
 
 ## 2026-12-14 Apple campaign links
 
