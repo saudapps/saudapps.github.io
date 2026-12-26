@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T06:10:17.036Z",
+  "updatedAt": "2026-12-26T09:24:09.237Z",
   "apps": {
     "sshift": {
       "appStoreId": "6751362215",
@@ -335,6 +335,15 @@
     "latansa": {
       "appStoreId": "6842928574",
       "versions": [
+        {
+          "version": "1.1",
+          "state": "READY_FOR_SALE",
+          "releasedAt": "2026-12-24T23:02:08-08:00",
+          "whatsNew": {
+            "en": "• Record or correct past doses for free. You can also log a dose you took earlier today when adding a medication.\n• Choose “As needed” to log each use and see how often you used a medication without scheduled reminders.\n• Extend a course or stop and resume a medication later without losing its history.\n• When you change a dose time, the old and new times share one row. You can also exclude or restore duplicate times in past records for free.\n• With a plan, choose one or more medications for a PDF report that starts with a summary, followed by the daily details.",
+            "ar": "• سجّل جرعة اليوم أو أي يوم سابق وصحّحها مجاناً، حتى لو أخذتها قبل إضافة الدواء اليوم.\n• اختر «عند الحاجة» وسجّل كل استخدام لتعرف عدد المرات من دون تذكيرات مجدولة.\n• مدّد مدة العلاج أو أنهِ الدواء واستأنفه لاحقاً مع الاحتفاظ بسجلّه.\n• عند تغيير موعد جرعة، يظهر الموعد القديم والجديد في صف واحد. وإذا وجدت وقتاً مكرراً في سجل سابق، يمكنك استبعاده أو إعادته مجاناً.\n• مع الخطة، اختر دواءً واحداً أو أكثر لتقرير PDF يبدأ بملخّص تليه تفاصيل الأيام."
+          }
+        },
         {
           "version": "1.0",
           "state": "READY_FOR_SALE",
