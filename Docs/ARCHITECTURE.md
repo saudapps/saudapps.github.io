@@ -1,5 +1,17 @@
 # saud.im — Technical Architecture
 
+## Studio candidate
+
+Each public HTML document is a real route, including the static fallback.
+`assets/studio/start.js` loads the Studio styles and scripts before swapping
+in the shell. Classic gallery, detail and fragment links retain their
+original handlers. The reader takes each legal body from its canonical HTML.
+`content.js` holds localized product copy and campaign URLs. `library.js`
+holds help topics and document headers. Keep bilingual help in sync with
+the static support route. The Studio renderer reads `releases.json` directly
+for the timeline. Product version badges use `app-data.js` independently.
+Classic release hooks and the generated feed remain in place.
+
 This document describes the current Product Cinema implementation and public
 release-data flow. Current Git and code override historical documentation when
 they conflict.

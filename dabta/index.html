@@ -45,11 +45,12 @@
     } catch (error) {}
   })();
 </script>
-<link rel="preload" href="/assets/glass/experience.js" as="script">
+<link rel="preload" href="/assets/studio/start.js" as="script">
 <script>
 (function () {
-  // Give the enhanced view one second to load before revealing the static layout.
-  if (!location.hash && !new URLSearchParams(location.search).has('details')) {
+  // Only the legacy gallery needs Glass assets before first paint.
+  if (/[?&](?:feature|shot|poster)(?:=|&|$)/.test(location.search) &&
+      !location.hash && !new URLSearchParams(location.search).has('details')) {
     document.documentElement.classList.add('glass-loading');
     var font = document.createElement('link');
     font.rel = 'preload';
@@ -116,6 +117,12 @@
   }
 }
 </script>
+<style>html.studio-loading body { visibility: hidden }</style>
+<script>
+  document.documentElement.classList.add('studio-loading');
+  setTimeout(function () { document.documentElement.classList.remove('studio-loading'); }, 1500);
+</script>
+<script defer src="/assets/studio/start.js" data-route="dabta"></script>
 </head>
 <body class="product-cinema-rollout pc-dabta" data-title-en="Dabta — Salary, bills and what’s left" data-title-ar="ضبطة — راتب وفواتير وكم يتبقى لك">
 <a class="pc-site-skip" href="#main"><span data-en>Skip to content</span><span data-ar>تخطَّ إلى المحتوى</span></a>
@@ -801,8 +808,10 @@
 <script src="/app-data.js?v=20261122-dabta" defer></script>
 <script src="/releases-loader.js" defer></script>
 </template>
+<template id="classic-scripts">
 <script src="/assets/glass/sharing.js" defer></script>
 <script src="/assets/glass/experience.js" defer></script>
 <script src="/assets/glass/start.js" defer onerror="document.getElementById('cinema-scripts').content.querySelectorAll('script').forEach(tag=>{const s=document.createElement('script');s.async=false;s.src=tag.src;document.head.append(s)})"></script>
+</template>
 </body>
 </html>

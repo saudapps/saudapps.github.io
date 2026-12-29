@@ -1,5 +1,16 @@
 # saud.im — Validation and Test Contract
 
+## Studio candidate
+
+Run `node --test tests/*.test.mjs` with Node 24. Check all sitemap routes,
+the missing-page response, six support filters and six update filters in
+both languages and themes. Compare the eleven reader bodies with their
+approved text. Check shared version links, retry after a failed history
+request, the gallery, theme and language switches, direct legacy links
+and the static routes with JavaScript disabled. A simulated badge response
+only verifies rendering. Check the public Apple listing and generated
+release data separately at release time.
+
 This document records the current validation reality and the minimum review
 matrix for website changes. It does not claim an unexecuted check passed.
 

@@ -45,10 +45,11 @@
 <link rel="stylesheet" href="/dufaat/product-cinema.css?v=20260825-bilingual1">
 <link rel="stylesheet" href="/assets/product-cinema-atmosphere.css?v=atmosphere-legal-bg-1">
 <link rel="stylesheet" href="/assets/product-cinema-readability.css?v=20260826-4">
-<link rel="preload" href="/assets/glass/experience.js" as="script">
+<link rel="preload" href="/assets/studio/start.js" as="script">
 <script>
-  // Give the enhanced view one second to load before revealing the static layout.
-  if (!location.hash && !new URLSearchParams(location.search).has('details')) {
+  // Only the legacy gallery needs Glass assets before first paint.
+  if (/[?&](?:feature|shot|poster)(?:=|&|$)/.test(location.search) &&
+      !location.hash && !new URLSearchParams(location.search).has('details')) {
     document.documentElement.classList.add('glass-loading');
     setTimeout(function () { document.documentElement.classList.remove('glass-loading'); }, 1000);
     // Start the same-origin Glass assets alongside the script, only for enhanced routes.
@@ -106,6 +107,12 @@
   }
 }
 </script>
+<style>html.studio-loading body { visibility: hidden }</style>
+<script>
+  document.documentElement.classList.add('studio-loading');
+  setTimeout(function () { document.documentElement.classList.remove('studio-loading'); }, 1500);
+</script>
+<script defer src="/assets/studio/start.js" data-route="dufaat"></script>
 </head>
 <body class="product-cinema-rollout pc-dufaat">
 <a class="pc-site-skip" href="#main"><span data-en>Skip to content</span><span data-ar>تخطَّ إلى المحتوى</span></a>
@@ -455,7 +462,7 @@
     <a href="/legal/"><span data-en>Legal</span><span data-ar>الشؤون القانونية</span></a>
     <a href="/updates/"><span data-en>Updates</span><span data-ar>التحديثات</span></a>
   </nav>
-  <div class="pc-site-footer__base"><span><span data-en>© 2026 Saud Apps · by Saud Ismail</span><span data-ar>© 2026 تطبيقات سعود · بقلم سعود إسماعيل</span></span><a href="mailto:support@saud.im">support@saud.im</a></div>
+  <div class="pc-site-footer__base"><span><span data-en>© 2026 Saud Apps · by Saud Abdulla</span><span data-ar>© 2026 تطبيقات سعود · بقلم سعود عبدالله</span></span><a href="mailto:support@saud.im">support@saud.im</a></div>
 </footer>
 
 <template id="cinema-scripts">
@@ -465,8 +472,10 @@
 <script src="/app-data.js" defer></script>
 <script src="/releases-loader.js" defer></script>
 </template>
+<template id="classic-scripts">
 <script src="/assets/glass/sharing.js" defer></script>
 <script src="/assets/glass/experience.js" defer></script>
 <script src="/assets/glass/start.js" defer onerror="document.getElementById('cinema-scripts').content.querySelectorAll('script').forEach(tag=>{const s=document.createElement('script');s.async=false;s.src=tag.src;document.head.append(s)})"></script>
+</template>
 </body>
 </html>

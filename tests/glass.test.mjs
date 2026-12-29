@@ -193,7 +193,7 @@ test('Story screenshots load on approach and are reused on subsequent scrolls', 
   assert.deepEqual(calls, [['filed', 0, 'auto'], ['filed', 2, 'high']]);
 });
 
-test('Home preloads only its selected, localized hero and leaves fallback links alone', () => {
+test('Legacy gallery requests preload only the selected localized hero', () => {
   const boot = read('index.html').split('<script id="glass-start">')[1].split('</script>')[0];
   const catalog = runInNewContext(experience.slice(experience.indexOf('const catalog ='), experience.indexOf('  if (!ar)\n    for (const app of catalog)')) + '\ncatalog');
   function start(i, search, hash = '', saved = null) {
@@ -211,7 +211,7 @@ test('Home preloads only its selected, localized hero and leaves fallback links 
   }
   for (const [i, app] of catalog.entries()) {
     for (const lang of ['ar', 'en']) {
-      const { links, picked } = start(i, '?lang=' + lang, '', lang === 'ar' ? 'en' : 'ar');
+      const { links, picked } = start(i, '?shot=1&lang=' + lang, '', lang === 'ar' ? 'en' : 'ar');
       assert.equal(picked, i);
       const image = app.screens[0];
       const target = lang === 'ar' ? image : image?.replace('/ar/', '/en/').replace('library-ar', 'library-dark');
@@ -219,6 +219,7 @@ test('Home preloads only its selected, localized hero and leaves fallback links 
       if (target) assert.ok(existsSync(new URL('.' + target, site)));
     }
   }
+  assert.deepEqual(start(0, '').links, []);
   assert.deepEqual(start(0, '?details').links, []);
   assert.deepEqual(start(0, '', '#apps').links, []);
   assert.ok(!read('dabta/index.html').includes('rel="preload" href="/dabta/assets/fonts/'));

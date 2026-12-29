@@ -68,6 +68,12 @@
   }
 </style>
 <link rel="stylesheet" href="/assets/glass/reading.css">
+<style>html.studio-loading body { visibility: hidden }</style>
+<script>
+  document.documentElement.classList.add('studio-loading');
+  setTimeout(function () { document.documentElement.classList.remove('studio-loading'); }, 1500);
+</script>
+<script defer src="/assets/studio/start.js" data-route="support"></script>
 </head>
 <body data-glass-page="support" data-glass-product="support" class="app-home product-cinema-rollout pc-info pc-home" data-pc-info="support" data-pc-title="Support">
 
@@ -170,8 +176,8 @@
               <span class="q-chev chev" aria-hidden="true">›</span>
             </summary>
             <div class="faq-body">
-              <p data-en class="blk">Go to <b>Settings</b> → <b>PDF Export</b>. Choose a date range, then tap <b>Export PDF</b>.</p>
-              <p data-ar class="blk">اذهب إلى <b>الإعدادات</b> ← <b>تصدير PDF</b>. اختر نطاق التاريخ، ثم اضغط <b>تصدير PDF</b>.</p>
+              <p data-en class="blk">In <b>Calendar</b>, tap the share button. Choose <b>PDF</b> or <b>Image</b>, select a period, then review the privacy options before sharing.</p>
+              <p data-ar class="blk">في <b>التقويم</b>، اضغط زر المشاركة. اختر <b>PDF</b> أو <b>صورة</b>، وحدّد الفترة، ثم راجع خيارات الخصوصية قبل المشاركة.</p>
             </div>
           </details>
 
@@ -514,16 +520,6 @@
             </span>
             <span class="lr-chev chev" aria-hidden="true">›</span>
           </a>
-          <a class="list-row" href="/promptbook/">
-            <span class="lr-ic" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-            </span>
-            <span class="lr-text">
-              <span class="lr-title">Promptbook</span>
-              <span class="lr-sub"><span data-en>Prompt Workspace</span><span data-ar>مساحة برومبتات</span></span>
-            </span>
-            <span class="lr-chev chev" aria-hidden="true">›</span>
-          </a>
           <a class="list-row" href="/filed/">
             <span class="lr-ic" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2z"/></svg>
@@ -585,7 +581,6 @@
         <nav class="sf-links" aria-label="Footer">
           <a href="/sshift/">SShift</a>
           <a href="/phonespace/">PhoneSpace</a>
-          <a href="/promptbook/">Promptbook</a>
           <a href="/filed/">Filed</a>
           <a href="/dufaat/">Dufaat</a>
           <a href="/dabta/"><span data-en>Dabta</span><span data-ar>ضبطة</span></a>
@@ -597,16 +592,18 @@
         </nav>
       </div>
       <div class="sf-base" data-reveal="fade">
-        <span><span data-en>© 2026 Saud Apps · by Saud Ismail</span><span data-ar>© 2026 تطبيقات سعود · بقلم سعود إسماعيل</span></span>
+        <span><span data-en>© 2026 Saud Apps · by Saud Abdulla</span><span data-ar>© 2026 تطبيقات سعود · بقلم سعود عبدالله</span></span>
         <a href="mailto:support@saud.im">support@saud.im</a>
       </div>
     </div>
   </footer>
 
-  <script src="/assets/saud.js?v=20260705-1" defer></script>
+  <template id="classic-scripts">
+<script src="/assets/saud.js?v=20260705-1" defer></script>
   <script src="/assets/product-cinema-info.js?v=20261205-latansa" defer></script>
   <script src="/assets/product-cinema-core.js?v=20260825-bilingual1" defer></script>
 
 <script src="/assets/glass/reading.js" defer></script>
+</template>
 </body>
 </html>

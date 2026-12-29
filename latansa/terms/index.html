@@ -48,6 +48,12 @@
 <link rel="stylesheet" href="/assets/product-cinema-site.css?v=20261205-latansa">
 <link rel="stylesheet" href="/assets/product-cinema-info.css?v=20260825-bilingual1">
 <link rel="stylesheet" href="/assets/glass/reading.css">
+<style>html.studio-loading body { visibility: hidden }</style>
+<script>
+  document.documentElement.classList.add('studio-loading');
+  setTimeout(function () { document.documentElement.classList.remove('studio-loading'); }, 1500);
+</script>
+<script defer src="/assets/studio/start.js" data-route="latansa/terms"></script>
 </head>
 <body data-glass-page="terms" data-glass-product="latansa" class="product-cinema-rollout pc-info pc-latansa lt-doc" data-title-en="La Tansa terms of use" data-title-ar="شروط استخدام لا تنسى">
 <a class="pc-site-skip" href="#main"><span data-en>Skip to content</span><span data-ar>تخطَّ إلى المحتوى</span></a>
@@ -269,8 +275,10 @@
   <div class="pc-site-footer__base"><span><span data-en>© 2026 Saud Apps</span><span data-ar>© 2026 تطبيقات سعود</span></span><a href="mailto:support@saud.im">support@saud.im</a></div>
 </footer>
 
+<template id="classic-scripts">
 <script src="/assets/product-cinema-core.js?v=20260825-bilingual1" defer></script>
 <script src="/latansa/product-cinema.js?v=latansa-1" defer></script>
 <script src="/assets/glass/reading.js" defer></script>
+</template>
 </body>
 </html>

@@ -62,11 +62,19 @@
   "isPartOf": { "@type": "WebSite", "name": "Saud Apps", "url": "https://saud.im/" }
 }
 </script>
+<template id="classic-scripts">
 <script src="/assets/product-cinema-info.js?v=20261205-latansa" defer></script>
 <script src="/assets/product-cinema-core.js?v=20260825-bilingual1" defer></script>
 <script src="/assets/glass/reading.js" defer></script>
 <script src="/assets/glass/sharing.js" defer></script>
 <script src="/assets/glass/updates.js" defer></script>
+</template>
+<style>html.studio-loading body { visibility: hidden }</style>
+<script>
+  document.documentElement.classList.add('studio-loading');
+  setTimeout(function () { document.documentElement.classList.remove('studio-loading'); }, 1500);
+</script>
+<script defer src="/assets/studio/start.js" data-route="updates"></script>
 </head>
 <body data-glass-page="updates" class="product-cinema-rollout pc-info" data-pc-info="updates" data-pc-title="Updates">
   <a class="pc-site-skip" href="#main"><span data-en>Skip to content</span><span data-ar>تخطَّ إلى المحتوى</span></a>

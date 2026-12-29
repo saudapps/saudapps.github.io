@@ -48,10 +48,11 @@
 <link rel="preload" href="/latansa/assets/fonts/NotoKufiArabic-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/product-cinema-site.css?v=20261205-latansa">
 <link rel="stylesheet" href="/latansa/product-cinema.css?v=latansa-2">
-<link rel="preload" href="/assets/glass/experience.js" as="script">
+<link rel="preload" href="/assets/studio/start.js" as="script">
 <script>
-  // Give the enhanced view one second to load before revealing the static layout.
-  if (!location.hash && !new URLSearchParams(location.search).has('details')) {
+  // Only the legacy gallery needs Glass assets before first paint.
+  if (/[?&](?:feature|shot|poster)(?:=|&|$)/.test(location.search) &&
+      !location.hash && !new URLSearchParams(location.search).has('details')) {
     document.documentElement.classList.add('glass-loading');
     setTimeout(function () { document.documentElement.classList.remove('glass-loading'); }, 1000);
     // Start the same-origin Glass assets alongside the script, only for enhanced routes.
@@ -109,6 +110,12 @@
   }
 }
 </script>
+<style>html.studio-loading body { visibility: hidden }</style>
+<script>
+  document.documentElement.classList.add('studio-loading');
+  setTimeout(function () { document.documentElement.classList.remove('studio-loading'); }, 1500);
+</script>
+<script defer src="/assets/studio/start.js" data-route="latansa"></script>
 </head>
 <body class="product-cinema-rollout pc-latansa" data-title-en="La Tansa — Medication and appointment reminders" data-title-ar="لا تنسى — تذكير الأدوية ومواعيد الطبيب">
 <a class="pc-site-skip" href="#main"><span data-en>Skip to content</span><span data-ar>تخطَّ إلى المحتوى</span></a>
@@ -499,8 +506,10 @@
 <script src="/app-data.js?v=20261205-latansa" defer></script>
 <script src="/releases-loader.js" defer></script>
 </template>
+<template id="classic-scripts">
 <script src="/assets/glass/sharing.js" defer></script>
 <script src="/assets/glass/experience.js" defer></script>
 <script src="/assets/glass/start.js" defer onerror="document.getElementById('cinema-scripts').content.querySelectorAll('script').forEach(tag=>{const s=document.createElement('script');s.async=false;s.src=tag.src;document.head.append(s)})"></script>
+</template>
 </body>
 </html>

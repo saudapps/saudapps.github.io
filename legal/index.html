@@ -68,6 +68,12 @@
   }
 </style>
 <link rel="stylesheet" href="/assets/glass/reading.css">
+<style>html.studio-loading body { visibility: hidden }</style>
+<script>
+  document.documentElement.classList.add('studio-loading');
+  setTimeout(function () { document.documentElement.classList.remove('studio-loading'); }, 1500);
+</script>
+<script defer src="/assets/studio/start.js" data-route="legal"></script>
 </head>
 <body data-glass-page="legal" data-glass-product="legal" class="app-home product-cinema-rollout pc-info pc-home" data-pc-info="legal" data-pc-title="Legal">
 
@@ -176,32 +182,6 @@
             <span class="lr-text">
               <span class="lr-title"><span data-en>Terms of Use</span><span data-ar>شروط الاستخدام</span></span>
               <span class="lr-sub"><span data-en>Subscriptions, purchases, and use of PhoneSpace.</span><span data-ar>الاشتراكات والمشتريات واستخدام PhoneSpace.</span></span>
-            </span>
-            <span class="lr-chev chev" aria-hidden="true">›</span>
-          </a>
-        </div>
-
-        <!-- Promptbook -->
-        <span class="eyebrow" style="margin-top:34px"><span data-en>Promptbook · Prompt Workspace</span><span data-ar>Promptbook · مساحة برومبتات</span></span>
-        <h2 class="section-title"><span data-en>Promptbook</span><span data-ar>Promptbook</span></h2>
-        <div class="list-card" style="margin-top:18px" aria-label="Promptbook legal documents">
-          <a class="list-row" href="/promptbook/privacy/">
-            <span class="lr-ic" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
-            </span>
-            <span class="lr-text">
-              <span class="lr-title"><span data-en>Privacy Policy</span><span data-ar>سياسة الخصوصية</span></span>
-              <span class="lr-sub"><span data-en>How Promptbook handles your data.</span><span data-ar>كيف يتعامل Promptbook مع بياناتك.</span></span>
-            </span>
-            <span class="lr-chev chev" aria-hidden="true">›</span>
-          </a>
-          <a class="list-row" href="/promptbook/terms/">
-            <span class="lr-ic" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6"/><path d="M9 17h6"/></svg>
-            </span>
-            <span class="lr-text">
-              <span class="lr-title"><span data-en>Terms of Use</span><span data-ar>شروط الاستخدام</span></span>
-              <span class="lr-sub"><span data-en>Your content and use of Promptbook.</span><span data-ar>محتواك واستخدام Promptbook.</span></span>
             </span>
             <span class="lr-chev chev" aria-hidden="true">›</span>
           </a>
@@ -326,7 +306,6 @@
         <nav class="sf-links" aria-label="Footer">
           <a href="/sshift/">SShift</a>
           <a href="/phonespace/">PhoneSpace</a>
-          <a href="/promptbook/">Promptbook</a>
           <a href="/filed/">Filed</a>
           <a href="/dufaat/">Dufaat</a>
           <a href="/dabta/"><span data-en>Dabta</span><span data-ar>ضبطة</span></a>
@@ -338,16 +317,18 @@
         </nav>
       </div>
       <div class="sf-base" data-reveal="fade">
-        <span><span data-en>© 2026 Saud Apps · by Saud Ismail</span><span data-ar>© 2026 تطبيقات سعود · بقلم سعود إسماعيل</span></span>
+        <span><span data-en>© 2026 Saud Apps · by Saud Abdulla</span><span data-ar>© 2026 تطبيقات سعود · بقلم سعود عبدالله</span></span>
         <a href="mailto:support@saud.im">support@saud.im</a>
       </div>
     </div>
   </footer>
 
-  <script src="/assets/saud.js?v=20260705-1" defer></script>
+  <template id="classic-scripts">
+<script src="/assets/saud.js?v=20260705-1" defer></script>
   <script src="/assets/product-cinema-info.js?v=20261205-latansa" defer></script>
   <script src="/assets/product-cinema-core.js?v=20260825-bilingual1" defer></script>
 
 <script src="/assets/glass/reading.js" defer></script>
+</template>
 </body>
 </html>

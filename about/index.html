@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="About Saud Ismail. Small iPhone apps, built as personal projects.">
+<meta name="description" content="About Saud Abdulla. Small iPhone apps, built as personal projects.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#0A0B0F">
 <link rel="icon" type="image/svg+xml" href="/assets/glass/mark-glass.svg">
@@ -23,15 +23,15 @@
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Saud Ismail · Saud Apps">
+<meta property="og:image:alt" content="Saud Abdulla · Saud Apps">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://saud.im/assets/glass/share/about.jpg">
-<meta name="twitter:image:alt" content="Saud Ismail · Saud Apps">
-<meta property="og:description" content="I'm Saud Ismail. I build small iPhone apps as personal projects — using modern AI tools to turn practical ideas into useful apps.">
+<meta name="twitter:image:alt" content="Saud Abdulla · Saud Apps">
+<meta property="og:description" content="I'm Saud Abdulla. I build small iPhone apps as personal projects — using modern AI tools to turn practical ideas into useful apps.">
 
 <!-- Twitter Card -->
 <meta name="twitter:title" content="About — Saud Apps">
-<meta name="twitter:description" content="I'm Saud Ismail. I build small iPhone apps as personal projects — using modern AI tools to turn practical ideas into useful apps.">
+<meta name="twitter:description" content="I'm Saud Abdulla. I build small iPhone apps as personal projects — using modern AI tools to turn practical ideas into useful apps.">
 
 <link rel="stylesheet" href="/assets/saud.css?v=20260705-1">
 <link rel="stylesheet" href="/assets/product-cinema-site.css?v=20261205-latansa">
@@ -68,6 +68,12 @@
   }
 </style>
 <link rel="stylesheet" href="/assets/glass/reading.css">
+<style>html.studio-loading body { visibility: hidden }</style>
+<script>
+  document.documentElement.classList.add('studio-loading');
+  setTimeout(function () { document.documentElement.classList.remove('studio-loading'); }, 1500);
+</script>
+<script defer src="/assets/studio/start.js" data-route="about"></script>
 </head>
 <body data-glass-page="about" data-glass-product="about" class="app-home product-cinema-rollout pc-info pc-home" data-pc-info="about" data-pc-title="About">
 
@@ -120,8 +126,8 @@
         <span data-ar>عن المطوّر</span>
       </span>
       <h1>
-        <span data-en>Saud Ismail</span>
-        <span data-ar>سعود إسماعيل</span>
+        <span data-en>Saud Abdulla</span>
+        <span data-ar>سعود عبدالله</span>
       </h1>
       <p class="hero-lede">
         <span data-en>I build small iPhone apps for things I do every day.</span>
@@ -187,7 +193,6 @@
         <nav class="sf-links" aria-label="Footer">
           <a href="/sshift/">SShift</a>
           <a href="/phonespace/">PhoneSpace</a>
-          <a href="/promptbook/">Promptbook</a>
           <a href="/filed/">Filed</a>
           <a href="/dufaat/">Dufaat</a>
           <a href="/dabta/"><span data-en>Dabta</span><span data-ar>ضبطة</span></a>
@@ -199,16 +204,18 @@
         </nav>
       </div>
       <div class="sf-base" data-reveal="fade">
-        <span><span data-en>© 2026 Saud Apps · by Saud Ismail</span><span data-ar>© 2026 تطبيقات سعود · بقلم سعود إسماعيل</span></span>
+        <span><span data-en>© 2026 Saud Apps · by Saud Abdulla</span><span data-ar>© 2026 تطبيقات سعود · بقلم سعود عبدالله</span></span>
         <a href="mailto:support@saud.im">support@saud.im</a>
       </div>
     </div>
   </footer>
 
-  <script src="/assets/saud.js?v=20260705-1" defer></script>
+  <template id="classic-scripts">
+<script src="/assets/saud.js?v=20260705-1" defer></script>
   <script src="/assets/product-cinema-info.js?v=20261205-latansa" defer></script>
   <script src="/assets/product-cinema-core.js?v=20260825-bilingual1" defer></script>
 
 <script src="/assets/glass/reading.js" defer></script>
+</template>
 </body>
 </html>

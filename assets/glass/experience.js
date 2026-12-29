@@ -78,7 +78,7 @@ window.mountGlass = function (styles, circleStyles, shell) {
       ],
       privacy: "/sshift/privacy/",
       terms: "",
-      version: "iOS · v5.4.0",
+      version: "iOS · v6.0",
       en: {
         name: "SShift",
         desc: "Shift calendar",
@@ -4210,7 +4210,7 @@ window.mountGlass = function (styles, circleStyles, shell) {
     mark.removeAttribute("aria-pressed");
     mark.innerHTML = opt(1);
     $(".brand").innerHTML = "Saud<span>Apps</span>";
-    $("#by").innerHTML = opt(1) + (ar ? "سعود إسماعيل" : "Saud Ismail");
+    $("#by").innerHTML = opt(1) + (ar ? "سعود عبدالله" : "Saud Abdulla");
 
     $("#watch").innerHTML = ar
       ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 10a8.3 8.3 0 1 1 1 7M4 4v6h6"/><path d="m10 8 6 4-6 4Z" fill="currentColor" stroke="none"/></svg>إعادة المقدّمة'
