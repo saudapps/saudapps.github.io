@@ -51,7 +51,7 @@ window.mountGlass = function (styles, circleStyles, shell) {
       name: "SShift",
       desc: "تقويم الورديات",
       color: "#509aff",
-      img: "/assets/glass/icons/sshift.webp",
+      img: "/assets/studio/Day.svg",
       first: "وردياتك واضحة",
       last: "من أول نظرة.",
       copy: "شوف أيام الدوام والراحة والإجازات في تقويم واحد، وخطّط لأسبوعك على حسب وردياتك.",
@@ -66,15 +66,15 @@ window.mountGlass = function (styles, circleStyles, shell) {
           "شوف الشهر بالأرقام",
           "راجع عدد الورديات وأيام الراحة في لوحة واحدة بدل ما تعدّها يوم بيوم.",
         ],
-        ["المظهر", "ألوان تعرفها من بعيد", "خصّص ألوان التقويم عشان تميّز كل وردية بنظرة."],
+        ["تعديل يوم", "تغيّر جدولك؟", "اختر اليوم في التقويم وحدّد نوع المناوبة أو الإجازة."],
       ],
-      labels: ["التقويم", "لوحة المتابعة", "المظهر"],
+      labels: ["التقويم", "لوحة المتابعة", "تعديل يوم"],
       store: "https://apps.apple.com/us/app/sshift/id6751362215",
       campaignUrl: "https://apps.apple.com/app/apple-store/id6751362215?pt=128075273&ct=saudim-sshift&mt=8",
       screens: [
-        "/sshift/assets/screenshots/5-2/01-calendar-dark-preview.jpg",
-        "/sshift/assets/screenshots/5-2/02-dashboard-light-preview.jpg",
-        "/sshift/assets/screenshots/5-1/04-ar-dark-appearance.jpg",
+        "/assets/studio/campaign/ar/01-work.jpg",
+        "/assets/studio/campaign/ar/03-dashboard.jpg",
+        "/assets/studio/campaign/ar/06-edit.jpg",
       ],
       privacy: "/sshift/privacy/",
       terms: "",
@@ -96,9 +96,9 @@ window.mountGlass = function (styles, circleStyles, shell) {
             "See the month in numbers",
             "Check your shift and rest day totals without counting them by hand.",
           ],
-          ["Colors", "Make each shift stand out", "Choose a color for each shift so you can spot it quickly."],
+          ["Edit a day", "Plans changed?", "Pick a day on the calendar to change a shift or record leave."],
         ],
-        labels: ["Calendar", "Dashboard", "Colors"],
+        labels: ["Calendar", "Dashboard", "Edit a day"],
       },
     },
     {
@@ -349,7 +349,7 @@ window.mountGlass = function (styles, circleStyles, shell) {
     for (const app of catalog) {
       Object.assign(app, app.en);
       app.screens = app.screens.map((s) =>
-        s.replace("/ar/", "/en/").replace("-ar-dark-", "-en-light-").replace("library-ar", "library-dark"),
+        s.replace("/campaign/ar/", "/campaign/").replace("/ar/", "/en/").replace("-ar-dark-", "-en-light-").replace("library-ar", "library-dark"),
       );
     }
   const updates = document.getElementById("updates");

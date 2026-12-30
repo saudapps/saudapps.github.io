@@ -86,12 +86,20 @@
   body.app-phonespace .grad-text { background: none; -webkit-text-fill-color: currentColor; color: inherit; }
 </style>
 <link rel="stylesheet" href="/assets/glass/reading.css">
-<style>html.studio-loading body { visibility: hidden }</style>
+<style>
+  html.studio-loading body { visibility: hidden }
+  html[data-studio="fallback"] :is([data-reveal],[data-pc-reveal],[data-pc-site-reveal]) { opacity: 1 !important; transform: none !important }
+</style>
 <script>
+  // Even a truncated response must reveal the HTML that arrived.
   document.documentElement.classList.add('studio-loading');
-  setTimeout(function () { document.documentElement.classList.remove('studio-loading'); }, 1500);
+  window.studioDeadline = setTimeout(function () {
+    if (window.useClassic) return window.useClassic();
+    const root = document.documentElement;
+    root.classList.remove('studio-loading', 'glass-loading');
+    root.dataset.studio = 'fallback';
+  }, 1500);
 </script>
-<script defer src="/assets/studio/start.js" data-route="phonespace/privacy"></script>
 </head>
 <body data-glass-page="privacy" data-glass-product="phonespace" class="app-phonespace product-cinema-rollout pc-info pc-phonespace" data-pc-info="legal" data-pc-title="PhoneSpace Privacy Policy">
 
@@ -336,7 +344,7 @@
         </nav>
       </div>
       <div class="sf-base">
-        <span><span data-en>© 2026 Saud Apps · by Saud Abdulla</span><span data-ar>© 2026 تطبيقات سعود · بقلم سعود عبدالله</span></span>
+        <span><span data-en>© 2027 Saud Apps · by Saud Abdulla</span><span data-ar>© 2027 تطبيقات سعود · بقلم سعود عبدالله</span></span>
         <a href="mailto:support@saud.im">support@saud.im</a>
       </div>
     </div>
@@ -344,10 +352,26 @@
 
   <template id="classic-scripts">
 <script src="/assets/saud.js?v=20260705-1" defer></script>
-  <script src="/assets/product-cinema-info.js?v=20261205-latansa" defer></script>
-  <script src="/assets/product-cinema-core.js?v=20260825-bilingual1" defer></script>
+  <script src="/assets/product-cinema-info.js?v=20261230-studio" defer></script>
+  <script src="/assets/product-cinema-core.js?v=20261230-studio" defer></script>
 
 <script src="/assets/glass/reading.js" defer></script>
 </template>
+<script>
+  // This deadline also covers a stalled or missing entry script.
+  window.useClassic = function (legacy) {
+    const root = document.documentElement;
+    if (root.dataset.studio === 'ready' || document.getElementById('route-recovery')) return;
+    clearTimeout(window.studioDeadline);
+    if (!root.dataset.studio) root.dataset.studio = legacy ? 'legacy' : 'fallback';
+    root.classList.remove('studio-loading', 'glass-loading');
+    const recovery = document.createElement('script');
+    recovery.id = 'route-recovery';
+    recovery.src = '/assets/route-recovery.js';
+    document.head.append(recovery);
+  };
+  if (document.documentElement.dataset.studio === 'fallback') window.useClassic();
+</script>
+<script async src="/assets/studio/start.js" data-route="phonespace/privacy" onerror="window.useClassic()"></script>
 </body>
 </html>

@@ -152,3 +152,6 @@ html[lang=en] #help-query:placeholder-shown{direction:ltr;text-align:left}
 .lead__t .acts .btn:not(.share-link) { padding-inline: clamp(.65rem, 3vw, 1.3rem); }
 .mon .rel > .share-link { align-self: start; margin-block-start: .65rem; }
 .saud-share { --card: var(--g); --fg: var(--i); --sub: var(--mute); }
+
+.studio-mounting .top, .studio-mounting .top .top__in { transition: none !important; }
+.reader[data-tone="phonespace"] .document .trust { margin-block-end: 1.25rem; }

@@ -48,12 +48,20 @@
 <link rel="stylesheet" href="/assets/product-cinema-site.css?v=20261205-latansa">
 <link rel="stylesheet" href="/assets/product-cinema-info.css?v=20260825-bilingual1">
 <link rel="stylesheet" href="/assets/glass/reading.css">
-<style>html.studio-loading body { visibility: hidden }</style>
+<style>
+  html.studio-loading body { visibility: hidden }
+  html[data-studio="fallback"] :is([data-reveal],[data-pc-reveal],[data-pc-site-reveal]) { opacity: 1 !important; transform: none !important }
+</style>
 <script>
+  // Even a truncated response must reveal the HTML that arrived.
   document.documentElement.classList.add('studio-loading');
-  setTimeout(function () { document.documentElement.classList.remove('studio-loading'); }, 1500);
+  window.studioDeadline = setTimeout(function () {
+    if (window.useClassic) return window.useClassic();
+    const root = document.documentElement;
+    root.classList.remove('studio-loading', 'glass-loading');
+    root.dataset.studio = 'fallback';
+  }, 1500);
 </script>
-<script defer src="/assets/studio/start.js" data-route="dabta/terms"></script>
 </head>
 <body data-glass-page="terms" data-glass-product="dabta" class="product-cinema-rollout pc-info pc-dabta dt-doc" data-title-en="Dabta terms of use" data-title-ar="شروط استخدام ضبطة">
 <a class="pc-site-skip" href="#main"><span data-en>Skip to content</span><span data-ar>تخطَّ إلى المحتوى</span></a>
@@ -223,13 +231,29 @@
     <a href="/dabta/terms/" aria-current="page"><span data-en>Terms of use</span><span data-ar>شروط الاستخدام</span></a>
     <a href="/dabta/#support"><span data-en>Dabta support</span><span data-ar>دعم ضبطة</span></a>
   </nav>
-  <div class="pc-site-footer__base"><span><span data-en>© 2026 Saud Apps</span><span data-ar>© 2026 تطبيقات سعود</span></span><a href="mailto:support@saud.im">support@saud.im</a></div>
+  <div class="pc-site-footer__base"><span><span data-en>© 2027 Saud Apps</span><span data-ar>© 2027 تطبيقات سعود</span></span><a href="mailto:support@saud.im">support@saud.im</a></div>
 </footer>
 
 <template id="classic-scripts">
-<script src="/assets/product-cinema-core.js?v=20260825-bilingual1" defer></script>
+<script src="/assets/product-cinema-core.js?v=20261230-studio" defer></script>
 <script src="/dabta/product-cinema.js?v=dabta-1" defer></script>
 <script src="/assets/glass/reading.js" defer></script>
 </template>
+<script>
+  // This deadline also covers a stalled or missing entry script.
+  window.useClassic = function (legacy) {
+    const root = document.documentElement;
+    if (root.dataset.studio === 'ready' || document.getElementById('route-recovery')) return;
+    clearTimeout(window.studioDeadline);
+    if (!root.dataset.studio) root.dataset.studio = legacy ? 'legacy' : 'fallback';
+    root.classList.remove('studio-loading', 'glass-loading');
+    const recovery = document.createElement('script');
+    recovery.id = 'route-recovery';
+    recovery.src = '/assets/route-recovery.js';
+    document.head.append(recovery);
+  };
+  if (document.documentElement.dataset.studio === 'fallback') window.useClassic();
+</script>
+<script async src="/assets/studio/start.js" data-route="dabta/terms" onerror="window.useClassic()"></script>
 </body>
 </html>

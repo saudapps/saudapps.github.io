@@ -12,6 +12,18 @@ the static support route. The Studio renderer reads `releases.json` directly
 for the timeline. Product version badges use `app-data.js` independently.
 Classic release hooks and the generated feed remain in place.
 
+A 1.5 second deadline in the document head reveals the HTML if delivery
+is interrupted. The route then keeps its selected renderer. The external
+`assets/route-recovery.js` loads the original handlers in sequence even
+when a Studio file stalls. Explicit legacy navigation retains the gallery
+where available. If the legacy entry fails, cinema scripts handle the page.
+Studio requires container query units for the decorative product mark.
+
+Studio aborts an unresponsive history request after eight seconds. Each
+product history is validated independently. When one fails the others
+remain available, and the visitor can retry from the home, product or
+updates page. The live badge cache has its own thirty-minute lifetime.
+
 This document describes the current Product Cinema implementation and public
 release-data flow. Current Git and code override historical documentation when
 they conflict.

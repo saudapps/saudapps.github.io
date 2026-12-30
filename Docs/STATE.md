@@ -7,6 +7,12 @@ and the error page. The canonical paths and PhoneSpace's HTML document
 paths are unchanged. The approved name is Saud Abdulla. The product
 screens and support instructions include SShift 6.0.
 
+VERIFIED locally on 2026-12-30. The release candidate includes localized
+SShift 6.0 fallback artwork, bilingual search refinements and per-product
+release history recovery. The eleven static legal bodies are unchanged.
+The generated SShift history at this checkpoint still starts with 5.4.0.
+This evidence does not establish the live App Store version.
+
 Release status is pending. The last confirmed public base is `a95d4f1`,
 preserved as `backup/saud-im-2026-12-29`. Before publication, reconcile
 new main commits, verify the public SShift version and bilingual release

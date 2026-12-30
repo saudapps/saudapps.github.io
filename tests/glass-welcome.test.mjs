@@ -56,6 +56,11 @@ test("Release fallback reserves six square icons and the all-apps slot", () => {
   const links = [...filters.matchAll(/<a href="\/(\w+)\/"><img class="u-icon" src="([^"]+)" width="28" height="28"/g)];
   assert.equal(links.length, 6);
   for (const [, key, src] of links) {
+    if (key === "sshift") {
+      assert.equal(src, "/assets/studio/Day.svg");
+      assert.match(read(src.slice(1)), /<svg [^>]*width="1024" height="1024" viewBox="0 0 120 120"/);
+      continue;
+    }
     assert.equal(src, "/assets/glass/icons/" + key + ".webp");
     const bytes = readFileSync(new URL(".." + src, import.meta.url));
     assert.equal(bytes.toString("ascii", 8, 16), "WEBPVP8L");

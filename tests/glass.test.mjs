@@ -214,7 +214,7 @@ test('Legacy gallery requests preload only the selected localized hero', () => {
       const { links, picked } = start(i, '?shot=1&lang=' + lang, '', lang === 'ar' ? 'en' : 'ar');
       assert.equal(picked, i);
       const image = app.screens[0];
-      const target = lang === 'ar' ? image : image?.replace('/ar/', '/en/').replace('library-ar', 'library-dark');
+      const target = lang === 'ar' ? image : image?.replace('/campaign/ar/', '/campaign/').replace('/ar/', '/en/').replace('library-ar', 'library-dark');
       assert.deepEqual(links.filter(l => l.as === 'image').map(l => l.href), target ? [target] : []);
       if (target) assert.ok(existsSync(new URL('.' + target, site)));
     }

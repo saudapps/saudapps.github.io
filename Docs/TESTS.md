@@ -11,6 +11,16 @@ and the static routes with JavaScript disabled. A simulated badge response
 only verifies rendering. Check the public Apple listing and generated
 release data separately at release time.
 
+The 2026-12-30 candidate passed 54 Node tests. Local Chrome validation
+covered 140 route, locale, theme and viewport combinations plus the
+JavaScript-disabled paths. Repeat the help checks with both languages.
+Search for حذف and delete, then المسح الضوئي to verify distinct erase
+and scan results. Delay or block entry scripts, interrupt the HTML and
+verify the fallback stays readable and retains a language change after
+late resources arrive. Verify a malformed product history, a stalled
+request and retry, and keyboard focus on the SShift gallery. Physical
+Safari, VoiceOver and production response headers need separate evidence.
+
 This document records the current validation reality and the minimum review
 matrix for website changes. It does not claim an unexecuted check passed.
 

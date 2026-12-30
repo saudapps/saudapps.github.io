@@ -39,7 +39,7 @@
   const icon = (key) => {
     const img = el("img", "g-icon");
     img.alt = "";
-    img.src = "/assets/glass/icons/" + key + ".webp";
+    img.src = key === "sshift" ? "/assets/studio/Day.svg" : "/assets/glass/icons/" + key + ".webp";
     return img;
   };
   const name = (key) => {

@@ -58,7 +58,7 @@
       .find(function (v) { return v === 'ar' || v === 'en'; });
     var arabic = lang ? lang === 'ar' : /^ar/i.test(navigator.language);
     var screens = [
-      '/sshift/assets/screenshots/5-2/01-calendar-dark-preview.jpg',
+      arabic ? '/assets/studio/campaign/ar/01-work.jpg' : '/assets/studio/campaign/01-work.jpg',
       '/phonespace/assets/screenshots/home-dark.jpg',
       arabic ? '/filed/assets/showcase/ar/folders.webp' : '/filed/assets/showcase/en/folders.webp',
       '/dufaat/assets/screenshots/plans-2-2.jpg',
@@ -156,12 +156,20 @@
   ]
 }
 </script>
-<style>html.studio-loading body { visibility: hidden }</style>
+<style>
+  html.studio-loading body { visibility: hidden }
+  html[data-studio="fallback"] :is([data-reveal],[data-pc-reveal],[data-pc-site-reveal]) { opacity: 1 !important; transform: none !important }
+</style>
 <script>
+  // Even a truncated response must reveal the HTML that arrived.
   document.documentElement.classList.add('studio-loading');
-  setTimeout(function () { document.documentElement.classList.remove('studio-loading'); }, 1500);
+  window.studioDeadline = setTimeout(function () {
+    if (window.useClassic) return window.useClassic();
+    const root = document.documentElement;
+    root.classList.remove('studio-loading', 'glass-loading');
+    root.dataset.studio = 'fallback';
+  }, 1500);
 </script>
-<script defer src="/assets/studio/start.js" data-route=""></script>
 </head>
 <body class="product-cinema pc-home">
 <a class="pc-site-skip" href="#main"><span data-en>Skip to content</span><span data-ar>تخطَّ إلى المحتوى</span></a>
@@ -228,7 +236,7 @@
       <article class="pc-cast__item pc-cast__item--sshift">
         <a class="pc-cast__route" href="/sshift/">
           <span class="pc-cast__number">01</span>
-          <img loading="lazy" src="/assets/product-cinema-v2/icon-sshift-192.png" alt="SShift app icon" width="64" height="64">
+          <img loading="lazy" src="/assets/studio/Day.svg" alt="SShift app icon" width="64" height="64">
           <span class="pc-cast__identity"><strong>SShift</strong><small><span data-en>Shift calendar</span><span data-ar>تقويم الورديات</span></small></span>
           <span class="pc-mark pc-mark--sshift" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
         </a>
@@ -340,7 +348,7 @@
 
       <div class="pc-forces" aria-hidden="true">
         <div class="pc-force pc-force--sshift" data-force-card="sshift">
-          <div class="pc-force__head"><img loading="lazy" src="/assets/product-cinema-v2/icon-sshift-192.png" alt="" width="64" height="64"><span><b>01</b><strong>SShift</strong><small><span data-en>Scheduling rhythm</span><span data-ar>إيقاع الجدولة</span></small></span></div>
+          <div class="pc-force__head"><img loading="lazy" src="/assets/studio/Day.svg" alt="" width="64" height="64"><span><b>01</b><strong>SShift</strong><small><span data-en>Scheduling rhythm</span><span data-ar>إيقاع الجدولة</span></small></span></div>
           <div class="pc-force__logic pc-force__logic--sshift"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
         </div>
         <div class="pc-force pc-force--phonespace" data-force-card="phonespace">
@@ -377,13 +385,13 @@
 
       <figure class="pc-sequence__screen pc-screen-frame">
         <span class="pc-screen-frame__edge" aria-hidden="true"></span>
-        <img src="/sshift/assets/screenshots/calendar-light.jpg" data-theme-image data-light-src="/sshift/assets/screenshots/calendar-light.jpg" data-dark-src="/sshift/assets/screenshots/calendar-dark.jpg" alt="SShift month calendar showing a real seven-day shift pattern" width="820" height="1781" loading="lazy" decoding="async">
+        <img src="/assets/studio/campaign/01-work.jpg" data-pc-lang-image data-en-src="/assets/studio/campaign/01-work.jpg" data-ar-src="/assets/studio/campaign/ar/01-work.jpg" data-alt-en="SShift 6.0 shift calendar" data-alt-ar="تقويم المناوبات في SShift 6.0" alt="SShift 6.0 shift calendar" width="820" height="1781" loading="lazy" decoding="async">
         <figcaption><span><span data-en>REAL INTERFACE</span><span data-ar>واجهة حقيقية</span></span><span>01 / 07</span></figcaption>
       </figure>
 
       <div class="pc-arrival">
         <div class="pc-arrival__identity">
-          <img loading="lazy" src="/assets/product-cinema-v2/icon-sshift-192.png" alt="SShift app icon" width="80" height="80">
+          <img loading="lazy" src="/assets/studio/Day.svg" alt="SShift app icon" width="80" height="80">
           <span><small><span data-en>SAUD APPS · SIGNAL 01</span><span data-ar>تطبيقات سعود · الإشارة ٠١</span></small><strong>SShift</strong></span>
         </div>
         <h2><span><span data-en>TIME,</span><span data-ar>الوقت،</span></span><span><span data-en>MADE</span><span data-ar>أصبح</span></span><span><span data-en>VISIBLE.</span><span data-ar>مرئيًا.</span></span></h2>
@@ -422,7 +430,7 @@
         <p class="pc-kicker"><span data-en>The week becomes interface</span><span data-ar>الأسبوع يصبح واجهة</span></p>
         <h2><span data-en class="blk">Time,</span><span data-ar class="blk">الوقت،</span><br><span data-en class="blk">made visible.</span><span data-ar class="blk">مرئي.</span></h2>
         <div class="pc-mobile-arrival__screen pc-screen-frame">
-          <img src="/sshift/assets/screenshots/calendar-light.jpg" data-theme-image data-light-src="/sshift/assets/screenshots/calendar-light.jpg" data-dark-src="/sshift/assets/screenshots/calendar-dark.jpg" alt="SShift month calendar showing a real seven-day shift pattern" width="820" height="1781" loading="lazy" decoding="async">
+          <img src="/assets/studio/campaign/01-work.jpg" data-pc-lang-image data-en-src="/assets/studio/campaign/01-work.jpg" data-ar-src="/assets/studio/campaign/ar/01-work.jpg" data-alt-en="SShift 6.0 shift calendar" data-alt-ar="تقويم المناوبات في SShift 6.0" alt="SShift 6.0 shift calendar" width="820" height="1781" loading="lazy" decoding="async">
         </div>
         <p><span data-en>Plan shifts, rest, training, and leave in a private calendar built around rotating work.</span><span data-ar>خطّط الورديات والراحة والتدريب والإجازة في تقويم خاص مبني على العمل المتناوب.</span></p>
         <div class="pc-arrival__metadata" aria-label="SShift App Store information">
@@ -472,14 +480,14 @@
     <a href="/legal/"><span data-en>Legal</span><span data-ar>الشؤون القانونية</span></a>
     <a href="/updates/"><span data-en>Updates</span><span data-ar>التحديثات</span></a>
   </nav>
-  <div class="pc-site-footer__base"><span><span data-en>© 2026 Saud Apps · by Saud Abdulla</span><span data-ar>© 2026 تطبيقات سعود · بقلم سعود عبدالله</span></span><a href="mailto:support@saud.im">support@saud.im</a></div>
+  <div class="pc-site-footer__base"><span><span data-en>© 2027 Saud Apps · by Saud Abdulla</span><span data-ar>© 2027 تطبيقات سعود · بقلم سعود عبدالله</span></span><a href="mailto:support@saud.im">support@saud.im</a></div>
 </footer>
 
 <template id="cinema-scripts">
 <script src="/assets/product-cinema.js?v=20261205-latansa" defer></script>
-<script src="/assets/product-cinema-core.js?v=20260825-bilingual1" defer></script>
+<script src="/assets/product-cinema-core.js?v=20261230-studio" defer></script>
 <script src="/assets/product-cinema-atmosphere.js?v=atmosphere-1" defer></script>
-<script src="/app-data.js?v=20261205-latansa" defer></script>
+<script src="/app-data.js?v=20261230-studio" defer></script>
 <script src="/releases-loader.js" defer></script>
 </template>
 <template id="classic-scripts">
@@ -487,5 +495,21 @@
 <script src="/assets/glass/experience.js" defer></script>
 <script src="/assets/glass/start.js" defer onerror="document.getElementById('cinema-scripts').content.querySelectorAll('script').forEach(tag=>{const s=document.createElement('script');s.async=false;s.src=tag.src;document.head.append(s)})"></script>
 </template>
+<script>
+  // This deadline also covers a stalled or missing entry script.
+  window.useClassic = function (legacy) {
+    const root = document.documentElement;
+    if (root.dataset.studio === 'ready' || document.getElementById('route-recovery')) return;
+    clearTimeout(window.studioDeadline);
+    if (!root.dataset.studio) root.dataset.studio = legacy ? 'legacy' : 'fallback';
+    root.classList.remove('studio-loading', 'glass-loading');
+    const recovery = document.createElement('script');
+    recovery.id = 'route-recovery';
+    recovery.src = '/assets/route-recovery.js';
+    document.head.append(recovery);
+  };
+  if (document.documentElement.dataset.studio === 'fallback') window.useClassic();
+</script>
+<script async src="/assets/studio/start.js" data-route="" onerror="window.useClassic()"></script>
 </body>
 </html>

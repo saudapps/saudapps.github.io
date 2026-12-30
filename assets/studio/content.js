@@ -112,8 +112,8 @@ SA.apps = {
     ],
     lead: 'month',
     drawn: {
-      en: 'Drawn from the sample month on the app’s public page. Not a screenshot.',
-      ar: 'رسم مأخوذ من الشهر التجريبي في صفحة التطبيق، وليس لقطة شاشة.'
+      en: 'Illustration of a sample monthly budget.',
+      ar: 'رسم توضيحي لميزانية شهرية افتراضية.'
     },
     shots: {
       month: { draw: 'month', alt: { en: 'A sample April: AED 3,777 remaining, AED 368 a day for 12 days', ar: 'شهر أبريل للتجربة: باقي 3,777 درهماً، و368 درهماً في اليوم لمدة 12 يوماً' } },

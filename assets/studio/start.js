@@ -3,7 +3,7 @@
   const path = document.currentScript.dataset.route;
   const root = document.documentElement;
   const query = new URLSearchParams(location.search);
-  const classic = document.getElementById('classic-scripts').content;
+  if (root.dataset.studio) return;
   function script(src) {
     return new Promise((resolve, reject) => {
       const tag = document.createElement('script');
@@ -14,16 +14,11 @@
       document.head.append(tag);
     });
   }
-  function original() {
-    root.classList.remove('studio-loading');
-    for (const tag of classic.querySelectorAll('script[src]')) {
-      script(tag.src).catch(() => root.classList.remove('glass-loading'));
-    }
-  }
   const legacyLink = ['details', 'shot', 'feature', 'poster'].some(k => query.has(k)) ||
     (location.hash && !location.hash.startsWith('#/answer/') && location.hash !== '#main');
-  if (legacyLink || !window.HTMLDialogElement || !window.ResizeObserver ||
-      !window.IntersectionObserver || !CSS.supports('selector(:has(*))')) return original();
+  if (legacyLink) return window.useClassic(true);
+  if (!window.HTMLDialogElement || !window.ResizeObserver ||
+      !window.IntersectionObserver || !window.CSS || !CSS.supports('width: 1cqw') || !CSS.supports('selector(:has(*))')) return window.useClassic();
 
   const oldStyles = document.querySelectorAll('style, link[rel=stylesheet]');
   const sheets = [];
@@ -45,9 +40,12 @@
       ...['landscapes','campaign','content','library','glyph','tools','app'].map(name => script('/assets/studio/' + name + '.js')),
       script('/assets/glass/sharing.js')
     ]);
-    if (!window.mountStudio || !window.SA?.tools) return original();
+    if (root.dataset.studio) return;
+    if (!window.mountStudio || !window.SA?.tools || !window.SA.glyph || !window.SA.faq ||
+        !window.SA.documents || !window.saudShare || typeof scene !== 'function' ||
+        typeof tour !== 'function') return window.useClassic();
   } catch {
-    return original();
+    return window.useClassic();
   }
 
   const choice = (key, allowed, fallback) => {
@@ -70,7 +68,7 @@
     body.dataset.tone = 'plain';
     body.innerHTML = `<a class="skip" href="#main"><span lang="en">Skip to content</span> <span lang="ar" dir="rtl">تخطَّ إلى المحتوى</span></a>
 
-<header id="top" class="top" data-tone="sshift" data-soft></header>
+<header id="top" class="top" data-tone="plain"></header>
 
 <main id="main" tabindex="-1"></main>
 
@@ -78,6 +76,7 @@
 
 <dialog id="menu" class="menu" data-tone="plain"></dialog>
 <p id="live" class="vh" role="status" aria-live="polite"></p>`;
+    clearTimeout(window.studioDeadline);
     document.body.replaceWith(body);
     oldStyles.forEach(tag => tag.remove());
     sheets.forEach(tag => tag.media = 'all');
@@ -85,9 +84,12 @@
     root.lang = choice('lang', ['ar','en'], /^ar/i.test(navigator.language) ? 'ar' : 'en');
     root.dir = root.lang === 'ar' ? 'rtl' : 'ltr';
     root.dataset.theme = choice('theme', ['dark','light'], matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    // Avoid interpolating from a different product's color on the first paint.
+    root.classList.add('studio-mounting');
     window.mountStudio(path);
+    requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove('studio-mounting')));
     root.dataset.studio = 'ready';
-    if (document.querySelector('[data-field="version"]')) script('/app-data.js').catch(() => {});
+    if (document.querySelector('[data-field="version"]')) script('/app-data.js?v=20261230-studio').catch(() => {});
   } catch (error) {
     console.warn('Using the static route', error);
     const url = new URL(location.href);

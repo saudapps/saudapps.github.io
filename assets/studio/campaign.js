@@ -2,7 +2,7 @@ function tour(){
  const ar=document.documentElement.lang==='ar';
  const parts=['01-work','02-annual','03-dashboard','04-break','05-rotation','06-edit','07-share','08-widget']
  const titles=ar?['المناوبات','الإجازة السنوية','لوحة المعلومات','البحث عن راحة','نظام المناوبات','تعديل يوم','المشاركة','الودجت']:['Shifts','Annual leave','Dashboard','Find a break','Rotations','Edit day','Share','Widgets']
- return `<section data-band data-tone="sshift" data-at="preview" class="tour"><div class="wrap"><h2>${ar?'نظرة على SShift 6.0':'Explore SShift 6.0'}</h2><p>${ar?'اختر صورة لعرضها بالحجم الكامل.':'Select a screenshot for a closer look.'}</p>
+ return `<section data-band data-tone="sshift" data-at="preview" class="tour"><div class="wrap"><h2 tabindex="-1">${ar?'نظرة على SShift 6.0':'Explore SShift 6.0'}</h2><p>${ar?'اختر صورة لعرضها بالحجم الكامل.':'Select a screenshot for a closer look.'}</p>
  <div class="reel">${parts.map((p,i)=>`<button data-photo="${i}"><img loading="lazy" width="1206" height="2622" src="/assets/studio/campaign/${ar?'ar/':''}${p}.jpg" alt="${titles[i]}"><span aria-hidden="true">${titles[i]}</span></button>`).join('')}</div>
  <dialog id="slide" aria-label="${ar?'صور SShift 6.0':'SShift 6.0 gallery'}"><div><button data-exit aria-label="${ar?'إغلاق':'Close'}">×</button><span role="status" aria-live="polite"></span><button data-turn="-1" aria-label="${ar?'السابق':'Previous'}">${ar?'→':'←'}</button><button data-turn="1" aria-label="${ar?'التالي':'Next'}">${ar?'←':'→'}</button></div><img alt=""></dialog></div></section>`
 }

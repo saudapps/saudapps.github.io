@@ -16,7 +16,7 @@
   };
   function icon(key) {
     const img = el("img", "u-icon");
-    img.src = "/assets/glass/icons/" + key + ".webp";
+    img.src = key === "sshift" ? "/assets/studio/Day.svg" : "/assets/glass/icons/" + key + ".webp";
     img.alt = "";
     return img;
   }

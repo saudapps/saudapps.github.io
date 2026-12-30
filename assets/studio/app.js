@@ -109,22 +109,33 @@ window.mountStudio = (path) => {
 
   /* ---------- release data ---------- */
   const R = { state: 'loading', apps: null };
+  function validVersion(v) {
+    if (!v || typeof v.version !== 'string' || !/^[0-9]+(\.[0-9]+)*$/.test(v.version) ||
+        typeof v.releasedAt !== 'string' || !/^\d{4}-\d\d-\d\d(?:T|$)/.test(v.releasedAt) ||
+        !Number.isFinite(Date.parse(v.releasedAt))) return false;
+    const date = v.releasedAt.slice(0, 10);
+    if (new Date(date).toISOString().slice(0, 10) !== date) return false;
+    const notes = v.whatsNew;
+    return notes == null || (typeof notes === 'object' && !Array.isArray(notes) &&
+      ['ar','en'].every(l => notes[l] == null || typeof notes[l] === 'string'));
+  }
   function loadReleases() {
     R.state = 'loading';
-    return fetch('/releases.json', {cache:'no-cache'})
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 8000);
+    return fetch('/releases.json', {cache:'no-cache', signal:controller.signal})
       .then(r => { if (!r.ok) throw new Error(String(r.status)); return r.json(); })
       .then(j => {
+        const apps = {};
         for (const key of SA.order) {
-          const versions = j.apps[key].versions;
-          if (!Array.isArray(versions) || !versions.length || !versions.every(v =>
-            /^[0-9]+(\.[0-9]+)*$/.test(v.version) && /^\d{4}-\d\d-\d\d/.test(v.releasedAt) &&
-            Number.isFinite(Date.parse(v.releasedAt)) && (!v.whatsNew || ['ar','en'].every(l => v.whatsNew[l] == null || typeof v.whatsNew[l] === 'string'))
-          )) throw new Error('Invalid release history');
+          const versions = j?.apps?.[key]?.versions;
+          if (Array.isArray(versions) && versions.length && versions.every(validVersion)) apps[key] = j.apps[key];
         }
-        R.apps = j.apps;
-        R.state = 'ok';
+        R.apps = apps;
+        R.state = Object.keys(apps).length ? 'ok' : 'failed';
       })
       .catch(() => { R.state = 'failed'; })
+      .finally(() => clearTimeout(timeout))
       .then(fillReleases);
   }
   const latest = k => R.apps[k].versions[0];
@@ -159,35 +170,39 @@ window.mountStudio = (path) => {
     return line || pick(SA.apps[k].kind);
   }
 
-  function fillReleases() {
+  function releaseNotice(partial = false) {
     const t = T();
+    if (R.state === 'loading') return `<p class="mute">${t.loading}</p>`;
+    const message = partial ? two('Some app histories are unavailable.', 'تعذّر تحميل سجل بعض التطبيقات.') : t.failed;
+    return `<p>${message}</p><p class="acts"><button type="button" class="btn" data-act="retry">${t.retry}</button></p>`;
+  }
+
+  function fillReleases() {
     const news = $('[data-news]', main);
-    if (R.state !== 'ok') {
-      const state = R.state === 'failed' ? t.failed : t.loading;
-      if (news) news.innerHTML = `<li class="mute">${state}</li>`;
-      const panel = $('[data-new]', main);
-      if (panel) panel.textContent = state;
-    }
+    if (news && R.state !== 'ok') news.innerHTML = `<li>${releaseNotice()}</li>`;
     if (news && R.state === 'ok') {
-      news.innerHTML = [...SA.order].sort((a, b) => new Date(latest(b).releasedAt) - new Date(latest(a).releasedAt)).slice(0, 3).map(k => `
+      const available = SA.order.filter(k => R.apps[k]);
+      news.innerHTML = available.sort((a, b) => new Date(latest(b).releasedAt) - new Date(latest(a).releasedAt)).slice(0, 3).map(k => `
         <li><a class="row row--news" href="/updates/?app=${k}">${icon(k)}<span><b>${nm(k)} ${latest(k).version}</b><time datetime="${latest(k).releasedAt.slice(0, 10)}">${when(latest(k).releasedAt)}</time></span><span class="row__t" dir="auto">${esc(gist(k))}</span></a></li>`).join('');
+      if (available.length !== SA.order.length) news.insertAdjacentHTML('beforeend', `<li>${releaseNotice(true)}</li>`);
     }
     const one = $('[data-new]', main);
-    if (one && R.state === 'ok') {
+    if (one && R.state === 'ok' && R.apps[one.dataset.new]) {
       const v = latest(one.dataset.new);
       one.innerHTML = `<p class="rel__v"><b>${v.version}</b> <time datetime="${v.releasedAt.slice(0, 10)}">${when(v.releasedAt)}</time></p>${notes(v)}`;
-    }
+    } else if (one) one.innerHTML = releaseNotice();
     const log = $('[data-log]', main);
     if (log) fillLog(log);
   }
 
   function fillLog(box) {
     const t = T();
-    if (R.state !== 'ok') {
-      box.innerHTML = R.state === 'loading' ? `<p class="mute">${t.loading}</p>` : `<p>${t.failed}</p><p class="acts"><button type="button" class="btn" data-act="retry">${t.retry}</button></p>`;
+    if (R.state !== 'ok' || (S.filter && !R.apps[S.filter])) {
+      box.innerHTML = releaseNotice();
       return;
     }
-    let all = SA.order.filter(k => !S.filter || k === S.filter)
+    const partial = !S.filter && SA.order.some(k => !R.apps[k]);
+    let all = SA.order.filter(k => R.apps[k] && (!S.filter || k === S.filter))
       .flatMap(k => R.apps[k].versions.map(v => ({ k, v })))
       .sort((a, b) => new Date(b.v.releasedAt) - new Date(a.v.releasedAt));
     const version = S.filter && new URLSearchParams(location.search).get('version');
@@ -203,7 +218,7 @@ window.mountStudio = (path) => {
       if (!months.length || months[months.length - 1].id !== id) months.push({ id, list: [] });
       months[months.length - 1].list.push(x);
     });
-    box.innerHTML = unavailable + back + months.map(m => `
+    box.innerHTML = (partial ? releaseNotice(true) : '') + unavailable + back + months.map(m => `
       <section class="mon"><h2 class="mon__h">${when(`${m.id}-01`, { month: 'long', year: 'numeric' })}</h2>
         <div>${m.list.map(({ k, v }) => `
           <article class="rel" data-tone="${k}" data-soft="pale">
@@ -451,18 +466,21 @@ window.mountStudio = (path) => {
     /^(تنبيه|تنبيهات|اشعار|اشعارات|تذكير|تذكيرات|reminders?|notifications?|alerts?)$/,
     /^(احتياطي|احتياطيه|احتياطيا|backups?)$/,
     /^(اسعار|سعر|تكلفه|ثمن|prices?|pricing|costs?)$/,
+    /^(مسح|حذف|امسح|احذف|delete|erase)$/,
     /^(مزامنه|مزامنته|تزامن|sync|syncing|synchroni[sz](?:e|ation))$/
   ];
-  const token = w => {
+  const token = (w, i, tokens) => {
     const t=w.replace(/^ال(?=.{3,})/,'');
+    // NFKD folds ئ to ي. In المسح الضوئي, مسح means scan, not erase.
+    if (t === 'مسح' && /^((ال)?ضويي|لالتقاط)$/.test(tokens[i+1])) return 'scan';
     const link=related.findIndex(rx=>rx.test(t));
-    return link<0?t:['تنبيه','احتياطي','سعر','مزامنه'][link];
+    return link<0?t:['تنبيه','احتياطي','سعر','حذف','مزامنه'][link];
   };
   const words = text => text.normalize('NFKD').toLowerCase().replace(/[\u0640\u064b-\u065f\u0670]/g,'').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/[^\p{L}\p{N}]+/gu,' ').trim().split(/ +/).map(token).join(' ');
   let helpQuery='';
   const indexedHelp = {};
   const helpTags = {
-    sshift2:'sync', filed0:'price', latansa7:'price',
+    sshift0:'تصدير أصدّر export', sshift2:'sync', filed0:'price', latansa7:'price',
     phonespace3:'price', phonespace4:'price', dufaat6:'price', dufaat3:'price'
   };
   for(const k of SA.order) SA.faq[k].forEach((item,i)=>{
@@ -835,7 +853,7 @@ window.mountStudio = (path) => {
       if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
     });
     const appsButton=$('.apps-access',head);
-    appsButton.textContent=cur.page==='app'?nm(cur.app):T().apps;
+    appsButton.textContent=T().apps;
     appsButton.setAttribute('aria-label',cur.page==='app'?T().apps+' · '+nm(cur.app):T().apps);
     bands = $$('[data-band]');
     tone();
@@ -874,7 +892,8 @@ window.mountStudio = (path) => {
     if (q.has('lang')) keep('saudapps-lang', lang());
     if (q.has('theme')) keep('saudapps-theme', root.dataset.theme);
     q.delete('lang'); q.delete('theme');
-    history.replaceState(null, '', location.pathname + (q.size ? '?' + q : '') + location.hash);
+    const rest = q.toString();
+    history.replaceState(null, '', location.pathname + (rest ? '?' + rest : '') + location.hash);
   }
 
   // Repaints in the new language without losing the reader's place.
