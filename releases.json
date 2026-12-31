@@ -1,9 +1,18 @@
 {
-  "updatedAt": "2026-12-26T09:24:09.237Z",
+  "updatedAt": "2026-12-31T20:05:20.324Z",
   "apps": {
     "sshift": {
       "appStoreId": "6751362215",
       "versions": [
+        {
+          "version": "6.0",
+          "state": "READY_FOR_SALE",
+          "releasedAt": "2026-12-21T04:31:51-08:00",
+          "whatsNew": {
+            "en": "SShift 6.0 makes it easier to see when you work and plan your next break.\n\n• See workdays, days off, leave and training in a redesigned calendar.\n• Add fixed or rotating shift times to supported schedules.\n• Check your work hours and next return to work on the dashboard.\n• Find consecutive days off in the next 90 days or through the end of the year.\n• Share a PDF, an image or a calendar file. Fit six months on one PDF page.\n• See your shift on redesigned widgets without showing the type of leave.\n• Enjoy a new app icon and improvements to syncing and upgrading older schedules.",
+            "ar": "مع SShift 6.0 صار من الأسهل متابعة دوامك والتخطيط لراحتك القادمة.\n\n• تابع أيام الدوام والراحة والإجازات والتدريب في تقويم بتصميم جديد.\n• أضف أوقات عمل ثابتة أو متناوبة للجداول التي تدعمها.\n• راجع ساعات عملك وموعد عودتك للدوام في لوحة الإحصائيات.\n• ابحث عن أيام راحة متتالية خلال التسعين يومًا القادمة أو حتى نهاية السنة.\n• شارك جدولك كصورة أو ملف تقويم أو ملف PDF يعرض ستة أشهر في صفحة واحدة.\n• شاهد مناوبتك في أدوات الشاشة بتصميم جديد يحافظ على خصوصية نوع إجازتك.\n• استمتع بأيقونة جديدة وتحسينات في المزامنة وترقية الجداول القديمة."
+          }
+        },
         {
           "version": "5.4.0",
           "state": "READY_FOR_SALE",
