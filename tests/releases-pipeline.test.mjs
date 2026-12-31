@@ -383,3 +383,23 @@ test('Filed uses the public release date only for 1.0.3 and preserves both notes
     { ...current, releasedAt: '2026-12-18T06:01:34Z' }, previous,
   ]);
 });
+
+test('SShift 6.0 retains its launch instant and UAE publication day without changing other releases', async () => {
+  const app = APPS.find(app => app.key === 'sshift');
+  const current = version('6.0', LIVE_STATE, '2026-12-21T04:31:51-08:00');
+  current.whatsNew.ar = 'تقويم المناوبات';
+  const previous = version('5.4.0', LIVE_STATE, '2026-12-10T19:26:59-08:00');
+  const next = version('6.1', LIVE_STATE, '2027-02-02T12:00:00Z');
+  const result = await buildOutput({
+    nowIso: '2027-02-03T00:00:00Z',
+    apps: [app],
+    knownGood: null,
+    fetchApp: async () => [next, current, previous],
+  });
+  assert.equal(result.ok, true);
+  const versions = result.json.apps.sshift.versions;
+  assert.deepEqual(versions, [
+    next, { ...current, releasedAt: '2027-01-01T00:03:21+04:00' }, previous,
+  ]);
+  assert.equal(new Date(versions[1].releasedAt).toISOString(), '2026-12-31T20:03:21.000Z');
+});
