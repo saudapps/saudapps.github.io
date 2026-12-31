@@ -26,7 +26,11 @@ import { isDeepStrictEqual } from 'node:util';
 
 // ── Config ───────────────────────────────────────────────────
 export const APPS = [
-  { key: 'sshift',     appStoreId: '6751362215' },
+  {
+    key: 'sshift', appStoreId: '6751362215',
+    // Manual launch. Preserve Apple's exact instant and the UAE calendar day.
+    verifiedReleaseDates: { '6.0': '2027-01-01T00:03:21+04:00' },
+  },
   { key: 'phonespace', appStoreId: '6765632161' },
   { key: 'dufaat',     appStoreId: '6780440703' },
   {

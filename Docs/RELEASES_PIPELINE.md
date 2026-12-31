@@ -17,6 +17,15 @@ this pipeline is working** — they are two independent systems. (This distincti
 caused real confusion once: badges showed the right version while What's New was
 silently frozen.)
 
+## SShift 6.0 release date
+
+App Store Connect supplied the preparation date for this manual release.
+Apple’s public lookup for app 6751362215 reported `2026-12-31T20:03:21Z`.
+The verified date for SShift 6.0 stores that instant as
+`2027-01-01T00:03:21+04:00` so the date prefix used by Studio shows
+1 January 2027 in both languages. The override leaves version eligibility,
+localized notes and the separate live badge lookup unchanged.
+
 ## Filed 1.0.3 release date
 
 For this manual release, the Connect fallback gave the preparation date.
